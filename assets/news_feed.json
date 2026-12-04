@@ -1,0 +1,58 @@
+[
+  {
+    "id": "news-2026-12-04-er-kom-jabo-na-10yr",
+    "slug": "er-kom-jabo-na-10-year-anniversary",
+    "title": "Er Kom Jabo Na marks 10 years",
+    "category": "music",
+    "date": "2026-12-04",
+    "summary": "A decade since the December 7, 2016 release featuring vocals by Shadaab Hashmi, with rap vocals, lyrics, and composition by #ABHIKISM.",
+    "body": "Featured first in the Release View carousel during its 10-year anniversary window. Listen across Spotify, Apple Music, YouTube Music, YouTube, and Amazon Music.",
+    "cta_label": "Open Track",
+    "cta_url": "https://songs.abhikism.com/er-kom-jabo-na",
+    "deadline": null,
+    "pinned": true,
+    "quotes": []
+  },
+  {
+    "id": "news-2026-12-04-abhikism-hallmark-relaunch",
+    "slug": "abhikism-com-hallmark-upgrade",
+    "title": "New multi-item Featured carousel & compact Discography hub live",
+    "category": "code",
+    "date": "2026-12-04",
+    "summary": "Rebuilt abhikism.com and songs.abhikism.com with zero-warning Hallmark design polish, swipeable multi-rule Featured releases, a single-icon Discography filter popover, and 95% lighter payloads.",
+    "body": "Backed by Cloudflare Dual-CA HTTPS across all five #ABHIKISM domains and automated 6-hourly TLS and uptime monitoring.",
+    "cta_label": "Browse Discography",
+    "cta_url": "https://abhikism.com/#discography",
+    "deadline": null,
+    "pinned": false,
+    "quotes": []
+  },
+  {
+    "id": "news-2026-12-03-games-arcade-live",
+    "slug": "interactive-song-games-arcade",
+    "title": "Play #ABHIKISM interactive song games on games.abhikism.com",
+    "category": "games",
+    "date": "2026-12-03",
+    "summary": "Play DaakBaksher Gaan (Saul Bass 2D wind and postbox game) and Taar Kata Ektara (first-person French Vogue experience) with unified cross-game leaderboards.",
+    "body": "Every game runs directly in mobile and desktop browsers with instant 9:16 completion certificates and live community rankings.",
+    "cta_label": "Open Games Arcade",
+    "cta_url": "https://games.abhikism.com/",
+    "deadline": null,
+    "pinned": false,
+    "quotes": []
+  },
+  {
+    "id": "news-2026-12-01-creative-tech-consulting",
+    "slug": "creative-tech-innovation-consulting",
+    "title": "Creative-tech pipelines & innovation advisory",
+    "category": "consulting",
+    "date": "2026-12-01",
+    "summary": "Hands-on engineering and advisory for studios, founders, and creators building AI production workflows, IP systems, and web applications.",
+    "body": "Published by Transmic Space. Reach out via LinkedIn for collaboration, speaking, or architecture reviews.",
+    "cta_label": "Connect on LinkedIn",
+    "cta_url": "https://www.linkedin.com/in/abhikism",
+    "deadline": null,
+    "pinned": false,
+    "quotes": []
+  }
+]

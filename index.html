@@ -127,6 +127,8 @@
       --game-crimson-border: rgba(226, 78, 84, 0.68);
       --game-gold-border: rgba(226, 190, 116, 0.68);
       --game-gold-ink: #faf3e6;
+      --news-scrim: rgba(3, 11, 10, 0.78);
+      --news-dot-alert: #e05a2b;
 
       /* Typography (2 families max) */
       --font-sans: 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -394,6 +396,31 @@
       background: var(--accent-primary);
       border: 1px solid var(--paper-bright);
       pointer-events: none;
+    }
+
+    /* Compact Header News & Updates Button */
+    .header-utility-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .news-live-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--news-dot-alert);
+      border: 1px solid var(--paper-bright);
+      display: none;
+      pointer-events: none;
+    }
+
+    .news-live-dot.visible {
+      display: block;
     }
 
     .header-emblem-link {
@@ -1845,6 +1872,236 @@
       display: none;
     }
 
+    /* News & Updates Modal (Hallmark-Clean, Tokenized) */
+    .news-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--news-scrim);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2600;
+    }
+
+    .news-modal-overlay.open {
+      display: flex;
+    }
+
+    .news-modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 84vh;
+      background: var(--bg-popover);
+      color: var(--text-primary);
+      border: 2px solid var(--border-highlight);
+      border-radius: var(--card-radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .news-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .news-modal-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .news-modal-title-wrap svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .news-modal-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .news-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .news-modal-close:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-highlight);
+    }
+
+    .news-modal-close svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .news-modal-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .news-feed-list {
+      padding: 16px 20px 20px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .news-item-card {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.18s ease;
+    }
+
+    .news-item-card.highlighted {
+      border: 2px solid var(--accent-primary);
+    }
+
+    .news-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .news-item-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .news-cat-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .news-deadline-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--game-crimson);
+      color: var(--paper-bright);
+      white-space: nowrap;
+    }
+
+    .news-date-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .news-item-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .news-item-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .news-item-body {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .news-quotes-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .news-quote-line {
+      font-size: 12px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .news-quote-author {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .news-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .news-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--accent-primary);
+      color: var(--ink-void);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.18s ease;
+    }
+
+    .news-cta-link:hover {
+      opacity: 0.9;
+    }
+
     /* Toast Notification */
     .toast-popup {
       position: fixed;
@@ -2019,16 +2276,28 @@
           </div>
         </div>
 
-        <button type="button" class="theme-cycler-btn" id="theme-cycler-btn" onclick="cycleTheme()" title="Theme 19/25: Hermetic Gnosis (click to switch)" aria-label="Cycle color atmosphere (Theme 19 of 25: Hermetic Gnosis)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
-            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
-            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
-            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
-          </svg>
-          <span class="theme-swatch-dot" aria-hidden="true"></span>
-        </button>
+        <div class="header-utility-group">
+          <button type="button" class="theme-cycler-btn" id="news-modal-btn" onclick="openNewsModal()" title="News &amp; Updates" aria-label="Open News and Updates" aria-haspopup="dialog" aria-controls="news-modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+              <path d="M18 14h-8"/>
+              <path d="M15 18h-5"/>
+              <path d="M10 6h8v4h-8V6Z"/>
+            </svg>
+            <span class="news-live-dot" id="news-live-dot" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="theme-cycler-btn" id="theme-cycler-btn" onclick="cycleTheme()" title="Theme 19/25: Hermetic Gnosis (click to switch)" aria-label="Cycle color atmosphere (Theme 19 of 25: Hermetic Gnosis)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+            </svg>
+            <span class="theme-swatch-dot" aria-hidden="true"></span>
+          </button>
+        </div>
 
         <a href="https://www.abhikism.com/" class="header-emblem-link" title="#ABHIKISM">
           <svg viewBox="136.163 109.641 750.031 794.132" preserveAspectRatio="xMidYMid meet" data-bbox="136.163 109.641 750.031 794.132" class="abhikism-emblem-svg" xmlns="http://www.w3.org/2000/svg" data-type="tint" role="presentation" aria-hidden="true" aria-label="">
@@ -2598,6 +2867,28 @@
     <p>Published by <b>Transmic Space</b>. All musical compositions protected under IPRS &amp; CISAC global agreements.</p>
     <p class="footer-copyright wordmark">©2026 #ABHIKISM</p>
   </footer>
+
+  <!-- News & Updates Modal -->
+  <div class="news-modal-overlay" id="news-modal-overlay" onclick="if(event.target===this)closeNewsModal();">
+    <div class="news-modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+      <div class="news-modal-header">
+        <div class="news-modal-title-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+            <path d="M18 14h-8"/>
+            <path d="M15 18h-5"/>
+            <path d="M10 6h8v4h-8V6Z"/>
+          </svg>
+          <h2 class="news-modal-title" id="news-modal-title">News &amp; Updates</h2>
+        </div>
+        <button type="button" class="news-modal-close" onclick="closeNewsModal()" aria-label="Close News and Updates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="news-modal-filters" id="news-modal-filters" aria-label="Filter updates by category"></div>
+      <div class="news-feed-list" id="news-feed-list"></div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div class="toast-popup" id="toast-popup" role="status" aria-live="polite">
@@ -3588,6 +3879,198 @@
 
     const EMBEDDED_CATALOG_DATA = [{"id":"WKS-045","title":"Mumble Lullabye","slug":"mumble-lullabye","isrc":"QT66B2679611","release_date":"2026-10-23","apple_music_url":"https://music.apple.com/us/search?term=Mumble%20Lullabye%20Sounds%20Like%20Fiction","spotify_url":"https://open.spotify.com/search/isrc:QT66B2679611","youtube_music_url":"https://music.youtube.com/search?q=Mumble+Lullabye+Sounds+Like+Fiction+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Mumble+Lullabye+Sounds+Like+Fiction+abhikism","artwork_path":"./assets/artworks/mumble-lullabye.webp","tier":"Tier C: Adaptation / Traditional Re-arrangement","collaborator":"Sounds Like Fiction","notes":"Nocturnal lullaby by Sounds Like Fiction sampling #ABHIKISM's 'Chandaa' (ISRC QT6652614483). TuneCore ID: 1234342540, UPC: 859749093176, ISRC: QT66B2679611. Published by Transmic Space.","credits":"Vocals: Sounds Like Fiction • Sampled Artist: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":true,"language":"English","is_instrumental":false,"is_hidden":true},{"id":"WKS-043","title":"Chandaa","slug":"chandaa","isrc":"QT6652614483","release_date":"2026-05-31","apple_music_url":"https://music.apple.com/us/album/chandaa/6772660685?i=6772660688&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QT6652614483","youtube_music_url":"https://music.youtube.com/search?q=Chandaa+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Chandaa+abhikism","artwork_path":"./assets/artworks/chandaa.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Registered in Solo Batch 3 as 100% solo Abhik (50% statutory writer / 50% Transmic Space E).","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Hindi","is_instrumental":false,"is_hidden":false},{"id":"WKS-040","title":"Exit Plan","slug":"exit-plan","isrc":"TCAJQ2577453","release_date":"2025-06-21","apple_music_url":"https://music.apple.com/us/album/exit-plan/1816736410?i=1816736429&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAJQ2577453","youtube_music_url":"https://music.youtube.com/search?q=Exit Plan+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Exit Plan+abhikism","artwork_path":"./assets/artworks/exit-plan.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-039","title":"Surrender","slug":"surrender","isrc":"TCAJR2577441","release_date":"2025-06-21","apple_music_url":"https://music.apple.com/us/album/surrender/1816736410?i=1816736427&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAJR2577441","youtube_music_url":"https://music.youtube.com/search?q=Surrender+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Surrender+abhikism","artwork_path":"./assets/artworks/surrender.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-038","title":"Evolution","slug":"evolution","isrc":"TCAJQ2577421","release_date":"2025-06-21","apple_music_url":"https://music.apple.com/us/album/evolution/1816736410?i=1816736425&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAJQ2577421","youtube_music_url":"https://music.youtube.com/search?q=Evolution+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Evolution+abhikism","artwork_path":"./assets/artworks/evolution.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-037","title":"Illusion","slug":"illusion","isrc":"TCAJQ2577402","release_date":"2025-06-21","apple_music_url":"https://music.apple.com/us/album/illusion/1816736410?i=1816736423&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAJQ2577402","youtube_music_url":"https://music.youtube.com/search?q=Illusion+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Illusion+abhikism","artwork_path":"./assets/artworks/illusion.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-036","title":"Enchantment","slug":"enchantment","isrc":"TCAJQ2577372","release_date":"2025-06-21","apple_music_url":"https://music.apple.com/us/album/enchantment/1816736410?i=1816736420&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAJQ2577372","youtube_music_url":"https://music.youtube.com/search?q=Enchantment+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Enchantment+abhikism","artwork_path":"./assets/artworks/enchantment.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-035","title":"Inception","slug":"inception","isrc":"TCAJQ2577352","release_date":"2025-06-21","apple_music_url":"https://music.apple.com/us/album/inception/1816736410?i=1816736418&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAJQ2577352","youtube_music_url":"https://music.youtube.com/search?q=Inception+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Inception+abhikism","artwork_path":"./assets/artworks/inception.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-034","title":"Precision","slug":"precision","isrc":"TCAJQ2577337","release_date":"2025-06-21","apple_music_url":"https://music.apple.com/us/album/precision/1816736410?i=1816736416&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAJQ2577337","youtube_music_url":"https://music.youtube.com/search?q=Precision+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Precision+abhikism","artwork_path":"./assets/artworks/precision.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-033","title":"Shunyo","slug":"shunyo","isrc":"QZPJ32457879","release_date":"2025-03-24","apple_music_url":"https://music.apple.com/us/album/shunyo/1804781934?i=1804781935&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32457879","youtube_music_url":"https://music.youtube.com/search?q=Shunyo+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Shunyo+abhikism","artwork_path":"./assets/artworks/shunyo.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Role: Composer/Author (CA). 100% Performing & Mechanical share.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-032","title":"Sundori Komola","slug":"sundori-komola","isrc":"QZPJ32436043","release_date":"2024-12-21","apple_music_url":"https://music.apple.com/us/album/sundori-komola/1787179449?i=1787179520&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32436043","youtube_music_url":"https://music.youtube.com/search?q=Sundori Komola+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Sundori Komola+abhikism","artwork_path":"./assets/artworks/sundori-komola.webp","tier":"Tier C: Adaptation / Public Domain","collaborator":"N/A (Solo)","notes":"Traditional Folk adaptation. Register Arranger (AR) 100%. Sreemoyee is featured singer.","credits":"Vocals: Sreemoyee • Traditional Bengali Folk • Arranged & Performed by #ABHIKISM","is_adaptation":true,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-031","title":"Doggy","slug":"doggy","isrc":"TCAIU2498370","release_date":"2024-10-31","apple_music_url":"https://music.apple.com/us/album/doggy/1771870388?i=1771870393&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAIU2498370","youtube_music_url":"https://music.youtube.com/search?q=Doggy+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Doggy+abhikism","artwork_path":"./assets/artworks/doggy.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Role: Composer/Author (CA). 100% Performing & Mechanical share.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-030","title":"Aar Ektu Kheli","slug":"aar-ektu-kheli","isrc":"QZPJ32269982","release_date":"2024-09-15","apple_music_url":"https://music.apple.com/us/album/aar-ektu-kheli/1769182050?i=1769182056&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32269982","youtube_music_url":"https://music.youtube.com/search?q=Aar Ektu Kheli+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Aar Ektu Kheli+abhikism","artwork_path":"./assets/artworks/aar-ektu-kheli.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Role: Composer/Author (CA). 100% Performing & Mechanical share.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM • Guitars: Diptarka Bose","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-029","title":"Tumi","slug":"tumi","isrc":"TCAIO2438245","release_date":"2024-08-15","apple_music_url":"https://music.apple.com/us/album/tumi/1761073033?i=1761073036&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAIO2438245","youtube_music_url":"https://music.youtube.com/search?q=Tumi+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Tumi+abhikism","artwork_path":"./assets/artworks/tumi.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Role: Composer/Author (CA). 100% Performing & Mechanical share.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-028","title":"Gopono Kothati","slug":"gopono-kothati","isrc":"TCAIK2496691","release_date":"2024-07-07","apple_music_url":"https://music.apple.com/us/album/gopono-kothati/1755363608?i=1755363617&uo=4","spotify_url":"https://open.spotify.com/search/isrc:TCAIK2496691","youtube_music_url":"https://music.youtube.com/search?q=Gopono Kothati+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Gopono Kothati+abhikism","artwork_path":"./assets/artworks/gopono-kothati.webp","tier":"Tier C: Adaptation / Public Domain","collaborator":"N/A (Solo)","notes":"Rabindrasangeet (Public Domain, expired 2002). Register Modern Arrangement (AR) 100% / Composer.","credits":"Vocals: Shayok Banerjee • Rabindranath Tagore • Arrangement & Production: #ABHIKISM","is_adaptation":true,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-027","title":"Ottyadhunik","slug":"ottyadhunik","isrc":"","release_date":"2024-05-09","apple_music_url":"https://music.apple.com/us/album/ottyadhunik-feat-abhikism-rishi-chanda/1745575893?i=1745575894&uo=4","spotify_url":"https://open.spotify.com/search/Ottyadhunik","youtube_music_url":"https://music.youtube.com/search?q=Ottyadhunik+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Ottyadhunik+abhikism","artwork_path":"./assets/artworks/ottyadhunik.webp","tier":"Tier B: Collaboration","collaborator":"Sreemoyee (25% CA) & Rishi Chanda (12.5% C)","notes":"Registered in Collab Batch 1 (Format 4): Sreemoyee (25%), Abhik Chatterjee (12.5%), Rishi Chanda (12.5%), Transmic Space (50% E).","credits":"Vocals & Lyrics: Sreemoyee • Music & Production: #ABHIKISM & Rishi Chanda","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-026","title":"O Sailaab","slug":"o-sailaab","isrc":"QZPJ32354871","release_date":"2024-04-10","apple_music_url":"https://music.apple.com/us/album/o-sailaab/1740638676?i=1740638678&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32354871","youtube_music_url":"https://music.youtube.com/search?q=O Sailaab+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=O Sailaab+abhikism","artwork_path":"./assets/artworks/o-sailaab.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Shrikant Kelkar was mix/master engineer. Registered in Solo Batch 3 as 100% solo Abhik (50% statutory writer / 50% Transmic Space E).","credits":"Vocals: Shrikant Kelkar • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Hindi","is_instrumental":false,"is_hidden":false},{"id":"WKS-025","title":"Aamaar Gaan","slug":"aamaar-gaan","isrc":"QZPJ32352012","release_date":"2024-03-30","apple_music_url":"https://music.apple.com/us/album/aamaar-gaan-live/1738754855?i=1738754856&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32352012","youtube_music_url":"https://music.youtube.com/search?q=Aamaar Gaan+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Aamaar Gaan+abhikism","artwork_path":"./assets/artworks/aamaar-gaan.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Role: Composer/Author (CA). 100% Performing & Mechanical share.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-024","title":"Meghtarua","slug":"meghtarua","isrc":"QZPJ32350474","release_date":"2024-03-26","apple_music_url":"https://music.apple.com/us/album/meghtarua-live/1737979266?i=1737979267&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32350474","youtube_music_url":"https://music.youtube.com/search?q=Meghtarua+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Meghtarua+abhikism","artwork_path":"./assets/artworks/meghtarua.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Role: Composer/Author (CA). 100% Performing & Mechanical share.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-023","title":"Dawn to Dusk","slug":"dawn-to-dusk","isrc":"QZPJ32325353","release_date":"2023-12-23","apple_music_url":"https://music.apple.com/us/album/dawn-to-dusk/1722788335?i=1722788336&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32325353","youtube_music_url":"https://music.youtube.com/search?q=Dawn to Dusk+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Dawn to Dusk+abhikism","artwork_path":"./assets/artworks/dawn-to-dusk.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Registered as Solo (Work Int No: 35410391) in Solo Batch 32. Repertoire Amendment Request filed on 2026-09-13 to add sitarist Mansoor Rahimat Khan (50% C writer share). Status: REGISTERED (AMENDMENT FILED).","credits":"Composed & Produced by #ABHIKISM (Ambient Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-022","title":"Allah Jaane","slug":"allah-jaane","isrc":"QZPJ32314189","release_date":"2023-11-15","apple_music_url":"https://music.apple.com/us/album/allah-jaane/1715752093?i=1715752094&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32314189","youtube_music_url":"https://music.youtube.com/search?q=Allah Jaane+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Allah Jaane+abhikism","artwork_path":"./assets/artworks/allah-jaane.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"Original Hindi single. Vocals, lyrics & music by #abhikism.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Hindi","is_instrumental":false,"is_hidden":false},{"id":"WKS-021","title":"Waves","slug":"waves","isrc":"QZPJ32309084","release_date":"2023-10-20","apple_music_url":"https://music.apple.com/us/album/waves/1712931448?i=1712931449&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32309084","youtube_music_url":"https://music.youtube.com/search?q=Waves+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Waves+abhikism","artwork_path":"./assets/artworks/waves.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Ambient Soundscape)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-020","title":"Tepantorer Ontor","slug":"tepantorer-ontor","isrc":"QZPJ32301381","release_date":"2023-10-07","apple_music_url":"https://music.apple.com/us/album/tepantorer-ontor/1709614716?i=1709614717&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32301381","youtube_music_url":"https://music.youtube.com/search?q=Tepantorer Ontor+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Tepantorer Ontor+abhikism","artwork_path":"./assets/artworks/tepantorer-ontor.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Role: Composer/Author (CA). 100% Performing & Mechanical share.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM • Guitars: Shameek Kundu","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-019","title":"Kaar Milon Chaao Birohi","slug":"kaar-milon-chaao-birohi","isrc":"QZPJ32276232","release_date":"2023-07-07","apple_music_url":"https://music.apple.com/us/album/kaar-milon-chaao-birohi-feat-subtraktive/1696319860?i=1696319861&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32276232","youtube_music_url":"https://music.youtube.com/search?q=Kaar Milon Chaao Birohi+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Kaar Milon Chaao Birohi+abhikism","artwork_path":"./assets/artworks/kaar-milon-chaao-birohi.webp","tier":"Tier C: Adaptation / Public Domain","collaborator":"N/A (Solo)","notes":"Rabindrasangeet modern adaptation. Register modern arrangement (AR) 100%.","credits":"Vocals: Shayok Banerjee • Rabindranath Tagore • Arrangement & Production: #ABHIKISM","is_adaptation":true,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-018","title":"Christos","slug":"christos","isrc":"QZPJ32274403","release_date":"2023-06-29","apple_music_url":"https://music.apple.com/us/album/christos-feat-diptarka-bose/1694948317?i=1694948319&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32274403","youtube_music_url":"https://music.youtube.com/search?q=Christos+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Christos+abhikism","artwork_path":"./assets/artworks/christos.webp","tier":"Tier B: Collaboration","collaborator":"Diptarka Bose","notes":"Co-written with Diptarka Bose. Registered in Collab Batch 7: Abhik (37.5%), Diptarka (12.5%), Transmic Space (50% E).","credits":"Composed & Produced by #ABHIKISM & Diptarka Bose (Instrumental)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-017","title":"You Are Mine","slug":"you-are-mine","isrc":"QZPJ32274402","release_date":"2023-06-29","apple_music_url":"https://music.apple.com/us/album/you-are-mine/1694948317?i=1694948318&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32274402","youtube_music_url":"https://music.youtube.com/search?q=You Are Mine+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=You Are Mine+abhikism","artwork_path":"./assets/artworks/you-are-mine.webp","tier":"Tier B: Collaboration","collaborator":"Diptarka Bose","notes":"Co-written with Diptarka Bose. Registered in Collab Batch 7: Abhik (37.5%), Diptarka (12.5%), Transmic Space (50% E).","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM • Guitars: Diptarka Bose","is_adaptation":false,"language":"English","is_instrumental":false,"is_hidden":false},{"id":"WKS-016","title":"Jaao Aaro Jaao","slug":"jaao-aaro-jaao","isrc":"QZPJ32116276","release_date":"2021-10-28","apple_music_url":"https://music.apple.com/us/album/jaao-aaro-jaao-feat-bohomaya/1592571458?i=1592571459&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZPJ32116276","youtube_music_url":"https://music.youtube.com/search?q=Jaao Aaro Jaao+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Jaao Aaro Jaao+abhikism","artwork_path":"./assets/artworks/jaao-aaro-jaao.webp","tier":"Tier A: 100% Solo Original (Featured Vocalist)","collaborator":"N/A (Solo)","notes":"100% original work by Abhik. Bohomaya (Sreemoyee) credited as featured vocalist (performer).","credits":"Vocals: Sreemoyee • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-015","title":"Shoreerer Gnit","slug":"shoreerer-gnit","isrc":"QZGWX2141878","release_date":"2021-03-17","apple_music_url":"https://music.apple.com/us/album/shoreerer-gnit-feat-swetketu-banerjee/1558807169?i=1558807173&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZGWX2141878","youtube_music_url":"https://music.youtube.com/search?q=Shoreerer Gnit+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Shoreerer Gnit+abhikism","artwork_path":"./assets/artworks/shoreerer-gnit.webp","tier":"Tier B: Collaboration","collaborator":"Soumyadeep Sikdar","notes":"Music: Abhik; Lyrics: Soumyadeep Sikdar. Registered in Collab Batch 7: Abhik (25%), Soumyadeep (25%), Transmic Space (50% E).","credits":"Vocals: Soumya Murshidabadi • Music: #ABHIKISM • Sitar: Swetketu Banerjee","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-014","title":"963hz - Connecting with Oneness","slug":"963hz-connecting-with-oneness","isrc":"","release_date":"2020-09-30","apple_music_url":"https://music.apple.com/us/album/963hz-connecting-with-oneness-feat-abhikism/1533919363?i=1533919374&uo=4","spotify_url":"https://open.spotify.com/search/963hz - Connecting with Oneness","youtube_music_url":"https://music.youtube.com/search?q=963hz - Connecting with Oneness+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=963hz - Connecting with Oneness+abhikism","artwork_path":null,"tier":"Tier D: Instrumental (Ambient / Meditation)","collaborator":"N/A (Solo)","notes":"Undertaken & produced by Johal. 100% music composition & production by Abhik Chatterjee.","credits":"Composed & Produced by #ABHIKISM (Solfeggio Sound Healing)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":true},{"id":"WKS-013","title":"852hz - Awakening Intuition","slug":"852hz-awakening-intuition","isrc":"","release_date":"2020-09-30","apple_music_url":"https://music.apple.com/us/album/852hz-awakening-intuition-feat-abhikism/1533919363?i=1533919373&uo=4","spotify_url":"https://open.spotify.com/search/852hz - Awakening Intuition","youtube_music_url":"https://music.youtube.com/search?q=852hz - Awakening Intuition+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=852hz - Awakening Intuition+abhikism","artwork_path":null,"tier":"Tier D: Instrumental (Ambient / Meditation)","collaborator":"N/A (Solo)","notes":"Undertaken & produced by Johal. 100% music composition & production by Abhik Chatterjee.","credits":"Composed & Produced by #ABHIKISM (Solfeggio Sound Healing)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":true},{"id":"WKS-012","title":"396hz - Relieving Grief, Guilt & Fear","slug":"396hz-relieving-grief-guilt-fear","isrc":"","release_date":"2020-09-30","apple_music_url":"https://music.apple.com/us/album/396hz-relieving-grief-guilt-fear-feat-abhikism/1533919363?i=1533919367&uo=4","spotify_url":"https://open.spotify.com/search/396hz - Relieving Grief, Guilt & Fear","youtube_music_url":"https://music.youtube.com/search?q=396hz - Relieving Grief, Guilt & Fear+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=396hz - Relieving Grief, Guilt & Fear+abhikism","artwork_path":null,"tier":"Tier D: Instrumental (Ambient / Meditation)","collaborator":"N/A (Solo)","notes":"Undertaken & produced by Johal. 100% music composition & production by Abhik Chatterjee.","credits":"Composed & Produced by #ABHIKISM (Solfeggio Sound Healing)","is_adaptation":false,"language":null,"is_instrumental":true,"is_hidden":true},{"id":"WKS-011","title":"Cohen's Hollow","slug":"cohens-hollow","isrc":"QZGWW2094527","release_date":"2020-05-25","apple_music_url":"https://music.apple.com/us/album/cohens-hollow-feat-rajkumar-sengupta/1513018843?i=1513018845&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZGWW2094527","youtube_music_url":"https://music.youtube.com/search?q=Cohen's Hollow+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Cohen's Hollow+abhikism","artwork_path":"./assets/artworks/cohens-hollow.webp","tier":"Tier D: Instrumental","collaborator":"N/A (Solo)","notes":"Instrumental composition. Role: Composer (C) 100%. No authorial lyricist share.","credits":"Composed & Produced by #ABHIKISM (Acoustic Tribute to Leonard Cohen)","is_adaptation":true,"language":null,"is_instrumental":true,"is_hidden":false},{"id":"WKS-010","title":"Ohonkaar","slug":"ohonkaar","isrc":"QZGWW2070493","release_date":"2020-04-28","apple_music_url":"https://music.apple.com/us/album/ohonkaar/1510578256?i=1510578258&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZGWW2070493","youtube_music_url":"https://music.youtube.com/search?q=Ohonkaar+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Ohonkaar+abhikism","artwork_path":"./assets/artworks/ohonkaar.webp","tier":"Tier B: Collaboration","collaborator":"Argha Sen (Composer, Lyricist & Primary Release Artist)","notes":"Released by and through Argha Sen (Orgho) with #ABHIKISM as Featured Artist. Dual composition: all sung parts (both lyrics and tune/melody) are composed, written, and sung by Argha Sen (primary composer). #ABHIKISM contributed the rap verse (rap lyrics & rap vocals) and produced the track. Registered in IPRS Collab Batch 7 (Work No. 35410706): Abhik Chatterjee (25%), Argha Sen (25% CA), Transmic Space (50% E).","credits":"Vocals, Composition & Lyrics: Argha Sen • Rap & Music Production: #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":true},{"id":"WKS-009","title":"Hey Bhoboghurey","slug":"hey-bhoboghurey","isrc":"QZDA82078321","release_date":"2020-04-14","apple_music_url":"https://music.apple.com/us/album/hey-bhoboghurey-feat-sreemoyee/1509266866?i=1509266869&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZDA82078321","youtube_music_url":"https://music.youtube.com/search?q=Hey Bhoboghurey+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Hey Bhoboghurey+abhikism","artwork_path":"./assets/artworks/hey-bhoboghurey.webp","tier":"Tier A: 100% Solo Original (Featured Vocalist)","collaborator":"N/A (Solo)","notes":"Original composition & lyrics by Abhik (100%). Sreemoyee is credited as Performer only.","credits":"Vocals: Sreemoyee • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-008","title":"Lahaan Pan","slug":"lahaan-pan","isrc":"QZGWW2046627","release_date":"2020-03-07","apple_music_url":"https://music.apple.com/us/album/lahaan-pan-feat-shrikant-kelkar-truncated/1502142405?i=1502142408&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZGWW2046627","youtube_music_url":"https://music.youtube.com/search?q=Lahaan Pan+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Lahaan Pan+abhikism","artwork_path":"./assets/artworks/lahaan-pan.webp","tier":"Tier C: Adaptation / Traditional Re-arrangement","collaborator":"N/A (Sant Tukaram lyrics / Kumar Gandharva melody - PD)","notes":"Traditional adaptation of Sant Tukaram lyrics and Kumar Gandharva melody. Arranged by Abhik (100% writer share / 50% statutory). Registered in Solo Batch 3.","credits":"Vocals: Shrikant Kelkar • Sant Tukaram Lyrics & Kumar Gandharva Melody • Arranged & Performed by #ABHIKISM","is_adaptation":true,"language":"Marathi","is_instrumental":false,"is_hidden":false},{"id":"WKS-007","title":"Taar Kata Ektara","slug":"taar-kata-ektara","isrc":"QZGWW1944761","release_date":"2019-08-16","apple_music_url":"https://music.apple.com/us/album/taar-kata-ektara-feat-sreemoyee/1474680098?i=1474680100&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZGWW1944761","youtube_music_url":"https://music.youtube.com/search?q=Taar Kata Ektara+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Taar Kata Ektara+abhikism","artwork_path":"./assets/artworks/taar-kata-ektara.webp","tier":"Tier A: 100% Solo Original (Featured Vocalist)","collaborator":"N/A (Solo)","notes":"Original composition & lyrics by Abhik (100%). Sreemoyee is credited as Performer only.","credits":"Vocals: Sreemoyee • Written & Composed by #ABHIKISM • Rap Vocals: #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-006","title":"Ami Raja","slug":"ami-raja","isrc":"QZ22B2008820","release_date":"2018-10-07","apple_music_url":"https://music.apple.com/us/album/ami-raja-feat-diptarka-bose/1438352297?i=1438352300&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZ22B2008820","youtube_music_url":"https://music.youtube.com/search?q=Ami Raja+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Ami Raja+abhikism","artwork_path":"./assets/artworks/ami-raja.webp","tier":"Tier B: Collaboration","collaborator":"Diptarka Bose","notes":"Co-written with Diptarka Bose. Registered in Collab Batch 7: Abhik (37.5%), Diptarka (12.5%), Transmic Space (50% E).","credits":"Vocals: Diptarka Bose • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-044","title":"Monihara","slug":"monihara","isrc":"N/A","release_date":"2018","apple_music_url":"https://music.apple.com/us/album/monihara/1789746543?i=1789746545&uo=4","spotify_url":"https://open.spotify.com/search/isrc:N/A","youtube_music_url":"https://music.youtube.com/search?q=Monihara+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Monihara+abhikism","artwork_path":"./assets/artworks/monihara.webp","tier":"Tier E: Film Soundtracks / Prior Catalog","collaborator":"Zee Entertainment Enterprises Ltd","notes":"Original film work registered in 2018 (Work ID: 29650883). Repertoire Amendment Request filed on 2026-09-13 to amend classification from Instrumental (INS) to Vocal (VOC) with lyrics and role Composer/Author (CA).","credits":"Vocals: Rishi Chanda • Rap Vocals, Lyrics & Music: #ABHIKISM • Guitars: Rishi Chanda • Feature Film: Omor Shongi (2025)","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-005","title":"Dil Ka DP","slug":"dil-ka-dp","isrc":"QZ22B1801075","release_date":"2017-05-31","apple_music_url":"https://music.apple.com/us/album/dil-ka-dp/1243033984?i=1243033985&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZ22B1801075","youtube_music_url":"https://music.youtube.com/search?q=Dil Ka DP+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Dil Ka DP+abhikism","artwork_path":"./assets/artworks/dil-ka-dp.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"Original Hindi single. Vocals, lyrics & composition by #abhikism.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Hindi","is_instrumental":false,"is_hidden":false},{"id":"WKS-004","title":"Er Kom Jabo Na","slug":"er-kom-jabo-na","isrc":"QZ22B1934358","release_date":"2016-12-07","apple_music_url":"https://music.apple.com/us/album/er-kom-jabo-na-feat-shadaab-hashmi/1183617846?i=1183617981&uo=4","spotify_url":"https://open.spotify.com/search/isrc:QZ22B1934358","youtube_music_url":"https://music.youtube.com/search?q=Er Kom Jabo Na+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Er Kom Jabo Na+abhikism","artwork_path":"./assets/artworks/er-kom-jabo-na.webp","tier":"Tier A: 100% Solo Original (Featured Vocalist)","collaborator":"N/A (Solo)","notes":"Original composition & lyrics by Abhik (100%). Shadaab Hashmi is credited as Performer.","credits":"Vocals: Shadaab Hashmi • Rap Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-003","title":"DaakBaksher Gaan","slug":"daakbaksher-gaan","isrc":"USE831599537","release_date":"2016-10-12","apple_music_url":"https://music.apple.com/us/album/daakbaksher-gaan/1165555936?i=1165555950&uo=4","spotify_url":"https://open.spotify.com/track/5ZrfaZ8vM5pXGJaee4NKW1","youtube_music_url":"https://music.youtube.com/watch?v=mPZvSvhKr88","youtube_search_url":"https://www.youtube.com/watch?v=mPZvSvhKr88","artwork_path":"./assets/artworks/daakbaksher-gaan.webp","tier":"Tier C: Adaptation (Licensed via Soundrop)","collaborator":"Leonard Cohen (Original Composition)","notes":"Bengali adaptation of Leonard Cohen's Suzanne. Registered with Abhik (CA 25%), Leonard Cohen (CA 25%), Transmic Space (E 50%) in Collab Batch 7.","credits":"Vocals & Bengali Adaptation: #ABHIKISM • Composed by Leonard Cohen • Guitars: Rajkumar Sengupta","is_adaptation":true,"language":"Bengali","is_instrumental":false,"is_hidden":false,"is_featured_fallback":true},{"id":"WKS-002","title":"Chena","slug":"chena","isrc":"USE830970471","release_date":"2015-08-15","apple_music_url":"https://music.apple.com/us/album/chena/1031749186?i=1031749189&uo=4","spotify_url":"https://open.spotify.com/search/isrc:USE830970471","youtube_music_url":"https://music.youtube.com/search?q=Chena+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Chena+abhikism","artwork_path":"./assets/artworks/chena.webp","tier":"Tier B: Collaboration","collaborator":"Rishi Chanda (25% C) & Kabir Suman (50% CA)","notes":"Adaptation-cover of Chena Dukkha by Kabir Suman (50%). Abhik composed new rap lyrics/melody/production (25%). Rishi Chanda composed guitars (25%). Transmic Space registered as publisher (50% statutory). Registered in Collab Batch 7.","credits":"Vocals: Rishi Chanda & #ABHIKISM • Lyrics: Kabir Suman & #ABHIKISM • Music: Rishi Chanda & #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false},{"id":"WKS-001","title":"Dukkhobilaashita","slug":"dukkhobilaashita","isrc":"USE830954878","release_date":"2014-12-29","apple_music_url":"https://music.apple.com/us/album/dukkhobilaashita/954697195?i=954697200&uo=4","spotify_url":"https://open.spotify.com/search/isrc:USE830954878","youtube_music_url":"https://music.youtube.com/search?q=Dukkhobilaashita+abhikism","youtube_search_url":"https://www.youtube.com/results?search_query=Dukkhobilaashita+abhikism","artwork_path":"./assets/artworks/dukkhobilaashita.webp","tier":"Tier A: 100% Solo Original","collaborator":"N/A (Solo)","notes":"100% original work. Role: Composer/Author (CA). 100% Performing & Mechanical share.","credits":"Vocals: #ABHIKISM • Written & Composed by #ABHIKISM","is_adaptation":false,"language":"Bengali","is_instrumental":false,"is_hidden":false}];
 
+    const EMBEDDED_NEWS_FEED = [{"id":"news-2026-12-04-er-kom-jabo-na-10yr","slug":"er-kom-jabo-na-10-year-anniversary","title":"Er Kom Jabo Na marks 10 years","category":"music","date":"2026-12-04","summary":"A decade since the December 7, 2016 release featuring vocals by Shadaab Hashmi, with rap vocals, lyrics, and composition by #ABHIKISM.","body":"Featured first in the Release View carousel during its 10-year anniversary window. Listen across Spotify, Apple Music, YouTube Music, YouTube, and Amazon Music.","cta_label":"Open Track","cta_url":"https://songs.abhikism.com/er-kom-jabo-na","deadline":null,"pinned":true,"quotes":[]},{"id":"news-2026-12-04-abhikism-hallmark-relaunch","slug":"abhikism-com-hallmark-upgrade","title":"New multi-item Featured carousel & compact Discography hub live","category":"code","date":"2026-12-04","summary":"Rebuilt abhikism.com and songs.abhikism.com with zero-warning Hallmark design polish, swipeable multi-rule Featured releases, a single-icon Discography filter popover, and 95% lighter payloads.","body":"Backed by Cloudflare Dual-CA HTTPS across all five #ABHIKISM domains and automated 6-hourly TLS and uptime monitoring.","cta_label":"Browse Discography","cta_url":"https://abhikism.com/#discography","deadline":null,"pinned":false,"quotes":[]},{"id":"news-2026-12-03-games-arcade-live","slug":"interactive-song-games-arcade","title":"Play #ABHIKISM interactive song games on games.abhikism.com","category":"games","date":"2026-12-03","summary":"Play DaakBaksher Gaan (Saul Bass 2D wind and postbox game) and Taar Kata Ektara (first-person French Vogue experience) with unified cross-game leaderboards.","body":"Every game runs directly in mobile and desktop browsers with instant 9:16 completion certificates and live community rankings.","cta_label":"Open Games Arcade","cta_url":"https://games.abhikism.com/","deadline":null,"pinned":false,"quotes":[]},{"id":"news-2026-12-01-creative-tech-consulting","slug":"creative-tech-innovation-consulting","title":"Creative-tech pipelines & innovation advisory","category":"consulting","date":"2026-12-01","summary":"Hands-on engineering and advisory for studios, founders, and creators building AI production workflows, IP systems, and web applications.","body":"Published by Transmic Space. Reach out via LinkedIn for collaboration, speaking, or architecture reviews.","cta_label":"Connect on LinkedIn","cta_url":"https://www.linkedin.com/in/abhikism","deadline":null,"pinned":false,"quotes":[]}];
+    let NEWS_FEED_DATA = Array.isArray(EMBEDDED_NEWS_FEED) ? EMBEDDED_NEWS_FEED : [];
+    let currentNewsCategory = 'all';
+    let highlightedNewsSlug = '';
+
+    const NEWS_CATEGORY_LABELS = {
+      all: 'All',
+      music: 'Music',
+      games: 'Games',
+      festival: 'Festivals',
+      code: 'Code & Apps',
+      community: 'Community',
+      consulting: 'Consulting'
+    };
+
+    function getNewsDeadlineLabel(deadlineStr) {
+      if (!deadlineStr) return null;
+      const parts = String(deadlineStr).split('T')[0].split('-');
+      if (parts.length < 3) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const end = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      const diff = Math.round((end.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      if (diff < 0) return null;
+      if (diff === 0) return 'Ends today';
+      if (diff === 1) return 'Ends tomorrow';
+      return `${diff} days left`;
+    }
+
+    function updateNewsLiveDot() {
+      const dot = document.getElementById('news-live-dot');
+      if (!dot) return;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const hasLive = NEWS_FEED_DATA.some(item => {
+        if (getNewsDeadlineLabel(item.deadline)) return true;
+        if (!item.date) return false;
+        const p = String(item.date).split('T')[0].split('-');
+        if (p.length < 3) return false;
+        const dt = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+        const age = Math.round((today.getTime() - dt.getTime()) / (1000 * 60 * 60 * 24));
+        return age >= 0 && age <= 7;
+      });
+      dot.classList.toggle('visible', hasLive);
+    }
+
+    function injectNewsJsonLd() {
+      if (!NEWS_FEED_DATA || NEWS_FEED_DATA.length === 0) return;
+      let el = document.getElementById('news-jsonld');
+      if (!el) {
+        el = document.createElement('script');
+        el.type = 'application/ld+json';
+        el.id = 'news-jsonld';
+        document.head.appendChild(el);
+      }
+      const items = NEWS_FEED_DATA.slice(0, 12).map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': item.deadline ? 'Event' : 'NewsArticle',
+          headline: item.title,
+          name: item.title,
+          datePublished: item.date,
+          description: item.summary,
+          url: `https://abhikism.com/#news/${item.slug}`,
+          author: { '@type': 'Person', name: 'Abhik Chatterjee (#ABHIKISM)' }
+        }
+      }));
+      el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: items });
+    }
+
+    function renderNewsModal() {
+      const filtersEl = document.getElementById('news-modal-filters');
+      const listEl = document.getElementById('news-feed-list');
+      if (!filtersEl || !listEl) return;
+
+      const presentCats = ['all'];
+      ['music', 'games', 'festival', 'code', 'community', 'consulting'].forEach(c => {
+        if (NEWS_FEED_DATA.some(item => item.category === c)) presentCats.push(c);
+      });
+
+      filtersEl.innerHTML = presentCats.map(cat => `
+        <button type="button" class="filter-chip ${currentNewsCategory === cat ? 'active' : ''}" onclick="setNewsCategory('${cat}')">
+          ${escapeHtml(NEWS_CATEGORY_LABELS[cat] || cat)}
+        </button>
+      `).join('');
+
+      const sorted = [...NEWS_FEED_DATA]
+        .filter(item => currentNewsCategory === 'all' || item.category === currentNewsCategory)
+        .sort((a, b) => {
+          if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+          return String(b.date || '').localeCompare(String(a.date || ''));
+        });
+
+      if (sorted.length === 0) {
+        listEl.innerHTML = `<div class="empty-grid-msg">No updates in this category yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = sorted.map(item => {
+        const deadlineLabel = getNewsDeadlineLabel(item.deadline);
+        const catLabel = NEWS_CATEGORY_LABELS[item.category] || 'Update';
+        const datePretty = formatExactReleaseDate(item.date);
+        const isHi = highlightedNewsSlug && item.slug === highlightedNewsSlug;
+        const quotesHtml = Array.isArray(item.quotes) && item.quotes.length > 0
+          ? `<div class="news-quotes-box">${item.quotes.map(q => `
+              <div>
+                <div class="news-quote-line">&ldquo;${escapeHtml(q.text || '')}&rdquo;</div>
+                ${q.author ? `<div class="news-quote-author">${escapeHtml(q.author)}${q.platform ? ', ' + escapeHtml(q.platform) : ''}</div>` : ''}
+              </div>
+            `).join('')}</div>`
+          : '';
+        const ctaHtml = item.cta_url
+          ? `<a href="${escapeHtml(item.cta_url)}" class="news-cta-link" ${item.cta_url.startsWith('http') && !item.cta_url.includes('abhikism.com/#') ? 'target="_blank" rel="noopener"' : 'onclick="closeNewsModal()"'}>${escapeHtml(item.cta_label || 'Learn more')}</a>`
+          : '<span></span>';
+
+        return `
+          <article class="news-item-card ${isHi ? 'highlighted' : ''}" id="news-card-${escapeHtml(item.slug)}">
+            <div class="news-item-meta">
+              <div class="news-item-badges">
+                <span class="news-cat-pill">${escapeHtml(catLabel)}</span>
+                ${deadlineLabel ? `<span class="news-deadline-pill">${escapeHtml(deadlineLabel)}</span>` : ''}
+              </div>
+              <span class="news-date-text">${escapeHtml(datePretty)}</span>
+            </div>
+            <h3 class="news-item-title">${escapeHtml(item.title)}</h3>
+            <p class="news-item-summary">${escapeHtml(item.summary)}</p>
+            ${item.body ? `<p class="news-item-body">${escapeHtml(item.body)}</p>` : ''}
+            ${quotesHtml}
+            <div class="news-item-actions">
+              ${ctaHtml}
+              <button type="button" class="btn-card-onelink" onclick="copyNewsLink('${escapeHtml(item.slug)}')">
+                ${UI_ICONS.link}<span>Share</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setNewsCategory(cat) {
+      currentNewsCategory = cat;
+      renderNewsModal();
+    }
+
+    function openNewsModal(slug = '') {
+      highlightedNewsSlug = slug || '';
+      if (slug) currentNewsCategory = 'all';
+      renderNewsModal();
+      const overlay = document.getElementById('news-modal-overlay');
+      if (overlay) overlay.classList.add('open');
+      if (slug) {
+        const target = document.getElementById(`news-card-${slug}`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function closeNewsModal() {
+      const overlay = document.getElementById('news-modal-overlay');
+      if (overlay) overlay.classList.remove('open');
+      highlightedNewsSlug = '';
+    }
+
+    function copyNewsLink(slug) {
+      const host = (window.location.hostname || '').includes('songs.abhikism.com') ? 'https://songs.abhikism.com' : 'https://abhikism.com';
+      const url = `${host}/#news/${slug}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast(`Copied news link: ${url}`)).catch(() => { fallbackCopyText(url); showToast(`Copied news link: ${url}`); });
+      } else {
+        fallbackCopyText(url);
+        showToast(`Copied news link: ${url}`);
+      }
+    }
+
+    async function refreshLiveNewsFeed() {
+      if (window.location.protocol === 'file:') return;
+      try {
+        const url = '/assets/news_feed.json?v=' + Math.floor(Date.now() / 60000);
+        const resp = await fetch(url);
+        if (!resp.ok) return;
+        const fresh = await resp.json();
+        if (Array.isArray(fresh) && fresh.length > 0) {
+          NEWS_FEED_DATA = fresh;
+          updateNewsLiveDot();
+          injectNewsJsonLd();
+          if (document.getElementById('news-modal-overlay')?.classList.contains('open')) {
+            renderNewsModal();
+          }
+        }
+      } catch (e) {}
+    }
+
     function getDrawerCatalog() {
       return sortTracksReverseChronological(CATALOG_DATA.filter(t => showHidden || !t.is_hidden));
     }
@@ -3679,6 +4162,9 @@
       }
       initTheme();
       initSwipeGestures();
+      updateNewsLiveDot();
+      injectNewsJsonLd();
+      refreshLiveNewsFeed();
       updateFilterCounts();
       renderCatalogList(getDrawerCatalog());
       filterHubSongs();
@@ -3806,7 +4292,9 @@
       }
       const isExplicitHubHash = rawHash === 'discography' || rawHash === 'hub';
       const isExplicitFeaturedHash = rawHash === 'featured' || rawHash === 'release';
-      let songSlug = (rawHash && !isExplicitHubHash && !isExplicitFeaturedHash) ? rawHash : (urlParams.get('song') || urlParams.get('track'));
+      const isNewsHash = normHash === 'news' || normHash.startsWith('news/');
+      const newsSlugFromHash = normHash.startsWith('news/') ? rawHash.slice(5).replace(/\/+$/, '') : '';
+      let songSlug = (rawHash && !isExplicitHubHash && !isExplicitFeaturedHash && !isNewsHash) ? rawHash : (urlParams.get('song') || urlParams.get('track'));
       const view = urlParams.get('view');
 
       const pathSegments = window.location.pathname.split('/').filter(Boolean);
@@ -3835,7 +4323,11 @@
 
       const isSongsRoot = pathSegments.length === 0 || (pathSegments.length === 1 && (pathSegments[0] === 'songs' || pathSegments[0] === 'index.html' || pathSegments[0] === 'onelink.html' || pathSegments[0] === '404.html'));
 
-      if (view === 'single' || view === 'featured' || isExplicitFeaturedHash) {
+      if (isNewsHash || urlParams.get('modal') === 'news') {
+        renderFeaturedCarousel(0, false);
+        switchView('hub', false);
+        openNewsModal(newsSlugFromHash || urlParams.get('news') || '');
+      } else if (view === 'single' || view === 'featured' || isExplicitFeaturedHash) {
         if (songSlug) {
           resolveActiveSong(songSlug);
           switchView('single', false, true);
@@ -4319,6 +4811,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeFilterPopover();
+        closeNewsModal();
         return;
       }
       const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
