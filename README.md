@@ -1,6 +1,6 @@
-# #ABHIKISM — Universal OneLink & Discography
+# #abhikism — Universal OneLink & Discography
 
-Official Discography, Universal OneLink Engine, and Repertoire Catalog for **#ABHIKISM**.
+Official Discography, Universal OneLink Engine, and Repertoire Catalog for **#abhikism**.
 
 - **Live Production URL**: [https://songs.abhikism.com](https://songs.abhikism.com)
 - **Primary Domain**: [https://www.abhikism.com](https://www.abhikism.com)
