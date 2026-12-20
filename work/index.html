@@ -175,12 +175,87 @@
   .channel-handle { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); }
   .channel-cta { font-size: 14px; font-weight: 500; color: var(--color-accent); white-space: nowrap; }
 
+  /* Live Google-Sheet AI Showcase */
+  .ai-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--color-rule);
+  }
+  .ai-search-wrap { flex: 1 1 280px; max-width: 440px; }
+  .ai-search {
+    width: 100%; height: 44px; padding: 0 14px;
+    background: var(--color-paper); color: var(--color-ink);
+    border: 1px solid var(--color-rule); border-radius: 2px;
+    font-family: var(--font-body); font-size: 15px;
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .ai-search::placeholder { color: var(--color-muted); }
+  .ai-search:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-accent); }
+  .ai-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .ai-count { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-muted); margin-right: 4px; }
+  .ai-btn {
+    height: 40px; padding: 0 14px; border-radius: 2px; cursor: pointer;
+    background: var(--color-paper); color: var(--color-ink);
+    border: 1px solid var(--color-rule); font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .ai-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .ai-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .ai-btn[aria-expanded="true"] { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+  .ai-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .ai-filter-bar[hidden] { display: none; }
+  .ai-tag-btn {
+    padding: 6px 11px; border-radius: 2px; cursor: pointer;
+    background: var(--color-paper); color: var(--color-ink-2);
+    border: 1px solid var(--color-rule); font-family: var(--font-mono);
+    font-size: 11.5px; letter-spacing: 0.02em;
+    transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .ai-tag-btn:hover { border-color: var(--color-accent); color: var(--color-ink); }
+  .ai-tag-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .ai-tag-btn.is-active { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); font-weight: 500; }
+  .ai-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .ai-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 20px; border: 1px solid var(--color-rule); border-radius: 2px;
+    background: var(--color-paper);
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .ai-card:hover { border-color: var(--color-accent); }
+  .ai-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .ai-card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--color-ink); line-height: 1.08; }
+  .ai-card h3 a { text-decoration: none; color: var(--color-ink); }
+  .ai-card h3 a:hover { color: var(--color-accent); text-decoration: underline; text-decoration-color: var(--color-accent); }
+  .ai-open-link { font-family: var(--font-mono); font-size: 11.5px; color: var(--color-accent); white-space: nowrap; text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 1px; }
+  .ai-open-link:hover { border-bottom-color: var(--color-accent); }
+  .ai-desc { font-size: 14px; color: var(--color-ink-2); margin-bottom: 14px; line-height: 1.5; }
+  .ai-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .ai-tag-chip {
+    padding: 3px 8px; border-radius: 2px; cursor: pointer;
+    background: var(--color-paper-2); color: var(--color-muted);
+    border: 1px solid var(--color-rule); font-family: var(--font-mono);
+    font-size: 11px; text-transform: none; letter-spacing: 0;
+    transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .ai-tag-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .ai-credits { border-top: 1px solid var(--color-rule); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--color-muted); }
+  .ai-empty {
+    grid-column: 1 / -1; padding: 36px 24px; text-align: center;
+    border: 1px solid var(--color-rule); background: var(--color-paper);
+    color: var(--color-muted); font-size: 15px;
+  }
+  .ai-fallback-note { margin-top: 16px; font-size: 13px; color: var(--color-muted); }
+
   footer.site-foot { padding: 36px 0 48px; font-size: 14px; color: var(--color-muted); }
   .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
   @media (max-width: 960px) {
     .hero-grid, .films-grid, .featured-ads-grid, .two-col { grid-template-columns: minmax(0, 1fr); }
+    .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .spot-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+  @media (max-width: 640px) {
+    .ai-grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 580px) {
     .wrap { padding-left: 18px; padding-right: 18px; }
@@ -222,6 +297,7 @@
         <div class="spec-row"><span class="spec-label">Short Film Scores</span><span class="spec-val">251, Cabbage, and Girl in Bombay, That</span></div>
         <div class="spec-row"><span class="spec-label">Featured Music Videos</span><span class="spec-val">Chandaa and Taar Kata Ektara</span></div>
         <div class="spec-row"><span class="spec-label">Featured Ad Films</span><span class="spec-val">Parle-G and Hindustan Unilever</span></div>
+        <div class="spec-row"><span class="spec-label">AI Workflow Index</span><span class="spec-val"><a href="#ai-showcase">Live Google Sheet showcase</a></span></div>
         <div class="spec-row"><span class="spec-label">Direct Contact</span><span class="spec-val">LinkedIn and Instagram DM</span></div>
       </div>
     </div>
@@ -350,7 +426,35 @@
     </div>
   </section>
 
-  <section class="block block-alt" id="contact">
+  <section class="block block-alt" id="ai-showcase">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ai-showcase-heading">Creative AI assisted Workflow Showcase</h2>
+        <p class="sec-note" id="ai-showcase-note">#abhikism: AI-native (HITL) creative production workflows synced live from Google Sheets.</p>
+      </div>
+
+      <div class="ai-toolbar">
+        <div class="ai-search-wrap">
+          <input type="search" id="ai-search" class="ai-search" placeholder="Search workflows, tags, or credits..." aria-label="Search AI showcase workflows">
+        </div>
+        <div class="ai-controls">
+          <span class="ai-count" id="ai-count" aria-live="polite">Loading live sheet...</span>
+          <button type="button" class="ai-btn" id="ai-toggle-filters" aria-expanded="false" aria-controls="ai-filter-bar">Filter by tag</button>
+          <button type="button" class="ai-btn" id="ai-resync-btn">Resync</button>
+        </div>
+      </div>
+
+      <div class="ai-filter-bar" id="ai-filter-bar" hidden aria-label="Filter AI showcase by tag"></div>
+
+      <div class="ai-grid" id="ai-showcase-grid">
+        <div class="ai-empty">Loading live workflows from Google Sheets...</div>
+      </div>
+
+      <p class="ai-fallback-note">Updates automatically whenever a row is edited in the linked Google Sheet.</p>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
     <div class="wrap two-col">
       <div>
         <h2>HITL AI and generative media practice</h2>
@@ -394,6 +498,339 @@
     <span><a href="/">Back to Home</a></span>
   </div>
 </footer>
+
+<script>
+(function () {
+  const CONTENT_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSQth_e3GzB5Jygos21LL5LP5g4s2LIijzwezvetmStDrqNw9o-u8X6v0RUMMTZ23jVVFp2KczkfPZA/pub?gid=0&single=true&output=csv";
+  const STRUCTURE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSQth_e3GzB5Jygos21LL5LP5g4s2LIijzwezvetmStDrqNw9o-u8X6v0RUMMTZ23jVVFp2KczkfPZA/pub?gid=1303841233&single=true&output=csv";
+  const DISPLAY_ORDER = [
+    "All",
+    "Video Generation",
+    "VFX Generation",
+    "Music Video",
+    "Action / Choreography",
+    "AI Music Production",
+    "Audio Production",
+    "AI Lyrics",
+    "AI Vocals",
+    "Foleys (SFX) Generation",
+    "Feature Film Song Dub",
+    "Motion Transfer",
+    "Image Generation",
+    "AI Photoshoot",
+    "Wellness / Spiritual",
+    "Marketing & Ads",
+    "Vertical Content"
+  ];
+
+  let allRows = [];
+  let allTags = new Set(["All"]);
+  let activeTag = "All";
+  let query = "";
+  let filtersOpen = false;
+
+  const headingEl = document.getElementById("ai-showcase-heading");
+  const noteEl = document.getElementById("ai-showcase-note");
+  const searchEl = document.getElementById("ai-search");
+  const countEl = document.getElementById("ai-count");
+  const toggleBtn = document.getElementById("ai-toggle-filters");
+  const resyncBtn = document.getElementById("ai-resync-btn");
+  const filterBar = document.getElementById("ai-filter-bar");
+  const gridEl = document.getElementById("ai-showcase-grid");
+
+  function cleanBrand(value) {
+    return String(value || "")
+      .replace(/Abhik\s+Chatterjee/gi, "#abhikism")
+      .replace(/#ABHIKISM/g, "#abhikism")
+      .replace(/#Abhikism/g, "#abhikism")
+      .replace(/\s*[\u2013\u2014]\s*/g, " - ")
+      .trim();
+  }
+
+  function safeUrl(raw) {
+    const val = String(raw || "").trim();
+    if (!val) return "";
+    try {
+      const parsed = new URL(val);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed.href;
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(field);
+          field = "";
+        } else if (ch === "\n") {
+          row.push(field);
+          if (row.some(c => c.trim() !== "")) rows.push(row);
+          row = [];
+          field = "";
+        } else if (ch !== "\r") {
+          field += ch;
+        }
+      }
+    }
+    row.push(field);
+    if (row.some(c => c.trim() !== "")) rows.push(row);
+    return rows;
+  }
+
+  function csvToObjects(rows) {
+    if (!rows.length) return [];
+    const headers = rows[0].map(h => h.trim());
+    return rows.slice(1).map(r => {
+      const obj = {};
+      headers.forEach((h, idx) => {
+        obj[h] = (r[idx] || "").trim();
+      });
+      return obj;
+    });
+  }
+
+  function getTagRank(tag) {
+    const lower = tag.toLowerCase();
+    const idx = DISPLAY_ORDER.findIndex(o => {
+      const ol = o.toLowerCase();
+      return lower === ol || lower.includes(ol) || ol.includes(lower);
+    });
+    return idx === -1 ? 999 : idx;
+  }
+
+  function renderStructure(rows) {
+    const map = {};
+    rows.forEach(r => {
+      if (r[0] && r[1]) map[r[0].trim()] = cleanBrand(r[1]);
+    });
+    if (map["Header"] && headingEl) {
+      headingEl.textContent = map["Header"];
+    }
+    if (map["Highlight Names"] && noteEl) {
+      noteEl.textContent = map["Highlight Names"] + " (synced live from Google Sheets).";
+    }
+  }
+
+  function renderFilters() {
+    filterBar.textContent = "";
+    const sorted = Array.from(allTags).sort((a, b) => getTagRank(a) - getTagRank(b) || a.localeCompare(b));
+    sorted.forEach(tag => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ai-tag-btn" + (activeTag === tag ? " is-active" : "");
+      btn.textContent = tag;
+      btn.setAttribute("aria-pressed", activeTag === tag ? "true" : "false");
+      btn.addEventListener("click", () => {
+        activeTag = tag;
+        renderFilters();
+        renderGrid();
+      });
+      filterBar.appendChild(btn);
+    });
+  }
+
+  function renderGrid() {
+    gridEl.textContent = "";
+    let filtered = allRows.filter(item => {
+      if (activeTag !== "All") {
+        let matched = false;
+        for (let i = 1; i <= 11; i++) {
+          if (cleanBrand(item["Tag " + i]) === activeTag) {
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) return false;
+      }
+      if (query) {
+        const parts = [
+          item["Showcase Item"],
+          item["Description"],
+          item["Link"]
+        ];
+        for (let i = 1; i <= 11; i++) parts.push(item["Tag " + i]);
+        for (let i = 1; i <= 4; i++) parts.push(item["Name" + i + " - Role"]);
+        const hay = cleanBrand(parts.join(" ")).toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    countEl.textContent = "Showing " + filtered.length + " of " + allRows.length + " workflows";
+
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "ai-empty";
+      empty.textContent = "No matching workflows found. Try clearing the search or selecting All.";
+      gridEl.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "ai-card";
+
+      const top = document.createElement("div");
+      const head = document.createElement("div");
+      head.className = "ai-card-head";
+
+      const titleText = cleanBrand(item["Showcase Item"]) || "Workflow Entry";
+      const linkUrl = safeUrl(item["Link"]);
+      const h3 = document.createElement("h3");
+      if (linkUrl) {
+        const aTitle = document.createElement("a");
+        aTitle.href = linkUrl;
+        aTitle.target = "_blank";
+        aTitle.rel = "noopener noreferrer";
+        aTitle.textContent = titleText;
+        h3.appendChild(aTitle);
+      } else {
+        h3.textContent = titleText;
+      }
+      head.appendChild(h3);
+
+      if (linkUrl) {
+        const openA = document.createElement("a");
+        openA.className = "ai-open-link";
+        openA.href = linkUrl;
+        openA.target = "_blank";
+        openA.rel = "noopener noreferrer";
+        openA.textContent = "Open";
+        head.appendChild(openA);
+      }
+      top.appendChild(head);
+
+      const descText = cleanBrand(item["Description"]);
+      if (descText) {
+        const p = document.createElement("p");
+        p.className = "ai-desc";
+        p.textContent = descText;
+        top.appendChild(p);
+      }
+
+      const itemTags = [];
+      for (let i = 1; i <= 5; i++) {
+        const t = cleanBrand(item["Tag " + i]);
+        if (t && !itemTags.includes(t)) itemTags.push(t);
+      }
+      if (itemTags.length) {
+        const tagsWrap = document.createElement("div");
+        tagsWrap.className = "ai-tags";
+        itemTags.forEach(t => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "ai-tag-chip";
+          chip.textContent = t;
+          chip.addEventListener("click", () => {
+            activeTag = t;
+            if (!filtersOpen) {
+              filtersOpen = true;
+              filterBar.hidden = false;
+              toggleBtn.setAttribute("aria-expanded", "true");
+              toggleBtn.textContent = "Hide tags";
+            }
+            renderFilters();
+            renderGrid();
+          });
+          tagsWrap.appendChild(chip);
+        });
+        top.appendChild(tagsWrap);
+      }
+
+      card.appendChild(top);
+
+      const credits = [];
+      for (let i = 1; i <= 4; i++) {
+        const c = cleanBrand(item["Name" + i + " - Role"]);
+        if (c && c !== "-") credits.push(c);
+      }
+      if (credits.length) {
+        const credWrap = document.createElement("div");
+        credWrap.className = "ai-credits";
+        credits.forEach(c => {
+          const span = document.createElement("span");
+          span.textContent = c;
+          credWrap.appendChild(span);
+        });
+        card.appendChild(credWrap);
+      }
+
+      gridEl.appendChild(card);
+    });
+  }
+
+  async function loadSheet() {
+    countEl.textContent = "Syncing live sheet...";
+    const ts = Date.now();
+    try {
+      const [sRes, cRes] = await Promise.all([
+        fetch(STRUCTURE_URL + "&t=" + ts, { cache: "no-store" }),
+        fetch(CONTENT_URL + "&t=" + ts, { cache: "no-store" })
+      ]);
+      if (sRes.ok) {
+        const sText = await sRes.text();
+        renderStructure(parseCsv(sText));
+      }
+      if (!cRes.ok) throw new Error("Content sheet HTTP " + cRes.status);
+      const cText = await cRes.text();
+      allRows = csvToObjects(parseCsv(cText));
+      allTags = new Set(["All"]);
+      allRows.forEach(item => {
+        for (let i = 1; i <= 11; i++) {
+          const t = cleanBrand(item["Tag " + i]);
+          if (t) allTags.add(t);
+        }
+      });
+      renderFilters();
+      renderGrid();
+    } catch (err) {
+      countEl.textContent = "Sheet unavailable";
+      gridEl.textContent = "";
+      const empty = document.createElement("div");
+      empty.className = "ai-empty";
+      empty.textContent = "Could not load the live Google Sheet right now. Click Resync to try again.";
+      gridEl.appendChild(empty);
+    }
+  }
+
+  searchEl.addEventListener("input", () => {
+    query = searchEl.value.trim().toLowerCase();
+    renderGrid();
+  });
+
+  toggleBtn.addEventListener("click", () => {
+    filtersOpen = !filtersOpen;
+    filterBar.hidden = !filtersOpen;
+    toggleBtn.setAttribute("aria-expanded", filtersOpen ? "true" : "false");
+    toggleBtn.textContent = filtersOpen ? "Hide tags" : "Filter by tag";
+  });
+
+  resyncBtn.addEventListener("click", loadSheet);
+
+  loadSheet();
+})();
+</script>
 
 </body>
 </html>
