@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#abhikism: Creative Tools Lab</title>
+<meta name="description" content="Five free zero-signup creative browser tools by #abhikism: Fontism, artistan, Anno, IcosaDepth, and MindFlow.">
+<link rel="canonical" href="https://abhikism.com/tools/">
+<link rel="icon" type="image/webp" href="/assets/brand-logo.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="#abhikism">
+<meta property="og:title" content="#abhikism: Creative Tools Lab">
+<meta property="og:description" content="Five standalone zero-signup browser utilities for designers, musicians, and filmmakers: Fontism, artistan, Anno, IcosaDepth, and MindFlow.">
+<meta property="og:url" content="https://abhikism.com/tools/">
+<meta property="og:image" content="https://abhikism.com/assets/og-abhikism.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="#abhikism: Creative Tools Lab">
+<meta name="twitter:description" content="Five standalone zero-signup browser utilities by #abhikism: Fontism, artistan, Anno, IcosaDepth, and MindFlow.">
+<meta name="twitter:image" content="https://abhikism.com/assets/og-abhikism.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&family=Sofia+Sans+Extra+Condensed:wght@200;400&display=swap" rel="stylesheet">
+<style>
+  /* Hallmark | darkroom: amber | genre atmospheric | 2026-12-20 */
+  :root {
+    --color-paper: oklch(12.5% 0.008 55);
+    --color-paper-2: oklch(16% 0.009 55);
+    --color-ink: oklch(92% 0.012 78);
+    --color-ink-2: oklch(80% 0.012 75);
+    --color-muted: oklch(66% 0.012 65);
+    --color-rule: oklch(29% 0.010 55);
+    --color-accent: oklch(73% 0.15 58);
+    --color-accent-ink: oklch(12.5% 0.008 55);
+    --color-focus: oklch(73% 0.15 58);
+    --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
+    --font-body: "Barlow", ui-sans-serif, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --dur-micro: 140ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.56;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 4px; }
+  a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+  a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  header.site-nav { border-bottom: 1px solid var(--color-rule); padding: 22px 0; }
+  .nav-inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 18px; }
+  .wordmark { font-family: var(--font-display); font-size: 32px; font-weight: 400; color: var(--color-ink); text-decoration: none; letter-spacing: 0.01em; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--color-ink-2); }
+  .nav-links a[aria-current="page"], .nav-links a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 6px; }
+
+  .hero { padding: 60px 0 46px; border-bottom: 1px solid var(--color-rule); }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(46px, 6.2vw, 80px);
+    font-weight: 200;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    line-height: 1.0;
+    color: var(--color-ink);
+    margin-bottom: 16px;
+  }
+  .hero-lead { font-size: 17.5px; font-weight: 300; max-width: 64ch; }
+
+  .tools-list { padding: 48px 0 72px; }
+  .tool-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: center;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .tool-row:first-child { border-top: 1px solid var(--color-ink); }
+  .tool-num { font-family: var(--font-mono); font-size: 14px; color: var(--color-accent); }
+  .tool-title { font-family: var(--font-display); font-size: 34px; font-weight: 400; color: var(--color-ink); line-height: 1.08; margin-bottom: 5px; }
+  .tool-desc { font-size: 14.5px; color: var(--color-ink-2); }
+  .tool-meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-muted); }
+  .btn-open {
+    display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px;
+    background: var(--color-accent); color: var(--color-accent-ink); border: 1px solid var(--color-accent);
+    font-family: var(--font-display); font-size: 19px; font-weight: 400; text-transform: uppercase;
+    letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .btn-open:hover { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+
+  footer.site-foot { padding: 32px 0 44px; border-top: 1px solid var(--color-rule); font-size: 14px; color: var(--color-muted); }
+  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+  @media (max-width: 860px) {
+    .tool-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+  @media (max-width: 580px) {
+    .wrap { padding-left: 18px; padding-right: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="/">#abhikism</a>
+    <ul class="nav-links">
+      <li><a href="https://songs.abhikism.com/" target="_blank" rel="noopener">Music</a></li>
+      <li><a href="https://games.abhikism.com/" target="_blank" rel="noopener">Song Games</a></li>
+      <li><a href="/tools/" aria-current="page">Tools Lab</a></li>
+      <li><a href="/work/">Work &amp; Enquiries</a></li>
+      <li><a href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Creative tools lab</h1>
+    <p class="hero-lead">
+      Five standalone zero-signup browser utilities by #abhikism. Built to run directly in your browser with no accounts, downloads, or tracking.
+    </p>
+  </section>
+
+  <section class="tools-list" aria-label="Browser tools">
+    <div class="tool-row">
+      <div class="tool-num">01</div>
+      <div>
+        <div class="tool-title">Fontism</div>
+        <div class="tool-desc">Interactive browser font inspector and specimen utility powered by OpenType.js.</div>
+      </div>
+      <div class="tool-meta">/tools/fontism/</div>
+      <a class="btn-open" href="/tools/fontism/">Launch Fontism</a>
+    </div>
+
+    <div class="tool-row">
+      <div class="tool-num">02</div>
+      <div>
+        <div class="tool-title">artistan</div>
+        <div class="tool-desc">Artist planning and creative release dashboard.</div>
+      </div>
+      <div class="tool-meta">/tools/artistan/</div>
+      <a class="btn-open" href="/tools/artistan/">Launch artistan</a>
+    </div>
+
+    <div class="tool-row">
+      <div class="tool-num">03</div>
+      <div>
+        <div class="tool-title">Anno</div>
+        <div class="tool-desc">Standalone browser annotation workspace for visual notes and creative review.</div>
+      </div>
+      <div class="tool-meta">/tools/anno/</div>
+      <a class="btn-open" href="/tools/anno/">Launch Anno</a>
+    </div>
+
+    <div class="tool-row">
+      <div class="tool-num">04</div>
+      <div>
+        <div class="tool-title">IcosaDepth</div>
+        <div class="tool-desc">Interactive 3D icosahedron and depth visual generator powered by Three.js.</div>
+      </div>
+      <div class="tool-meta">/tools/icosadepth/</div>
+      <a class="btn-open" href="/tools/icosadepth/">Launch IcosaDepth</a>
+    </div>
+
+    <div class="tool-row">
+      <div class="tool-num">05</div>
+      <div>
+        <div class="tool-title">MindFlow</div>
+        <div class="tool-desc">Browser flowchart architecture workspace with direct PNG and PDF export.</div>
+      </div>
+      <div class="tool-meta">/tools/mindflow/</div>
+      <a class="btn-open" href="/tools/mindflow/">Launch MindFlow</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>#abhikism: Creative Tools Lab</span>
+    <span><a href="/">Back to Home</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

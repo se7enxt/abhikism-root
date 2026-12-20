@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- 
+=============================================================================
+[CONTEXTUAL_LOG]
+=============================================================================
+[ORIGIN]: Font Design Architecture playbook translation into a functional SPA.
+[GOAL]: Real-time, safe-from-all-sides custom font creation without APIs/LLMs.
+[CONSTRAINTS]: Single HTML file, vanilla JS, opentype.js for local TTF compile.
+
+[WAF_RESTRICTION_LOG (CRITICAL SECURITY DIRECTIVE)]: 
+NEVER use Base64 encoding for fonts (`data:font/truetype;charset=utf-8;base64,`). 
+NEVER leave byte-to-base64 conversion functions in the code.
+NEVER use the native `new FontFace()` API. 
+These methods trigger strict Web Application Firewalls (WAF) resulting in a 403 
+Forbidden block. ALWAYS use `Blob` and `URL.createObjectURL()` injected into a 
+standard `<style>` tag for dynamic rendering, and revoke the URL to prevent memory leaks.
+
+[CORE_FUNDAMENTAL]: Parametric Grid-Based Geometry Engine (boolean matrix) 
+                    to guarantee mathematically safe, non-overlapping paths.
+[HISTORY_LOG]:
+  - v1.0.0 - v3.9.0: Grid mapping, Topological Layers, Baseline UI, Save/Load.
+  - v4.0.0 - v5.0.4: Live Drag-to-draw, Typographical Updates, Auto-scaling.
+  - v5.0.5 - v5.0.6: Spatially-aware interactive Tooltip Tour.
+  - v6.0.0 - v6.0.1: Light/Dark Theme toggle, Global Baseline UI.
+  - v6.0.2 - v6.0.3: Mobile optimization and first WAF bypass attempt.
+  - v6.0.4 (Current):
+    [Process Alignment]: Fully resolved the 403 Forbidden WAF error. Completely 
+                         purged residual byte-encoding logic. Re-engineered the 
+                         Live Preview to securely mount TTF ArrayBuffers via `Blob` 
+                         and `URL.createObjectURL()`.
+    [Core_Fundamental_Check]: Added `URL.revokeObjectURL()` garbage collection to 
+                              prevent memory leaks during high-frequency live edits.
+    [State]: Logged, Solved, Tested.
+[MAINTENANCE_DIRECTIVE]: READ & UPDATE THIS LOG BEFORE ANY EDIT.
+=============================================================================
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fontism V6.0.4</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; overflow: hidden; transition: background-color 0.3s, color 0.3s; }
+        
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: #38bdf8; cursor: pointer; margin-top: -6px; box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #334155; border-radius: 2px; }
+        input[type=range]:focus { outline: none; }
+        
+        .preview-area {
+            font-family: 'FontismLive', sans-serif;
+            background-image: radial-gradient(#1e293b 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .glass-panel { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); border-right: 1px solid #334155; transition: all 0.3s; }
+        [contenteditable="true"]:focus { outline: none; }
+        
+        input.no-spinners::-webkit-outer-spin-button,
+        input.no-spinners::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input.no-spinners { -moz-appearance: textfield; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .dial-knob {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: conic-gradient(from 180deg at 50% 50%, #1e293b, #0f172a);
+            border: 2px solid #334155; position: relative; cursor: grab;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5), 0 4px 6px rgba(0,0,0,0.3);
+            touch-action: none; transition: border-color 0.2s; user-select: none;
+        }
+        .dial-knob:active { cursor: grabbing; border-color: #38bdf8; }
+        .dial-indicator {
+            position: absolute; bottom: 50%; left: 50%; width: 4px; height: 20px;
+            background: #38bdf8; border-radius: 2px; transform-origin: bottom center;
+            margin-left: -2px; transform: rotate(0deg); box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); pointer-events: none;
+        }
+        .dial-center-dot {
+            position: absolute; top: 50%; left: 50%; width: 10px; height: 10px;
+            background: #0f172a; border-radius: 50%; transform: translate(-50%, -50%);
+            border: 2px solid #334155; pointer-events: none;
+        }
+
+        /* Tooltip Spotlight Style */
+        .tour-highlight {
+            outline: 2px solid #38bdf8 !important;
+            outline-offset: 4px !important;
+            border-radius: inherit;
+            position: relative;
+            z-index: 40;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+
+        /* Light Mode CSS Architecture Overrides */
+        body.light-mode { background-color: #f8fafc; color: #0f172a; }
+        .light-mode .bg-slate-900 { background-color: #f1f5f9 !important; }
+        .light-mode .bg-slate-800 { background-color: #e2e8f0 !important; }
+        .light-mode .bg-slate-900\/50 { background-color: rgba(241, 245, 249, 0.7) !important; }
+        .light-mode .bg-slate-900\/60 { background-color: rgba(241, 245, 249, 0.8) !important; }
+        .light-mode .bg-slate-900\/80 { background-color: rgba(241, 245, 249, 0.9) !important; }
+        .light-mode .bg-slate-800\/50 { background-color: rgba(226, 232, 240, 0.7) !important; }
+        .light-mode .border-slate-800 { border-color: #cbd5e1 !important; }
+        .light-mode .border-slate-800\/80 { border-color: rgba(203, 213, 225, 0.8) !important; }
+        .light-mode .border-slate-700 { border-color: #cbd5e1 !important; }
+        .light-mode .border-slate-700\/50 { border-color: rgba(203, 213, 225, 0.5) !important; }
+        .light-mode .text-slate-300 { color: #334155 !important; }
+        .light-mode .text-slate-400 { color: #475569 !important; }
+        .light-mode .text-slate-500 { color: #64748b !important; }
+        .light-mode .text-white { color: #0f172a !important; }
+        .light-mode .glass-panel { background: rgba(248, 250, 252, 0.8) !important; border-right-color: #cbd5e1 !important; }
+        .light-mode .preview-area { background-image: radial-gradient(#cbd5e1 1px, transparent 1px) !important; }
+        .light-mode .dial-knob { background: conic-gradient(from 180deg at 50% 50%, #e2e8f0, #f8fafc) !important; border-color: #cbd5e1 !important; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.1) !important; }
+        .light-mode .dial-center-dot { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+        
+        .light-mode #tour-tooltip { background-color: #ffffff !important; border-color: #cbd5e1 !important; }
+        .light-mode #tour-arrow { background-color: #ffffff !important; border-color: #cbd5e1 !important; }
+        
+        .light-mode .hover\:bg-slate-700:hover { background-color: #cbd5e1 !important; }
+        .light-mode .hover\:bg-slate-700\/80:hover { background-color: rgba(203, 213, 225, 0.8) !important; }
+        .light-mode .bg-indigo-900\/40 { background-color: rgba(199, 210, 254, 0.6) !important; }
+        .light-mode .bg-indigo-900\/30 { background-color: rgba(199, 210, 254, 0.4) !important; }
+        .light-mode .border-indigo-500\/40 { border-color: rgba(165, 180, 252, 0.8) !important; }
+        .light-mode .hover\:bg-indigo-800\/60:hover { background-color: rgba(165, 180, 252, 0.6) !important; }
+        .light-mode .hover\:bg-indigo-800:hover { background-color: rgba(165, 180, 252, 0.8) !important; }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+
+    <header class="min-h-[4rem] h-16 border-b border-slate-800 bg-slate-900 flex items-center justify-between px-4 lg:px-6 shrink-0 z-20 w-full overflow-hidden">
+        <div class="flex items-center space-x-3 shrink-0 mr-4">
+            <div class="w-8 h-8 rounded bg-sky-500 flex items-center justify-center font-bold text-slate-900">F</div>
+            <h1 class="text-xl font-bold tracking-tight text-white hidden sm:block">Fontism v6.0</h1>
+        </div>
+        
+        <div class="flex items-center space-x-3 lg:space-x-4 overflow-x-auto custom-scrollbar pb-1 lg:pb-0 w-full justify-end pr-2">
+            <select id="preset-selector" class="bg-slate-800 border border-slate-700 text-sm rounded-md py-1.5 px-2 lg:px-3 text-slate-300 focus:ring-2 focus:ring-sky-500 outline-none shrink-0">
+                <option value="standard">Standard Block</option>
+                <option value="connected">Fluid Connected</option>
+                <option value="isometric">Isometric 3D</option>
+                <option value="dotmatrix">Dot Matrix</option>
+                <option value="speed">Speed Tech</option>
+                <option value="soft">Soft Rounded</option>
+                <option value="tension">Physics Membrane</option>
+            </select>
+            
+            <div class="h-6 w-px bg-slate-700 shrink-0"></div>
+
+            <button id="btn-theme" onclick="toggleTheme()" class="text-slate-300 hover:text-white transition-colors flex items-center text-sm font-medium shrink-0" title="Toggle Light/Dark Theme">
+                <svg class="w-4 h-4 lg:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                <span class="hidden lg:inline">Theme</span>
+            </button>
+
+            <button id="btn-tour" onclick="startTour()" class="text-slate-300 hover:text-white transition-colors flex items-center text-sm font-medium shrink-0" title="Interactive Guide">
+                <svg class="w-4 h-4 lg:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="hidden lg:inline">Guide</span>
+            </button>
+
+            <a id="btn-feedback" href="https://abhikism.com/work/#contact" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors flex items-center text-sm font-medium shrink-0" title="Send Feedback">
+                <svg class="w-4 h-4 lg:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <span class="hidden lg:inline">Feedback</span>
+            </a>
+            
+            <div class="h-6 w-px bg-slate-700 shrink-0"></div>
+            
+            <button id="btn-open" onclick="document.getElementById('file-upload').click()" class="text-slate-300 hover:text-white transition-colors flex items-center text-sm font-medium shrink-0" title="Open Project">
+                <svg class="w-4 h-4 lg:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path></svg>
+                <span class="hidden lg:inline">Open</span>
+            </button>
+            <input type="file" id="file-upload" accept=".fontism,.json" class="hidden" onchange="loadProject(event)">
+
+            <button id="btn-save" onclick="saveProject()" class="text-slate-300 hover:text-white transition-colors flex items-center text-sm font-medium lg:mr-2 shrink-0" title="Save Project">
+                <svg class="w-4 h-4 lg:mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                <span class="hidden lg:inline">Save</span>
+            </button>
+
+            <button id="btn-export" onclick="downloadFont()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold py-1 px-3 lg:py-1.5 lg:px-4 rounded-md shadow-lg shadow-sky-500/20 transition-all flex items-center shrink-0">
+                <svg class="w-4 h-4 lg:mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span class="hidden lg:inline">Export .TTF</span>
+                <span class="lg:hidden text-xs">Export</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden w-full">
+        
+        <aside class="w-full lg:w-[340px] glass-panel flex flex-col h-[55%] lg:h-full shrink-0 overflow-y-auto z-10 custom-scrollbar border-b lg:border-b-0 lg:border-r border-slate-700">
+            <div class="p-4 lg:p-6 space-y-6 lg:space-y-8">
+                
+                <!-- Live Glyph Editor -->
+                <div id="tour-step-matrix" class="rounded-lg">
+                    <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4 flex justify-between items-center">
+                        Live Matrix Editor
+                        <div class="flex items-center space-x-2">
+                            <button id="btn-reset-glyph" onclick="resetGlyph()" class="text-[10px] text-slate-400 hover:text-sky-400 transition-colors" title="Revert to default shape">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                            </button>
+                            <select id="edit-char-select" class="bg-slate-800 border border-slate-700 text-xs rounded py-1 px-2 text-slate-300 outline-none w-16 cursor-pointer hover:border-sky-500 transition-colors"></select>
+                        </div>
+                    </h2>
+                    <div class="bg-slate-900/50 p-3 lg:p-4 rounded-lg border border-slate-800 relative">
+                        <div class="overflow-x-auto custom-scrollbar pb-2">
+                            <div id="glyph-editor-grid" class="mx-auto select-none touch-none w-max"></div>
+                        </div>
+                        
+                        <!-- Dynamic Grid Size & Shift Controls -->
+                        <div class="space-y-2 mt-2 text-[10px] font-mono text-slate-500 border-t border-slate-800/80 pt-3">
+                            <div id="tour-step-dimensions" class="flex flex-col bg-slate-900/60 rounded p-1 border border-slate-800/80 shadow-inner">
+                                <div class="flex justify-between items-center w-full px-1">
+                                    <div class="flex items-center space-x-1">
+                                        <span class="uppercase tracking-widest text-slate-600 text-[8px] mx-1 font-bold">W</span>
+                                        <button onclick="modifyGridSize('rmCol')" class="w-5 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors shadow-sm" title="Width -">-</button>
+                                        <input type="number" id="grid-input-w" class="w-6 h-5 bg-transparent text-center text-sky-400 font-bold focus:outline-none focus:bg-slate-800 rounded no-spinners" min="1" max="50" onchange="setGridSizeFromInput()">
+                                        <button onclick="modifyGridSize('addCol')" class="w-5 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors shadow-sm" title="Width +">+</button>
+                                    </div>
+                                    <div class="text-slate-600 text-[9px] px-1">X</div>
+                                    <div class="flex items-center space-x-1">
+                                        <span class="uppercase tracking-widest text-slate-600 text-[8px] mr-1 font-bold">H</span>
+                                        <button onclick="modifyGridSize('rmRow')" class="w-5 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors shadow-sm" title="Height -">-</button>
+                                        <input type="number" id="grid-input-h" class="w-6 h-5 bg-transparent text-center text-sky-400 font-bold focus:outline-none focus:bg-slate-800 rounded no-spinners" min="1" max="50" onchange="setGridSizeFromInput()">
+                                        <button onclick="modifyGridSize('addRow')" class="w-5 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors shadow-sm" title="Height +">+</button>
+                                    </div>
+                                </div>
+                                <div class="w-full h-px bg-slate-800/80 my-1"></div>
+                                <div class="flex justify-between items-center w-full px-1">
+                                    <span class="uppercase tracking-widest text-slate-600 text-[8px] font-bold">Baseline (Row)</span>
+                                    <div class="flex items-center space-x-1">
+                                        <button onclick="modifyBaseline('up')" class="w-5 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors shadow-sm" title="Move Baseline Up (Decrease Index)">↑</button>
+                                        <input type="number" id="grid-input-baseline" value="6" class="w-6 h-5 bg-transparent text-center text-sky-400 font-bold focus:outline-none focus:bg-slate-800 rounded no-spinners" min="0" max="50" onchange="setBaselineFromInput()">
+                                        <button onclick="modifyBaseline('down')" class="w-5 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors shadow-sm" title="Move Baseline Down (Increase Index)">↓</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="tour-step-shift" class="flex justify-between items-center mt-2 rounded">
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="uppercase tracking-widest text-slate-600 mr-1 w-8">Shift</span>
+                                    <button onclick="shiftGrid('left')" class="w-6 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors" title="Shift Left">←</button>
+                                    <button onclick="shiftGrid('right')" class="w-6 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors" title="Shift Right">→</button>
+                                </div>
+                                <div class="flex items-center space-x-1.5">
+                                    <button onclick="shiftGrid('up')" class="w-6 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors" title="Shift Up">↑</button>
+                                    <button onclick="shiftGrid('down')" class="w-6 h-5 flex items-center justify-center bg-slate-800 hover:bg-slate-700 hover:text-sky-400 rounded transition-colors" title="Shift Down">↓</button>
+                                </div>
+                            </div>
+                            <div id="tour-step-sidebearings" class="flex justify-between items-center rounded">
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="uppercase tracking-widest text-slate-600 mr-1 w-8">LSB</span>
+                                    <button onclick="modifySidebearing('lsb-')" class="w-6 h-5 flex items-center justify-center bg-indigo-900/30 hover:bg-indigo-800 hover:text-sky-400 rounded transition-colors" title="Left Sidebearing -">-</button>
+                                    <button onclick="modifySidebearing('lsb+')" class="w-6 h-5 flex items-center justify-center bg-indigo-900/30 hover:bg-indigo-800 hover:text-sky-400 rounded transition-colors" title="Left Sidebearing +">+</button>
+                                </div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="uppercase tracking-widest text-slate-600 mr-1 text-right">RSB</span>
+                                    <button onclick="modifySidebearing('rsb-')" class="w-6 h-5 flex items-center justify-center bg-indigo-900/30 hover:bg-indigo-800 hover:text-sky-400 rounded transition-colors" title="Right Sidebearing -">-</button>
+                                    <button onclick="modifySidebearing('rsb+')" class="w-6 h-5 flex items-center justify-center bg-indigo-900/30 hover:bg-indigo-800 hover:text-sky-400 rounded transition-colors" title="Right Sidebearing +">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-[9px] text-slate-500 text-center mt-3 uppercase tracking-wider">Blue lines indicate typological bounds</p>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-slate-800">
+                    <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-6">Geometry Engine</h2>
+                    
+                    <div class="space-y-5">
+                        
+                        <div id="tour-step-topology" class="control-group bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-semibold text-sky-400">Mathematical Topology</label>
+                            </div>
+                            <select id="param-layer" class="w-full bg-slate-900 border border-slate-700 rounded py-1.5 px-2 text-sm text-slate-300 focus:border-sky-500 outline-none mb-1">
+                                <option value="linear">01 The Linear Surface Layer</option>
+                                <option value="agile" selected>02 The Agile Layer</option>
+                                <option value="spline">03 The Spline Layer</option>
+                                <option value="constrained">04 The Constrained Surface</option>
+                                <option value="discrete">05 The Discrete Layer</option>
+                                <option value="physics">06 The Physics Layer</option>
+                            </select>
+                            <p class="text-[10px] text-slate-500 leading-tight">Defines spatial interpolation and boolean connections between matrix constraints.</p>
+                        </div>
+
+                        <div id="tour-step-sliders" class="space-y-5 rounded">
+                            <div class="control-group">
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-sm font-medium text-slate-300">Pixel Width</label>
+                                    <span id="val-width" class="text-xs text-slate-500 font-mono">1.0</span>
+                                </div>
+                                <input type="range" id="param-width" min="0.4" max="2.0" step="0.1" value="1.0">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-sm font-medium text-slate-300">Separation Gap (Discrete)</label>
+                                    <span id="val-gap" class="text-xs text-slate-500 font-mono">10</span>
+                                </div>
+                                <input type="range" id="param-gap" min="0" max="60" step="2" value="10">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-sm font-medium text-slate-300">Influence / Tension</label>
+                                    <span id="val-roundness" class="text-xs text-slate-500 font-mono">40%</span>
+                                </div>
+                                <input type="range" id="param-roundness" min="0" max="100" step="5" value="40">
+                            </div>
+                            
+                            <div class="control-group">
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-sm font-medium text-slate-300">Optical Overshoot</label>
+                                    <span id="val-overshoot" class="text-xs text-slate-500 font-mono">0%</span>
+                                </div>
+                                <input type="range" id="param-overshoot" min="0" max="20" step="1" value="0">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-sm font-medium text-slate-300">Slant (Italic)</label>
+                                    <span id="val-slant" class="text-xs text-slate-500 font-mono">0°</span>
+                                </div>
+                                <input type="range" id="param-slant" min="-30" max="30" step="2" value="0">
+                            </div>
+
+                            <div class="control-group">
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-sm font-medium text-slate-300">Tracking (Spacing)</label>
+                                    <span id="val-tracking" class="text-xs text-slate-500 font-mono">150</span>
+                                </div>
+                                <input type="range" id="param-tracking" min="-100" max="600" step="10" value="150">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tour-step-3d" class="pt-6 border-t border-slate-800 rounded">
+                    <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-5">3D Orientation (Orthographic)</h2>
+                    
+                    <div class="flex justify-between items-end px-1">
+                        <div class="flex flex-col items-center">
+                            <label class="text-[10px] font-semibold text-slate-400 mb-2 uppercase tracking-wide">Pitch</label>
+                            <div class="dial-knob" id="knob-x" data-angle="0" data-default="0"><div class="dial-indicator"></div><div class="dial-center-dot"></div></div>
+                            <span id="val-rot-x" class="text-[10px] text-sky-400 font-mono mt-2 bg-slate-900/80 px-2 py-1 rounded border border-slate-700 w-10 text-center shadow-inner">0°</span>
+                        </div>
+                        
+                        <div class="flex flex-col items-center">
+                            <label class="text-[10px] font-semibold text-slate-400 mb-2 uppercase tracking-wide">Yaw</label>
+                            <div class="dial-knob" id="knob-y" data-angle="0" data-default="0"><div class="dial-indicator"></div><div class="dial-center-dot"></div></div>
+                            <span id="val-rot-y" class="text-[10px] text-sky-400 font-mono mt-2 bg-slate-900/80 px-2 py-1 rounded border border-slate-700 w-10 text-center shadow-inner">0°</span>
+                        </div>
+                        
+                        <div class="flex flex-col items-center">
+                            <label class="text-[10px] font-semibold text-slate-400 mb-2 uppercase tracking-wide">Roll</label>
+                            <div class="dial-knob" id="knob-z" data-angle="0" data-default="0"><div class="dial-indicator"></div><div class="dial-center-dot"></div></div>
+                            <span id="val-rot-z" class="text-[10px] text-sky-400 font-mono mt-2 bg-slate-900/80 px-2 py-1 rounded border border-slate-700 w-10 text-center shadow-inner">0°</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tour-step-meta" class="pt-6 border-t border-slate-800 rounded">
+                    <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Font Meta</h2>
+                    <div class="space-y-3">
+                        <input type="text" id="meta-name" value="abhikism-font-one" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-300 focus:border-sky-500 outline-none" placeholder="Font Name">
+                        <input type="text" id="meta-author" value="#abhikism & Gemini" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-300 focus:border-sky-500 outline-none" placeholder="Author">
+                    </div>
+                </div>
+                
+                <div id="status-indicator" class="text-xs text-emerald-400 flex items-center opacity-0 transition-opacity pb-4">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 mr-2 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div>
+                    Engine Compiled
+                </div>
+            </div>
+        </aside>
+
+        <!-- Live Preview -->
+        <div class="flex-1 preview-area flex flex-col relative h-[45%] lg:h-full">
+            <div id="tour-step-zoom" class="absolute top-4 left-4 lg:left-6 z-10 flex items-center space-x-2 lg:space-x-3 rounded-full">
+                <span class="text-slate-500 text-xs lg:text-sm font-medium bg-slate-900/50 px-2 py-1 lg:px-3 rounded-full backdrop-blur-sm shadow">Live Preview</span>
+                <div class="flex items-center bg-slate-900/50 rounded-full backdrop-blur-sm shadow px-2 py-0.5 border border-slate-700/50">
+                    <button onclick="changeFontSize(-10)" class="text-slate-400 hover:text-sky-400 w-5 h-5 flex items-center justify-center rounded-full transition-colors" title="Zoom Out">-</button>
+                    <!-- Default value updated to 24 -->
+                    <input type="range" id="param-fontsize" min="12" max="250" step="2" value="24" class="w-16 lg:w-24 mx-2">
+                    <button onclick="changeFontSize(10)" class="text-slate-400 hover:text-sky-400 w-5 h-5 flex items-center justify-center rounded-full transition-colors" title="Zoom In">+</button>
+                </div>
+            </div>
+            
+            <div id="editable-preview" contenteditable="true" spellcheck="false" class="flex-1 w-full h-full p-4 pt-16 lg:p-16 lg:pt-24 leading-tight text-white outline-none break-words overflow-y-auto">
+ABCDEFGHIJKLMN
+OPQRSTUVWXYZ
+abcdefghijklmn
+opqrstuvwxyz
+0123456789
+ !"#$%&amp;'()*
++,-./:;&lt;=&gt;?
+@[\]^_`{|}~
+
+app by
+#abhikism
+            </div>
+        </div>
+
+        <!-- Tooltip System Container -->
+        <div id="tour-tooltip" class="fixed z-[60] hidden w-64 bg-slate-800 border border-slate-600 rounded-lg shadow-2xl shadow-black/50 p-4 transition-all duration-300 opacity-0 transform scale-95 pointer-events-auto">
+            <h3 id="tour-title" class="text-sm font-bold text-sky-400 mb-1"></h3>
+            <p id="tour-desc" class="text-xs text-slate-300 mb-4 leading-relaxed"></p>
+            <div class="flex justify-between items-center">
+                <button id="tour-skip" class="text-[10px] text-slate-500 hover:text-white uppercase tracking-wider font-semibold transition-colors focus:outline-none">Skip Tour</button>
+                <div class="flex space-x-2">
+                    <button id="tour-prev" class="px-2 py-1 bg-slate-700 hover:bg-slate-600 text-white rounded text-xs transition-colors hidden focus:outline-none">Prev</button>
+                    <button id="tour-next" class="px-3 py-1 bg-sky-500 hover:bg-sky-400 text-slate-900 font-bold rounded text-xs transition-colors shadow-lg shadow-sky-500/20 focus:outline-none">Next</button>
+                </div>
+            </div>
+            <div id="tour-arrow" class="absolute w-3 h-3 bg-slate-800 border-l border-b border-slate-600 rotate-45"></div>
+        </div>
+    </main>
+
+    <script>
+        // --- 1. The Core Fundamental: Full ASCII Grid Memory Map ---
+        const initialGridLib = {
+            "0": [" 111 ","1  11","1 1 1","11  1","1   1","1   1"," 111 "],
+            "1": ["  1  "," 11  ","  1  ","  1  ","  1  ","  1  "," 111 "],
+            "2": [" 111 ","1   1","    1","  11 "," 1   ","1    ","11111"],
+            "3": [" 111 ","1   1","    1","  11 ","    1","1   1"," 111 "],
+            "4": ["   1 ","  11 "," 1 1 ","1  1 ","11111","   1 ","   1 "],
+            "5": ["11111","1    ","1111 ","    1","    1","1   1"," 111 "],
+            "6": [" 111 ","1    ","1    ","1111 ","1   1","1   1"," 111 "],
+            "7": ["11111","    1","   1 ","  1  ","  1  ","  1  ","  1  "],
+            "8": [" 111 ","1   1","1   1"," 111 ","1   1","1   1"," 111 "],
+            "9": [" 111 ","1   1","1   1"," 1111","    1","    1"," 111 "],
+            "A": [" 111 ","1   1","1   1","11111","     ","1   1","1   1"],
+            "B": ["1111 ","    1","1   1","1111 ","1   1","    1","1111 "],
+            "C": ["11111","     ","1    ","1    ","1    ","1    ","11111"],
+            "D": ["1111 ","1   1","1   1","    1","1   1","1   1","1111 "],
+            "E": ["11111","     ","1    ","1111 ","1    ","     ","11111"],
+            "F": ["11111","     ","1    ","1111 ","1    ","1    ","1    "],
+            "G": ["11111","     ","1    ","1  11","1   1","1   1"," 1111"],
+            "H": ["1   1","1   1","1    ","11111","1   1","1   1","1   1"],
+            "I": ["111","   "," 1 "," 1 "," 1 "," 1 ","111"],
+            "J": ["   11","     ","    1","    1","    1","1   1"," 111 "],
+            "K": ["1   1","1  1 ","1 1  "," 1   ","1 1  ","1  1 ","1   1"],
+            "L": ["1    ","1    ","1    ","1    ","1    ","     ","11111"],
+            "M": ["1   1","11 11","1 1 1","1 1 1","1   1","1   1","1   1"],
+            "N": ["1   1","11  1","1 1 1","1 1 1","1 1 1","1  11","1   1"],
+            "O": [" 111 ","1   1","1   1","1   1","1   1","1   1"," 111 "],
+            "P": ["1111 ","1   1","1   1","1111 ","     ","1    ","1    "],
+            "Q": [" 111 ","1   1","1   1","1   1","1 1 1","1  1 ","111 1"],
+            "R": ["1111 ","1   1","    1","1111 ","1 1  ","1  1 ","1   1"],
+            "S": ["11111","1    ","1    "," 111 ","    1","    1","11111"],
+            "T": ["11111","     ","  1  ","  1  ","  1  ","  1  ","  1  "],
+            "U": ["1   1","1   1","1   1","1   1","1   1","    1","11111"],
+            "V": ["1   1","1   1","1   1","1   1"," 1 1 "," 1 1 ","  1  "],
+            "W": ["1   1","1   1","1   1","1 1 1","1 1 1","11 11","1   1"],
+            "X": ["11   11"," 1   1 ","  1 1  ","   1   ","  1 1  "," 1   1 ","11   11"],
+            "Y": ["1   1","1   1"," 1 1 ","  1  ","  1  ","  1  ","  1  "],
+            "Z": ["11111","   11","   1 ","  1  "," 1   ","11   ","11111"],
+            "a": ["     ","     "," 111 ","    1"," 1111","1   1"," 1111"],
+            "b": ["1    ","1    ","111  ","1  1 ","1   1","1   1","111  "],
+            "c": ["     ","     "," 111 ","1    ","1    ","1    "," 111 "],
+            "d": ["    1","    1","  111"," 1  1","1   1","1   1","  111"],
+            "e": ["     ","     "," 111 ","1   1","11111","1    "," 1111"],
+            "f": ["  111"," 1   ","1111 "," 1   "," 1   "," 1   "," 1   "],
+            "g": ["     ","     "," 1111","1   1","1   1"," 1111","    1"," 111 "],
+            "h": ["1    ","1    ","111  ","1  1 ","1   1","1   1","1   1"],
+            "i": [" 1 ","   "," 1 "," 1 "," 1 "," 1 "," 1 "],
+            "j": ["  1","   ","  1","  1","  1","  1","  1","1 1"," 1 "],
+            "k": ["1  ","1  ","1 1","11 ","11 ","1 1","1 1"],
+            "l": [" 1 "," 1 "," 1 "," 1 "," 1 "," 1 "," 1 "],
+            "m": ["     ","     ","11 1 ","1 1 1","1 1 1","1   1","1   1"],
+            "n": ["     ","     ","111  ","1  1 ","1   1","1   1","1   1"],
+            "o": ["     ","     "," 111 ","1   1","1   1","1   1"," 111 "],
+            "p": ["     ","     ","111  ","1  1 ","1   1","111  ","1    ","1    "],
+            "q": ["     ","     ","  111"," 1  1","1   1","  111","    1","    1"],
+            "r": ["     ","     ","1 11 ","11   ","1    ","1    ","1    "],
+            "s": ["     ","     "," 111 ","1    "," 11  ","   1 ","111  "],
+            "t": [" 1 ","111"," 1 "," 1 "," 1 "," 1 ","  1"],
+            "u": ["     ","     ","1   1","1   1","1   1","1  11"," 11 1"],
+            "v": ["     ","     ","1   1","1   1","1   1"," 1 1 ","  1  "],
+            "w": ["     ","     ","1   1","1   1","1 1 1","11 11","1   1"],
+            "x": ["     ","     ","1   1"," 1 1 ","  1  "," 1 1 ","1   1"],
+            "y": ["     ","     ","1   1","1   1","1   1"," 1111","    1"," 111 "],
+            "z": ["     ","     ","11111","   1 ","  1  "," 1   ","11111"],
+            " ": ["   "],
+            ".": ["   ","   ","   ","   ","   "," 1 "," 1 "],
+            ",": ["   ","   ","   ","   ","   "," 1 "," 1 ","1  "],
+            "!": [" 1 "," 1 "," 1 "," 1 ","   ","   "," 1 "],
+            "-": ["     ","     ","     "," 111 ","     ","     ","     "],
+            "\"": [" 1 1 "," 1 1 "," 1 1 ","     ","     ","     ","     "],
+            "#": [" 1 1 "," 1 1 ","11111"," 1 1 ","11111"," 1 1 "," 1 1 "],
+            "$": ["  1  "," 1111","1 1  "," 111 ","  1 1","1111 ","  1  "],
+            "%": ["11  1","11 1 ","  1  "," 1 1 ","  1  "," 1 11","1  11"],
+            "&": [" 11  ","1  1 ","1 1  "," 1   ","1 1  ","1  1 "," 11 1"],
+            "'": [" 1 "," 1 "," 1 ","   ","   ","   ","   "],
+            "(": ["  1"," 1 ","1  ","1  ","1  "," 1 ","  1"],
+            ")": ["1  "," 1 ","  1","  1","  1"," 1 ","1  "],
+            "*": ["     "," 1 1 ","  1  ","11111","  1  "," 1 1 ","     "],
+            "+": ["     ","  1  ","  1  ","11111","  1  ","  1  ","     "],
+            "/": ["    1","   1 ","   1 ","  1  "," 1   "," 1   ","1    "],
+            ":": ["   "," 1 "," 1 ","   ","   "," 1 "," 1 "],
+            ";": ["   "," 1 "," 1 ","   ","   "," 1 "," 1 ","1  "],
+            "<": ["   1 ","  1  "," 1   ","1    "," 1   ","  1  ","   1 "],
+            "=": ["     ","     ","11111","     ","11111","     ","     "],
+            ">": [" 1   ","  1  ","   1 ","    1","   1 ","  1  "," 1   "],
+            "?": [" 111 ","1   1","    1","  11 ","  1  ","     ","  1  "],
+            "@": [" 111 ","1  11","1 1 1","1 1 1","1 111","1    "," 111 "],
+            "[": ["111","1  ","1  ","1  ","1  ","1  ","111"],
+            "\\": ["1    "," 1   "," 1   ","  1  ","   1 ","   1 ","    1"],
+            "]": ["111","  1","  1","  1","  1","  1","111"],
+            "^": ["  1  "," 1 1 ","1   1","     ","     ","     ","     "],
+            "_": ["     ","     ","     ","     ","     ","     ","11111"],
+            "`": [" 1 ","  1","   ","   ","   ","   ","   "],
+            "{": [" 11"," 1 "," 1 ","1  "," 1 "," 1 "," 11"],
+            "|": [" 1 "," 1 "," 1 "," 1 "," 1 "," 1 "," 1 "],
+            "}": ["11 "," 1 "," 1 ","  1"," 1 "," 1 ","11 "],
+            "~": ["     "," 11  ","1  11","     ","     ","     ","     "]
+        };
+
+        let gridLib = JSON.parse(JSON.stringify(initialGridLib));
+
+        // --- 2. State Management ---
+        let currentFont = null;
+        let debounceTimer = null;
+        let currentEditChar = 'A';
+        let previousFontUrl = null; // Memory leak prevention variable
+        
+        // Drag-to-draw state
+        let isGridDragging = false;
+        let gridDragMode = '1'; 
+        
+        // Listen for global pointer up to finalize drawing and render font
+        window.addEventListener('pointerup', () => {
+            if (isGridDragging) {
+                isGridDragging = false;
+                triggerEngine();
+            }
+        });
+
+        // Theme Toggle State
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+        }
+
+        // Safe font size increment/decrement
+        function changeFontSize(delta) {
+            const input = document.getElementById('param-fontsize');
+            let newVal = parseInt(input.value) + delta;
+            newVal = Math.max(parseInt(input.min), Math.min(parseInt(input.max), newVal));
+            input.value = newVal;
+            triggerEngine();
+        }
+
+        const getParams = () => {
+            const rotX = parseFloat(document.getElementById('knob-x').dataset.angle || 0);
+            const rotY = parseFloat(document.getElementById('knob-y').dataset.angle || 0);
+            const rotZ = parseFloat(document.getElementById('knob-z').dataset.angle || 0);
+            const slantParam = parseFloat(document.getElementById('param-slant').value);
+            const deg2rad = Math.PI / 180;
+            
+            return {
+                layerMode: document.getElementById('param-layer').value, 
+                widthParam: parseFloat(document.getElementById('param-width').value),
+                gapParam: parseFloat(document.getElementById('param-gap').value),
+                roundnessParam: parseFloat(document.getElementById('param-roundness').value),
+                overshootParam: parseFloat(document.getElementById('param-overshoot').value), // Added Overshoot
+                slantParam: slantParam,
+                tracking: parseFloat(document.getElementById('param-tracking').value),
+                baselineRow: parseInt(document.getElementById('grid-input-baseline').value) || 6,
+                rotX: rotX,
+                rotY: rotY,
+                rotZ: rotZ,
+                name: document.getElementById('meta-name').value || 'abhikism-font-one',
+                author: document.getElementById('meta-author').value || '#abhikism & Gemini',
+                math: {
+                    cosX: Math.cos(rotX * deg2rad), sinX: Math.sin(rotX * deg2rad),
+                    cosY: Math.cos(rotY * deg2rad), sinY: Math.sin(rotY * deg2rad),
+                    cosZ: Math.cos(rotZ * deg2rad), sinZ: Math.sin(rotZ * deg2rad),
+                    slantRad: slantParam * deg2rad
+                }
+            };
+        };
+
+        // --- 3. Live Glyph Editor ---
+        function initGlyphEditor() {
+            const select = document.getElementById('edit-char-select');
+            select.innerHTML = '';
+            for (const char in gridLib) {
+                const opt = document.createElement('option');
+                opt.value = char; 
+                opt.textContent = char === ' ' ? 'Space' : char;
+                select.appendChild(opt);
+            }
+            select.value = currentEditChar;
+            select.addEventListener('change', (e) => { currentEditChar = e.target.value; renderGlyphEditor(); });
+            renderGlyphEditor();
+        }
+
+        function resetGlyph() {
+            gridLib[currentEditChar] = [...initialGridLib[currentEditChar]];
+            renderGlyphEditor();
+            triggerEngine();
+        }
+
+        // --- Grid Modifier & Shifting Logic ---
+        function setGridSizeFromInput() {
+            const targetW = Math.max(1, parseInt(document.getElementById('grid-input-w').value) || 1);
+            const targetH = Math.max(1, parseInt(document.getElementById('grid-input-h').value) || 1);
+            
+            let grid = gridLib[currentEditChar];
+            let currentH = grid.length;
+            let currentW = grid[0].length;
+            
+            // Adjust Height (Rows)
+            if (targetH > currentH) {
+                for (let i = 0; i < targetH - currentH; i++) grid.push(' '.repeat(currentW));
+            } else if (targetH < currentH) {
+                grid.length = targetH; // Truncate array
+            }
+            
+            // Adjust Width (Cols)
+            if (targetW !== currentW) {
+                for (let r = 0; r < targetH; r++) {
+                    if (targetW > currentW) {
+                        grid[r] = grid[r] + ' '.repeat(targetW - currentW);
+                    } else if (targetW < currentW) {
+                        grid[r] = grid[r].substring(0, targetW);
+                    }
+                }
+            }
+            
+            gridLib[currentEditChar] = grid;
+            renderGlyphEditor();
+            triggerEngine();
+        }
+
+        function modifyGridSize(action) {
+            let grid = gridLib[currentEditChar];
+            const cols = grid[0].length;
+            const rows = grid.length;
+
+            if (action === 'addCol') {
+                gridLib[currentEditChar] = grid.map(r => r + ' ');
+            } else if (action === 'rmCol' && cols > 1) {
+                gridLib[currentEditChar] = grid.map(r => r.slice(0, -1));
+            } else if (action === 'addRow') {
+                gridLib[currentEditChar].push(' '.repeat(cols));
+            } else if (action === 'rmRow' && rows > 1) {
+                gridLib[currentEditChar].pop();
+            }
+            renderGlyphEditor(); triggerEngine();
+        }
+
+        function modifyBaseline(action) {
+            const input = document.getElementById('grid-input-baseline');
+            let val = parseInt(input.value) || 0;
+            if (action === 'up' && val > 0) val--;
+            if (action === 'down') val++;
+            input.value = val;
+            setBaselineFromInput();
+        }
+
+        function setBaselineFromInput() {
+            renderGlyphEditor();
+            triggerEngine();
+        }
+        
+        function modifySidebearing(action) {
+            let grid = gridLib[currentEditChar];
+            const cols = grid[0].length;
+            if (action === 'lsb+') {
+                gridLib[currentEditChar] = grid.map(r => ' ' + r);
+            } else if (action === 'lsb-' && cols > 1) {
+                gridLib[currentEditChar] = grid.map(r => r.substring(1));
+            } else if (action === 'rsb+') {
+                gridLib[currentEditChar] = grid.map(r => r + ' ');
+            } else if (action === 'rsb-' && cols > 1) {
+                gridLib[currentEditChar] = grid.map(r => r.slice(0, -1));
+            }
+            renderGlyphEditor(); triggerEngine();
+        }
+
+        function shiftGrid(direction) {
+            let grid = [...gridLib[currentEditChar]];
+            const cols = grid[0].length;
+
+            if (direction === 'up') {
+                grid.shift();
+                grid.push(' '.repeat(cols));
+            } else if (direction === 'down') {
+                grid.pop();
+                grid.unshift(' '.repeat(cols));
+            } else if (direction === 'left') {
+                grid = grid.map(r => r.substring(1) + ' ');
+            } else if (direction === 'right') {
+                grid = grid.map(r => ' ' + r.substring(0, cols - 1));
+            }
+            gridLib[currentEditChar] = grid;
+            renderGlyphEditor(); triggerEngine();
+        }
+
+        // Dedicated cell toggle function prevents full DOM re-renders during drags
+        function toggleCellUI(btn, r, c, mode) {
+            let rowStr = gridLib[currentEditChar][r];
+            const currentVal = rowStr[c];
+            const newVal = mode !== undefined ? mode : (currentVal === '1' ? ' ' : '1');
+            
+            if (currentVal === newVal) return; 
+
+            gridLib[currentEditChar][r] = rowStr.substring(0, c) + newVal + rowStr.substring(c + 1);
+
+            const baselineRow = parseInt(document.getElementById('grid-input-baseline').value) || 0;
+            const isDescenderZone = r > baselineRow;
+            const baselineMarker = (r === baselineRow || r === 0) ? 'border-b-2 border-b-sky-500/60' : '';
+            const isSolid = newVal === '1';
+
+            let bgClass = 'bg-slate-800 border-slate-700 hover:bg-slate-700';
+            if (isSolid) {
+                bgClass = 'bg-sky-500 border-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]';
+            } else if (isDescenderZone) {
+                bgClass = 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-700/80';
+            }
+
+            btn.className = `w-full aspect-square transition-all duration-75 border ${baselineMarker} touch-none ${bgClass}`;
+        }
+
+        function renderGlyphEditor() {
+            const gridContainer = document.getElementById('glyph-editor-grid');
+            gridContainer.innerHTML = '';
+            
+            const grid = gridLib[currentEditChar];
+            const targetRows = grid.length; 
+            const cols = grid[0].length;
+            const baselineRow = parseInt(document.getElementById('grid-input-baseline').value) || 0;
+            
+            // Calculate visual Sidebearings
+            let lsbCount = 0; let rsbCount = 0;
+            for(let c = 0; c < cols; c++) {
+                if(grid.some(r => r[c] === '1')) break;
+                lsbCount++;
+            }
+            if (lsbCount < cols) {
+                for(let c = cols - 1; c >= 0; c--) {
+                    if(grid.some(r => r[c] === '1')) break;
+                    rsbCount++;
+                }
+            } else { rsbCount = cols; }
+            
+            // DYNAMIC BOUNDING FOR MOBILE: Ensure grid scales regardless of screen width
+            const matrixContainer = document.getElementById('tour-step-matrix');
+            // Subtract padding to find true safe width for cells
+            const containerPadding = 48; 
+            const maxContainerWidth = Math.min(window.innerWidth < 1024 ? window.innerWidth - containerPadding : 248, 400);
+            
+            const gap = 4;
+            let calculatedCellSize = Math.floor((maxContainerWidth - (cols - 1) * gap) / cols);
+            // Clamp cell size between 10px (minimum clickable) and 24px (default visual size)
+            const cellSize = Math.max(10, Math.min(24, calculatedCellSize));
+            
+            // Sync visible inputs to mathematical reality
+            const inputW = document.getElementById('grid-input-w');
+            const inputH = document.getElementById('grid-input-h');
+            if (inputW) inputW.value = cols;
+            if (inputH) inputH.value = targetRows;
+            
+            gridContainer.style.display = 'grid';
+            gridContainer.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+            gridContainer.style.gap = `${gap}px`;
+
+            for (let r = 0; r < targetRows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const isSolid = grid[r][c] === '1';
+                    const btn = document.createElement('button');
+                    
+                    const isLSB = c < lsbCount;
+                    const isRSB = c >= cols - rsbCount && lsbCount < cols;
+                    const isDescenderZone = r > baselineRow;
+                    const baselineMarker = (r === baselineRow || r === 0) ? 'border-b-2 border-b-sky-500/60' : '';
+                    
+                    let bgClass = 'bg-slate-800 border-slate-700 hover:bg-slate-700';
+                    if (isSolid) {
+                        bgClass = 'bg-sky-500 border-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]';
+                    } else if (isLSB || isRSB) {
+                        bgClass = 'bg-indigo-900/40 border-indigo-500/40 hover:bg-indigo-800/60';
+                    } else if (isDescenderZone) {
+                        bgClass = 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-700/80';
+                    }
+                    
+                    btn.className = `w-full aspect-square transition-all duration-75 border ${baselineMarker} touch-none ${bgClass}`;
+                    
+                    btn.addEventListener('pointerdown', (e) => {
+                        e.preventDefault();
+                        isGridDragging = true;
+                        const currentlySolid = gridLib[currentEditChar][r][c] === '1';
+                        gridDragMode = currentlySolid ? ' ' : '1';
+                        toggleCellUI(btn, r, c, gridDragMode);
+                    });
+
+                    btn.addEventListener('pointerenter', (e) => {
+                        if (isGridDragging) toggleCellUI(btn, r, c, gridDragMode);
+                    });
+
+                    gridContainer.appendChild(btn);
+                }
+            }
+        }
+
+        // --- 3.5 Infinite Knobs ---
+        let activeKnob = null;
+        function initKnobs() {
+            document.querySelectorAll('.dial-knob').forEach(knob => {
+                knob.addEventListener('mousedown', startKnobDrag); 
+                knob.addEventListener('touchstart', startKnobDrag, {passive: false});
+                knob.addEventListener('dblclick', (e) => {
+                    setKnobValue(e.currentTarget.id, e.currentTarget.dataset.default || 0);
+                    triggerEngine();
+                });
+            });
+            window.addEventListener('mousemove', dragKnob); 
+            window.addEventListener('touchmove', dragKnob, {passive: false});
+            window.addEventListener('mouseup', stopKnobDrag); 
+            window.addEventListener('touchend', stopKnobDrag);
+        }
+        function setKnobValue(id, value) {
+            let v = ((value % 360) + 360) % 360; 
+            const knob = document.getElementById(id);
+            if(knob) { knob.dataset.angle = v; knob.querySelector('.dial-indicator').style.transform = `rotate(${v}deg)`; }
+        }
+        function startKnobDrag(e) { e.preventDefault(); activeKnob = e.currentTarget; updateKnobRotation(e); }
+        function dragKnob(e) { if (!activeKnob) return; e.preventDefault(); updateKnobRotation(e); }
+        function stopKnobDrag() { activeKnob = null; }
+        function updateKnobRotation(e) {
+            if(!activeKnob) return;
+            const rect = activeKnob.getBoundingClientRect();
+            const clientX = (e.touches && e.touches.length > 0) ? e.touches[0].clientX : e.clientX;
+            const clientY = (e.touches && e.touches.length > 0) ? e.touches[0].clientY : e.clientY;
+            let rad = Math.atan2(clientY - (rect.top + rect.height / 2), clientX - (rect.left + rect.width / 2));
+            let deg = rad * (180 / Math.PI) + 90;
+            if (deg < 0) deg += 360;
+            setKnobValue(activeKnob.id, Math.round(deg)); triggerEngine();
+        }
+
+        // --- 4. Topological Geometry Engine ---
+        function createGlyph(char, gridDef, params) {
+            if(typeof opentype === 'undefined') throw new Error("Opentype CDN missing");
+
+            const path = new opentype.Path();
+            const capHeight = 700; 
+            const baselineBaseHeight = params.baselineRow + 1; // Core Fundamental Extracted
+            const gridWidth = gridDef[0].length;
+            const gridHeight = gridDef.length;
+            
+            const cellH = capHeight / baselineBaseHeight; 
+            const cellW = cellH * params.widthParam;
+            const centerX = (gridWidth * cellW) / 2; const centerY = capHeight / 2;
+            
+            const { cosX, sinX, cosY, sinY, cosZ, sinZ, slantRad } = params.math;
+            const isFlipped = (cosX * cosY) < 0; 
+            const overshoot = (params.overshootParam || 0) / 100;
+
+            const transform = (gridX, gridY) => {
+                // Apply Mathematical Optical Overshoot for extreme points
+                let yAdjust = 0;
+                if (overshoot > 0) {
+                    if (gridY === 0) yAdjust = -overshoot;
+                    else if (gridY === baselineBaseHeight) yAdjust = overshoot;
+                }
+
+                const px = gridX * cellW;
+                const py = capHeight - ((gridY + yAdjust) * cellH); 
+
+                let sx = px + (py - capHeight/2) * Math.tan(slantRad);
+                let nx = sx - centerX, ny = py - centerY, nz = 0;
+                
+                let y1 = ny * cosX - nz * sinX, z1 = ny * sinX + nz * cosX;
+                let x2 = nx * cosY + z1 * sinY, z2 = -nx * sinY + z1 * cosY;
+                let x3 = x2 * cosZ - y1 * sinZ, y3 = x2 * sinZ + y1 * cosZ;
+
+                return { x: x3 + centerX, y: y3 + centerY };
+            };
+
+            const loops = [];
+            const rows = gridHeight; const cols = gridWidth;
+            const isSolid = (r, c) => r >= 0 && r < rows && c >= 0 && c < cols && gridDef[r] && gridDef[r][c] === '1';
+
+            if (params.layerMode === 'discrete') {
+                const safeGapX = Math.min(params.gapParam, cellW * 0.95);
+                const safeGapY = Math.min(params.gapParam, cellH * 0.95);
+                const gapScaleX = safeGapX / cellW; 
+                const gapScaleY = safeGapY / cellH;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (isSolid(r, c)) {
+                            loops.push([
+                                { x: c + gapScaleX/2, y: r + gapScaleY/2 },
+                                { x: c + 1 - gapScaleX/2, y: r + gapScaleY/2 },
+                                { x: c + 1 - gapScaleX/2, y: r + 1 - gapScaleY/2 },
+                                { x: c + gapScaleX/2, y: r + 1 - gapScaleY/2 }
+                            ]);
+                        }
+                    }
+                }
+            } else {
+                const edges = [];
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (isSolid(r, c)) {
+                            if (!isSolid(r - 1, c)) edges.push({ x1: c, y1: r, x2: c + 1, y2: r });
+                            if (!isSolid(r, c + 1)) edges.push({ x1: c + 1, y1: r, x2: c + 1, y2: r + 1 });
+                            if (!isSolid(r + 1, c)) edges.push({ x1: c + 1, y1: r + 1, x2: c, y2: r + 1 });
+                            if (!isSolid(r, c - 1)) edges.push({ x1: c, y1: r + 1, x2: c, y2: r });
+                        }
+                    }
+                }
+                let remaining = [...edges];
+                while (remaining.length > 0) {
+                    const loop = [];
+                    let currentEdge = remaining.shift();
+                    loop.push({ x: currentEdge.x1, y: currentEdge.y1 });
+                    let currentPoint = { x: currentEdge.x2, y: currentEdge.y2 };
+                    while (true) {
+                        loop.push({ x: currentPoint.x, y: currentPoint.y });
+                        const nextIndex = remaining.findIndex(e => e.x1 === currentPoint.x && e.y1 === currentPoint.y);
+                        if (nextIndex === -1) break;
+                        currentEdge = remaining.splice(nextIndex, 1)[0];
+                        currentPoint = { x: currentEdge.x2, y: currentEdge.y2 };
+                    }
+                    if (loop[0].x === loop[loop.length-1].x && loop[0].y === loop[loop.length-1].y) loop.pop();
+                    loops.push(loop);
+                }
+            }
+
+            loops.forEach(loop => {
+                if (loop.length < 3) return;
+                let tLoop = loop.map(pt => transform(pt.x, pt.y));
+                if (isFlipped) tLoop.reverse(); 
+
+                const n = tLoop.length;
+                const tension = params.roundnessParam / 100;
+
+                if (params.layerMode === 'linear' || params.layerMode === 'discrete') {
+                    path.moveTo(tLoop[0].x, tLoop[0].y);
+                    for (let i = 1; i < n; i++) path.lineTo(tLoop[i].x, tLoop[i].y);
+                    path.lineTo(tLoop[0].x, tLoop[0].y);
+                } 
+                else if (params.layerMode === 'agile') {
+                    const blend = Math.min(0.5, tension) || 0.01;
+                    const first = tLoop[0], last = tLoop[n - 1];
+                    path.moveTo(first.x + (last.x - first.x)*blend, first.y + (last.y - first.y)*blend);
+
+                    for (let i = 0; i < n; i++) {
+                        const prev = tLoop[(i - 1 + n) % n];
+                        const curr = tLoop[i];
+                        const next = tLoop[(i + 1) % n];
+                        const midNext = { x: curr.x + (next.x - curr.x) * blend, y: curr.y + (next.y - curr.y) * blend };
+                        path.quadraticCurveTo(curr.x, curr.y, midNext.x, midNext.y); 
+                    }
+                }
+                else if (params.layerMode === 'spline') {
+                    path.moveTo(tLoop[0].x, tLoop[0].y);
+                    for (let i = 0; i < n; i++) {
+                        const p0 = tLoop[(i - 1 + n) % n];
+                        const p1 = tLoop[i];
+                        const p2 = tLoop[(i + 1) % n];
+                        const p3 = tLoop[(i + 2) % n];
+
+                        const cp1x = p1.x + (p2.x - p0.x) * (tension / 3);
+                        const cp1y = p1.y + (p2.y - p0.y) * (tension / 3);
+                        const cp2x = p2.x - (p3.x - p1.x) * (tension / 3);
+                        const cp2y = p2.y - (p3.y - p1.y) * (tension / 3);
+
+                        path.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
+                    }
+                }
+                else if (params.layerMode === 'constrained' || params.layerMode === 'physics') {
+                    const first = tLoop[0], last = tLoop[n - 1];
+                    path.moveTo(first.x + (last.x - first.x)*0.5, first.y + (last.y - first.y)*0.5);
+
+                    const forceMultiplier = (params.layerMode === 'constrained') ? 1 : -1;
+                    const tCenterX = transform(gridWidth/2, gridHeight/2).x;
+                    const tCenterY = transform(gridWidth/2, gridHeight/2).y;
+                    
+                    const maxForce = Math.min(cellW, cellH) * 0.75;
+                    const forceMag = tension * maxForce;
+
+                    for (let i = 0; i < n; i++) {
+                        const curr = tLoop[i];
+                        const next = tLoop[(i + 1) % n];
+                        const midNext = { x: curr.x + (next.x - curr.x) * 0.5, y: curr.y + (next.y - curr.y) * 0.5 };
+
+                        const mx = (curr.x + next.x) / 2;
+                        const my = (curr.y + next.y) / 2;
+
+                        let vx = mx - tCenterX;
+                        let vy = my - tCenterY;
+                        const len = Math.sqrt(vx*vx + vy*vy) || 1;
+                        vx /= len; vy /= len;
+
+                        const ctrlX = mx + vx * forceMag * forceMultiplier;
+                        const ctrlY = my + vy * forceMag * forceMultiplier;
+
+                        path.quadraticCurveTo(ctrlX, ctrlY, midNext.x, midNext.y);
+                    }
+                }
+            });
+
+            const advanceWidth = gridWidth * cellW + params.tracking;
+            return new opentype.Glyph({ name: char === ' ' ? 'space' : char, unicode: char.charCodeAt(0), advanceWidth: advanceWidth, path: path });
+        }
+
+        // --- 5. Project Save/Load & Compiler ---
+        function saveProject() {
+            const projectData = {
+                version: "6.0.4",
+                gridLib: gridLib,
+                params: {
+                    layerMode: document.getElementById('param-layer').value,
+                    widthParam: document.getElementById('param-width').value,
+                    gapParam: document.getElementById('param-gap').value,
+                    roundnessParam: document.getElementById('param-roundness').value,
+                    overshootParam: document.getElementById('param-overshoot').value,
+                    slantParam: document.getElementById('param-slant').value,
+                    tracking: document.getElementById('param-tracking').value,
+                    baselineRow: document.getElementById('grid-input-baseline').value,
+                    rotX: document.getElementById('knob-x').dataset.angle || 0,
+                    rotY: document.getElementById('knob-y').dataset.angle || 0,
+                    rotZ: document.getElementById('knob-z').dataset.angle || 0,
+                    name: document.getElementById('meta-name').value,
+                    author: document.getElementById('meta-author').value
+                }
+            };
+
+            const blob = new Blob([JSON.stringify(projectData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const safeName = document.getElementById('meta-name').value.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'custom';
+            a.download = `${safeName}.fontism`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            const indicator = document.getElementById('status-indicator');
+            indicator.style.color = '#38bdf8'; 
+            indicator.innerHTML = '<div class="w-2 h-2 rounded-full bg-sky-500 mr-2 shadow-[0_0_8px_rgba(56,189,248,0.8)]"></div>Project Saved';
+            indicator.style.opacity = '1'; setTimeout(() => { indicator.style.opacity = '0'; }, 1500);
+        }
+
+        function loadProject(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    const data = JSON.parse(event.target.result);
+                    
+                    if (data.gridLib) {
+                        gridLib = data.gridLib;
+                    }
+                    
+                    if (data.params) {
+                        const setInput = (id, val) => {
+                            const el = document.getElementById(id);
+                            if (el && val !== undefined) {
+                                el.value = val;
+                                if (el.type === 'range') el.defaultValue = val; 
+                            }
+                        };
+                        
+                        setInput('param-layer', data.params.layerMode || 'agile');
+                        setInput('param-width', data.params.widthParam || 1.0);
+                        setInput('param-gap', data.params.gapParam || 10);
+                        setInput('param-roundness', data.params.roundnessParam || 40);
+                        setInput('param-overshoot', data.params.overshootParam || 0);
+                        setInput('param-slant', data.params.slantParam || 0);
+                        setInput('param-tracking', data.params.tracking || 150);
+                        setInput('grid-input-baseline', data.params.baselineRow ?? 6);
+                        
+                        const setKnobAndDef = (id, val) => {
+                            setKnobValue(id, val || 0);
+                            const el = document.getElementById(id);
+                            if (el) el.dataset.default = val || 0;
+                        };
+                        
+                        setKnobAndDef('knob-x', data.params.rotX);
+                        setKnobAndDef('knob-y', data.params.rotY);
+                        setKnobAndDef('knob-z', data.params.rotZ);
+                        
+                        document.getElementById('meta-name').value = data.params.name || 'Fontism Custom';
+                        document.getElementById('meta-author').value = data.params.author || '#abhikism & Gemini';
+                    }
+
+                    renderGlyphEditor();
+                    triggerEngine();
+                    
+                    const indicator = document.getElementById('status-indicator');
+                    indicator.style.color = '#38bdf8'; 
+                    indicator.innerHTML = '<div class="w-2 h-2 rounded-full bg-sky-500 mr-2 shadow-[0_0_8px_rgba(56,189,248,0.8)]"></div>Project Loaded';
+                    indicator.style.opacity = '1'; setTimeout(() => { indicator.style.opacity = '0'; }, 1500);
+
+                } catch (err) {
+                    console.error("Project Load Error:", err);
+                    const indicator = document.getElementById('status-indicator');
+                    indicator.style.color = '#f87171'; 
+                    indicator.innerHTML = '<div class="w-2 h-2 rounded-full bg-red-500 mr-2 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></div>Invalid File Format';
+                    indicator.style.opacity = '1';
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = ''; 
+        }
+
+        function compileAndInjectFont() {
+            const params = getParams();
+            const glyphs = [];
+            glyphs.push(new opentype.Glyph({ name: '.notdef', unicode: 0, advanceWidth: 500, path: new opentype.Path() }));
+
+            for (const [char, gridDef] of Object.entries(gridLib)) {
+                glyphs.push(createGlyph(char, gridDef, params));
+            }
+
+            const uniqueFamilyName = `FontismLive_${Date.now()}`;
+
+            currentFont = new opentype.Font({
+                familyName: uniqueFamilyName, styleName: 'Regular', unitsPerEm: 1000,
+                ascender: 800, descender: -200, glyphs: glyphs,
+                designer: params.author, manufacturer: 'Fontism Engine V6.0.4'
+            });
+
+            if (previousFontUrl) {
+                URL.revokeObjectURL(previousFontUrl); // CRITICAL: Stop memory leaks.
+            }
+
+            const buffer = currentFont.toArrayBuffer();
+            
+            // WAF BYPASS: We strictly use Blobs and dynamic style injection, avoiding base64 and FontFace API.
+            const blob = new Blob([buffer], { type: 'font/ttf' });
+            previousFontUrl = URL.createObjectURL(blob);
+            
+            let styleTag = document.getElementById('dynamic-font-style');
+            if (!styleTag) { 
+                styleTag = document.createElement('style'); 
+                styleTag.id = 'dynamic-font-style'; 
+                document.head.appendChild(styleTag); 
+            }
+            
+            styleTag.innerHTML = `@font-face { font-family: '${uniqueFamilyName}'; src: url('${previousFontUrl}') format('truetype'); }`;
+            document.querySelector('.preview-area').style.fontFamily = `'${uniqueFamilyName}', sans-serif`;
+
+            const indicator = document.getElementById('status-indicator');
+            indicator.style.color = '#34d399'; 
+            indicator.innerHTML = '<div class="w-2 h-2 rounded-full bg-emerald-500 mr-2 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div>Engine Compiled';
+            indicator.style.opacity = '1'; 
+            setTimeout(() => { indicator.style.opacity = '0'; }, 800);
+        }
+
+        function downloadFont() {
+            if (currentFont) {
+                const safeName = document.getElementById('meta-name').value.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'customfont';
+                currentFont.download(`${safeName}.ttf`);
+            }
+        }
+
+        // --- 6. Event Listeners ---
+        function updateLabels() {
+            document.getElementById('val-width').innerText = document.getElementById('param-width').value;
+            document.getElementById('val-gap').innerText = document.getElementById('param-gap').value;
+            document.getElementById('val-roundness').innerText = document.getElementById('param-roundness').value + '%';
+            document.getElementById('val-overshoot').innerText = document.getElementById('param-overshoot').value + '%';
+            document.getElementById('val-slant').innerText = document.getElementById('param-slant').value + '°';
+            document.getElementById('val-tracking').innerText = document.getElementById('param-tracking').value;
+            document.getElementById('val-rot-x').innerText = (document.getElementById('knob-x').dataset.angle || 0) + '°';
+            document.getElementById('val-rot-y').innerText = (document.getElementById('knob-y').dataset.angle || 0) + '°';
+            document.getElementById('val-rot-z').innerText = (document.getElementById('knob-z').dataset.angle || 0) + '°';
+            document.getElementById('editable-preview').style.fontSize = document.getElementById('param-fontsize').value + 'px';
+            
+            const gapInput = document.getElementById('param-gap');
+            const layerMode = document.getElementById('param-layer').value;
+            gapInput.parentElement.style.opacity = layerMode === 'discrete' ? '1' : '0.3';
+            gapInput.disabled = layerMode !== 'discrete';
+        }
+
+        function triggerEngine() {
+            updateLabels();
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                try {
+                    compileAndInjectFont();
+                } catch (err) {
+                    console.error("Fontism Compilation Error:", err);
+                    const indicator = document.getElementById('status-indicator');
+                    indicator.style.color = '#f87171';
+                    indicator.innerHTML = '<div class="w-2 h-2 rounded-full bg-red-500 mr-2 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></div>Math Error (Revert Slider)';
+                    indicator.style.opacity = '1';
+                }
+            }, 45); 
+        }
+
+        document.querySelectorAll('input[type="range"], input[type="text"], select').forEach(input => {
+            input.addEventListener('input', triggerEngine);
+            input.addEventListener('change', triggerEngine);
+            if (input.type === 'range') {
+                input.addEventListener('dblclick', (e) => {
+                    e.target.value = e.target.defaultValue;
+                    triggerEngine();
+                });
+            }
+        });
+        
+        // Live Preview to Matrix Sync
+        function syncEditorFromPreview() {
+            const selection = window.getSelection();
+            if (!selection.rangeCount) return;
+            
+            const range = selection.getRangeAt(0);
+            let char = '';
+
+            if (!selection.isCollapsed) {
+                char = selection.toString().charAt(0);
+            } else {
+                const text = range.startContainer.textContent || "";
+                const offset = range.startOffset;
+                char = text.charAt(offset) || text.charAt(offset - 1);
+            }
+
+            if (char && gridLib[char] && currentEditChar !== char) {
+                currentEditChar = char;
+                document.getElementById('edit-char-select').value = char;
+                renderGlyphEditor();
+            }
+        }
+
+        const previewEl = document.getElementById('editable-preview');
+        previewEl.addEventListener('click', syncEditorFromPreview);
+        previewEl.addEventListener('keyup', syncEditorFromPreview); 
+
+        const presets = {
+            'standard': { l: 'discrete', w: 1.0, g: 10, r: 20, o: 0, s: 0, t: 150, b: 6, rx: 0, ry: 0, rz: 0 },
+            'connected': { l: 'agile', w: 1.0, g: 0, r: 40, o: 0, s: 0, t: 150, b: 6, rx: 0, ry: 0, rz: 0 },
+            'isometric': { l: 'linear', w: 1.0, g: 0, r: 0, o: 0, s: 0, t: 80, b: 6, rx: 34, ry: 45, rz: 0 },
+            'dotmatrix': { l: 'discrete', w: 1.0, g: 30, r: 100, o: 0, s: 0, t: 100, b: 6, rx: 0, ry: 0, rz: 0 },
+            'speed': { l: 'agile', w: 1.5, g: 0, r: 0, o: 0, s: -20, t: 80, b: 6, rx: 0, ry: 0, rz: 0 },
+            'soft': { l: 'spline', w: 0.8, g: 0, r: 60, o: 5, s: 0, t: 200, b: 6, rx: 0, ry: 0, rz: 0 },
+            'tension': { l: 'physics', w: 1.0, g: 0, r: 80, o: 10, s: 0, t: 120, b: 6, rx: 0, ry: 0, rz: 0 }
+        };
+
+        document.getElementById('preset-selector').addEventListener('change', (e) => {
+            const p = presets[e.target.value];
+            if(p) {
+                document.getElementById('param-layer').value = p.l;
+                document.getElementById('param-width').value = p.w;
+                document.getElementById('param-gap').value = p.g;
+                document.getElementById('param-roundness').value = p.r;
+                document.getElementById('param-overshoot').value = p.o;
+                document.getElementById('param-slant').value = p.s;
+                document.getElementById('param-tracking').value = p.t;
+                document.getElementById('grid-input-baseline').value = p.b ?? 6;
+                setKnobValue('knob-x', p.rx); setKnobValue('knob-y', p.ry); setKnobValue('knob-z', p.rz);
+                renderGlyphEditor();
+                triggerEngine();
+            }
+        });
+
+        // --- 7. Tooltip Tour Engine ---
+        let currentTourStep = 0;
+        let isTourActive = false;
+        let initialHighlightActive = true;
+
+        const tourSteps = [
+            { target: '#preset-selector', title: 'Font Presets', desc: 'Select a pre-configured font archetype to jumpstart your creation.' },
+            { target: '#btn-theme', title: 'Theme Toggle', desc: 'Switch between dark and light modes for comfortable viewing.' },
+            { target: '#tour-step-matrix', title: 'Live Matrix Editor', desc: 'Drag across these blocks to draw or erase your glyph matrix structurally.' },
+            { target: '#tour-step-dimensions', title: 'Grid & Baseline Dimensions', desc: 'Add or remove matrix columns, rows, and explicitly shift the mathematical Baseline index.' },
+            { target: '#tour-step-shift', title: 'Grid Operations', desc: 'Nudge your entire drawn shape mathematically left, right, up, or down.' },
+            { target: '#tour-step-sidebearings', title: 'Sidebearings (LSB/RSB)', desc: 'Adjust the typographical padding on the left or right of the letter.' },
+            { target: '#tour-step-topology', title: 'Mathematical Topology', desc: 'Change the interpolation algorithm governing how your matrix connects.' },
+            { target: '#tour-step-sliders', title: 'Geometry Engine', desc: 'Parametrically fine-tune width, tension, overshoot, slant, and tracking.' },
+            { target: '#tour-step-3d', title: 'Orthographic 3D', desc: 'Click and drag knobs to rotate the font matrix in 3D. Double-click to reset.' },
+            { target: '#tour-step-meta', title: 'Font Metadeta', desc: 'Embed your custom Font Name and Author data into the TTF file natively.' },
+            { target: '#tour-step-zoom', title: 'Precision Magnification', desc: 'Scale the live text preview up or down to inspect details.' },
+            { target: '#editable-preview', title: 'Live Preview', desc: 'Type naturally here. Clicking any letter automatically selects it in the matrix!' },
+            { target: '#btn-feedback', title: 'Feedback', desc: 'Send feedback or bug reports directly to the developer.' },
+            { target: '#btn-open', title: 'Open Workspace', desc: 'Load a previously saved project to continue editing.' },
+            { target: '#btn-save', title: 'Save Workspace', desc: 'Save your parameters and grid data natively as a .fontism file.' },
+            { target: '#btn-export', title: 'Export .TTF', desc: 'Click here to download your creation immediately as a fully valid TTF file.' }
+        ];
+
+        function startTour() {
+            // Instantly wipe initial highlight state to prevent conflicts with the tour engine
+            document.getElementById('btn-tour').classList.remove('tour-highlight');
+            initialHighlightActive = false;
+            
+            currentTourStep = 0;
+            isTourActive = true;
+            renderTourStep();
+        }
+
+        function endTour() {
+            if (!isTourActive) return;
+            isTourActive = false;
+            
+            const tooltip = document.getElementById('tour-tooltip');
+            tooltip.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => tooltip.classList.add('hidden'), 300);
+            
+            tourSteps.forEach(s => {
+                const el = document.querySelector(s.target);
+                if (el) el.classList.remove('tour-highlight');
+            });
+        }
+
+        function renderTourStep() {
+            const step = tourSteps[currentTourStep];
+            if (!step) { endTour(); return; }
+
+            // Clear previous highlight
+            tourSteps.forEach(s => {
+                const el = document.querySelector(s.target);
+                if (el) el.classList.remove('tour-highlight');
+            });
+
+            const targetEl = document.querySelector(step.target);
+            if (!targetEl) { nextTourStep(); return; }
+
+            // Apply spotlight
+            targetEl.classList.add('tour-highlight');
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            const tooltip = document.getElementById('tour-tooltip');
+            document.getElementById('tour-title').innerText = step.title;
+            document.getElementById('tour-desc').innerText = step.desc;
+            
+            document.getElementById('tour-prev').classList.toggle('hidden', currentTourStep === 0);
+            document.getElementById('tour-next').innerText = currentTourStep === tourSteps.length - 1 ? 'Finish' : 'Next';
+
+            tooltip.classList.remove('hidden');
+            
+            // Allow DOM paint tick to grab precise geometry limits
+            setTimeout(() => {
+                const rect = targetEl.getBoundingClientRect();
+                const ttRect = tooltip.getBoundingClientRect();
+                const arrow = document.getElementById('tour-arrow');
+
+                let top = rect.top + (rect.height / 2) - (ttRect.height / 2);
+                let left = rect.right + 20;
+
+                const isMobile = window.innerWidth < 1024; // Agile spatial fallback for Mobile
+
+                if (isMobile) {
+                    // Mobile strategy: drop below or above the element
+                    left = Math.max(10, Math.min(rect.left, window.innerWidth - ttRect.width - 10));
+                    top = rect.bottom + 15;
+                    
+                    // Flip to top if bottom overflows
+                    if (top + ttRect.height > window.innerHeight) {
+                        top = rect.top - ttRect.height - 15;
+                        arrow.className = 'absolute w-3 h-3 bg-slate-800 border-r border-b border-slate-600 rotate-45';
+                        arrow.style.top = '100%';
+                        arrow.style.marginTop = '-6px';
+                        arrow.style.left = '50%';
+                        arrow.style.marginLeft = '-6px';
+                    } else {
+                        arrow.className = 'absolute w-3 h-3 bg-slate-800 border-l border-t border-slate-600 rotate-45';
+                        arrow.style.top = '0';
+                        arrow.style.marginTop = '-6px';
+                        arrow.style.left = '50%';
+                        arrow.style.marginLeft = '-6px';
+                    }
+                    arrow.style.right = 'auto';
+
+                } else {
+                    // Desktop strategy: standard right placement
+                    arrow.className = 'absolute w-3 h-3 bg-slate-800 border-l border-b border-slate-600 rotate-45';
+                    arrow.style.top = '50%';
+                    arrow.style.marginTop = '-6px';
+                    arrow.style.left = '-6px';
+                    arrow.style.right = 'auto';
+
+                    // Check collision bounds to flip side if needed
+                    if (left + ttRect.width > window.innerWidth) {
+                        left = rect.left - ttRect.width - 20;
+                        arrow.className = 'absolute w-3 h-3 bg-slate-800 border-r border-t border-slate-600 rotate-45';
+                        arrow.style.left = 'auto';
+                        arrow.style.right = '-6px';
+                    }
+                }
+                
+                // Final safety bounds keep inside vertical screen
+                top = Math.max(15, Math.min(top, window.innerHeight - ttRect.height - 15));
+
+                tooltip.style.top = `${top}px`;
+                tooltip.style.left = `${left}px`;
+                tooltip.classList.remove('opacity-0', 'scale-95');
+                tooltip.classList.add('opacity-100', 'scale-100');
+            }, 50);
+        }
+
+        function nextTourStep() {
+            if (currentTourStep < tourSteps.length - 1) {
+                currentTourStep++;
+                renderTourStep();
+            } else { endTour(); }
+        }
+
+        function prevTourStep() {
+            if (currentTourStep > 0) {
+                currentTourStep--;
+                renderTourStep();
+            }
+        }
+        
+        // Listeners for Tooltip UI
+        document.getElementById('tour-next').addEventListener('click', nextTourStep);
+        document.getElementById('tour-prev').addEventListener('click', prevTourStep);
+        document.getElementById('tour-skip').addEventListener('click', endTour);
+
+        // Core Requirement: Global Intercept for clicking outside to kill tooltips safely or remove initial highlight
+        document.addEventListener('pointerdown', (e) => {
+            const tourBtn = document.getElementById('btn-tour');
+            
+            // Handle clearing the initial discoverability highlight on first interaction anywhere
+            if (initialHighlightActive && !tourBtn.contains(e.target)) {
+                tourBtn.classList.remove('tour-highlight');
+                initialHighlightActive = false;
+            }
+
+            // Standard tooltip dismissal logic
+            if (!isTourActive) return;
+            const tooltip = document.getElementById('tour-tooltip');
+            
+            if (!tooltip.contains(e.target) && !tourBtn.contains(e.target)) {
+                endTour();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initKnobs(); initGlyphEditor();
+            document.getElementById('param-layer').value = 'agile';
+            
+            // Apply initial discoverability highlight
+            document.getElementById('btn-tour').classList.add('tour-highlight');
+
+            triggerEngine();
+        });
+    </script>
+</body>
+</html>
