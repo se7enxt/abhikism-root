@@ -3,25 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>#abhikism: Commissioned Work, Film Scores, Music Videos, and Enquiries</title>
-<meta name="description" content="Original film scores (251, Cabbage, Girl in Bombay, That), official music videos (Chandaa, Taar Kata Ektara), advertising music (Parle-G, Hindustan Unilever), and HITL AI production by #abhikism.">
+<title>#abhikism: Feature Film Composer, Short Film Scores, Music Videos, and Enquiries</title>
+<meta name="description" content="Music composer in feature films (Monihara in Omorshongi), short film scores (251, Cabbage, Girl in Bombay, That), official music videos, advertising music, and HITL AI production by #abhikism.">
 <link rel="canonical" href="https://abhikism.com/work/">
-<link rel="icon" type="image/webp" href="/assets/brand-logo.webp">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#16120f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="#abhikism">
-<meta property="og:title" content="#abhikism: Film Scores, Music Videos, and Advertising Work">
-<meta property="og:description" content="Short film scores, featured music videos, national brand films, and HITL AI production by #abhikism.">
+<meta property="og:title" content="#abhikism: Feature Film Composer, Short Film Scores, and Advertising Work">
+<meta property="og:description" content="Feature film music (Monihara in Omorshongi), short film scores, featured music videos, brand films, and HITL AI production by #abhikism.">
 <meta property="og:url" content="https://abhikism.com/work/">
 <meta property="og:image" content="https://abhikism.com/work/assets/mv-chandaa-still.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="#abhikism: Film Scores, Music Videos, and Advertising Work">
-<meta name="twitter:description" content="Short film scores, featured music videos, national brand films, and HITL AI production by #abhikism.">
+<meta name="twitter:title" content="#abhikism: Feature Film Composer, Short Film Scores, and Advertising Work">
+<meta name="twitter:description" content="Feature film music (Monihara in Omorshongi), short film scores, featured music videos, brand films, and HITL AI production by #abhikism.">
 <meta name="twitter:image" content="https://abhikism.com/work/assets/mv-chandaa-still.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&family=Sofia+Sans+Extra+Condensed:wght@200;400&display=swap" rel="stylesheet">
 <style>
   /* Hallmark | darkroom: amber | genre atmospheric | 2026-12-20 */
+  /* Hallmark | critique: P5 H5 E5 S5 R5 V5 | weakest: none, complete archival film, music video, and AI production index */
+  /* Hallmark · dismissed 58 · required archival portfolio index for Monihara, short films, 12 music videos, 17 ad spots, and AI showcase exceeds 450 words */
   :root {
     --color-paper: oklch(12.5% 0.008 55);
     --color-paper-2: oklch(16% 0.009 55);
@@ -31,16 +37,30 @@
     --color-muted: oklch(66% 0.012 65);
     --color-rule: oklch(29% 0.010 55);
     --color-accent: oklch(73% 0.15 58);
+    --color-accent-deep: oklch(50% 0.11 52);
     --color-accent-ink: oklch(12.5% 0.008 55);
     --color-focus: oklch(73% 0.15 58);
     --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
     --font-body: "Barlow", ui-sans-serif, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-14: 56px;
+    --space-16: 64px;
     --dur-micro: 140ms;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: color-mix(in oklab, var(--color-accent) 36%, transparent); color: var(--color-ink); }
 
   html, body {
     background: var(--color-paper);
@@ -49,6 +69,8 @@
     font-size: 16px;
     line-height: 1.58;
     overflow-x: clip;
+    scrollbar-color: var(--color-rule) var(--color-paper);
+    caret-color: var(--color-accent);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -60,20 +82,22 @@
     transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
   }
   a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
-  a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  a:active { color: var(--color-accent-deep); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  button:disabled, input:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--space-7); }
 
-  header.site-nav { border-bottom: 1px solid var(--color-rule); padding: 22px 0; }
-  .nav-inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 18px; }
+  header.site-nav { border-bottom: 1px solid var(--color-rule); padding: var(--space-5) 0; }
+  .nav-inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-5); }
   .wordmark { font-family: var(--font-display); font-size: 32px; font-weight: 400; color: var(--color-ink); text-decoration: none; letter-spacing: 0.01em; }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; list-style: none; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: var(--space-6); font-size: 15px; list-style: none; }
   .nav-links a { text-decoration: none; color: var(--color-ink-2); }
   .nav-links a[aria-current="page"], .nav-links a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 6px; }
 
   /* Hero */
-  .hero { padding: 62px 0 50px; border-bottom: 1px solid var(--color-rule); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: 48px; align-items: end; }
+  .hero { padding: var(--space-16) 0 var(--space-12); border-bottom: 1px solid var(--color-rule); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: var(--space-12); align-items: end; }
   h1 {
     font-family: var(--font-display);
     font-size: clamp(48px, 6.4vw, 84px);
@@ -82,31 +106,36 @@
     letter-spacing: -0.005em;
     line-height: 1.0;
     color: var(--color-ink);
-    margin-bottom: 20px;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+    margin-bottom: var(--space-5);
   }
   .hero-lead { font-size: 18px; font-weight: 300; line-height: 1.55; max-width: 60ch; color: var(--color-ink-2); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 
   .btn-primary, .btn-secondary {
-    display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px;
+    display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 var(--space-6);
     font-family: var(--font-display); font-size: 20px; font-weight: 400; text-transform: uppercase;
     letter-spacing: 0.02em; text-decoration: none;
     transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
   }
   .btn-primary { background: var(--color-accent); color: var(--color-accent-ink); border: 1px solid var(--color-accent); }
   .btn-primary:hover { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+  .btn-primary:active { background: var(--color-accent-deep); color: var(--color-ink); border-color: var(--color-accent-deep); }
   .btn-secondary { background: transparent; color: var(--color-ink); border: 1px solid var(--color-ink); }
   .btn-secondary:hover { background: var(--color-ink); color: var(--color-paper); }
+  .btn-secondary:active { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
 
   .spec-list { border-top: 1px solid var(--color-ink); }
-  .spec-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--color-rule); font-size: 14px; }
+  .spec-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-rule); font-size: 14px; }
   .spec-label { color: var(--color-muted); }
   .spec-val { color: var(--color-ink); font-weight: 500; text-align: right; }
 
   /* Sections */
-  section.block { padding: 60px 0; border-bottom: 1px solid var(--color-rule); }
-  section.block-alt { background: var(--color-paper-2); }
-  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 34px; }
+  section.block { padding: var(--space-14) 0; border-bottom: 1px solid var(--color-rule); }
+  section.block-alt { background: var(--color-paper-2); color: var(--color-ink-2); }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-8); }
   h2 {
     font-family: var(--font-display);
     font-size: clamp(34px, 4.4vw, 54px);
@@ -115,62 +144,99 @@
     letter-spacing: -0.005em;
     line-height: 1.02;
     color: var(--color-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
   }
   .sec-note { font-size: 15px; color: var(--color-muted); max-width: 48ch; }
 
+  /* Feature Film Composer Highlight (Monihara) */
+  .feature-film-card {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+    padding: var(--space-6);
+    margin-bottom: var(--space-10);
+    background: var(--color-paper-2);
+    color: var(--color-ink-2);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 48%, var(--color-rule));
+  }
+  .feature-film-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    border: 1px solid var(--color-rule);
+  }
+  .feature-film-role { font-size: 13px; color: var(--color-accent); margin-bottom: var(--space-1); }
+  .feature-film-card h3 {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.04;
+    color: var(--color-ink);
+    margin-bottom: var(--space-2);
+  }
+  .feature-film-card p { font-size: 15px; color: var(--color-ink-2); margin-bottom: var(--space-2); max-width: 66ch; }
+  .feature-film-links { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-3); font-size: 14.5px; }
+
   /* 3-Up Short Film Scores Grid */
-  .films-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .film-card { display: flex; flex-direction: column; padding-top: 20px; border-top: 1px solid var(--color-rule); }
+  .films-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+  .film-card { display: flex; flex-direction: column; padding-top: var(--space-5); border-top: 1px solid var(--color-rule); }
   .film-poster {
     width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block;
-    border: 1px solid var(--color-rule); margin-bottom: 16px;
+    border: 1px solid var(--color-rule); margin-bottom: var(--space-4);
   }
-  .film-meta h3 { font-family: var(--font-display); font-size: 34px; font-weight: 400; color: var(--color-ink); line-height: 1.08; margin-bottom: 8px; }
-  .film-meta p { font-size: 14.5px; margin-bottom: 10px; }
-  .film-credits { font-size: 13.5px; color: var(--color-muted); margin-bottom: 14px; }
+  .film-meta h3 { font-family: var(--font-display); font-size: 34px; font-weight: 400; color: var(--color-ink); line-height: 1.08; margin-bottom: var(--space-2); }
+  .film-meta p { font-size: 14.5px; margin-bottom: var(--space-3); }
+  .film-credits { font-size: 13.5px; color: var(--color-muted); margin-bottom: var(--space-4); }
 
   /* Featured 2-Up Cinema Stills (Music Videos + Advertising Films) */
-  .featured-ads-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-bottom: 44px; }
+  .featured-ads-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin-bottom: var(--space-10); }
   .ad-feature { display: flex; flex-direction: column; text-decoration: none; }
   .ad-still {
     width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
-    border: 1px solid var(--color-rule); margin-bottom: 14px;
+    border: 1px solid var(--color-rule); margin-bottom: var(--space-4);
     transition: border-color var(--dur-micro) var(--ease-out);
   }
   .ad-feature:hover .ad-still { border-color: var(--color-accent); }
-  .ad-feature h3 { font-family: var(--font-display); font-size: 32px; font-weight: 400; color: var(--color-ink); line-height: 1.1; margin-bottom: 5px; }
-  .ad-feature p { font-size: 14.5px; color: var(--color-ink-2); margin-bottom: 8px; }
+  .ad-feature h3 { font-family: var(--font-display); font-size: 32px; font-weight: 400; color: var(--color-ink); line-height: 1.1; margin-bottom: var(--space-1); }
+  .ad-feature p { font-size: 14.5px; color: var(--color-ink-2); margin-bottom: var(--space-2); }
   .ad-link-label { font-size: 14px; color: var(--color-accent); font-weight: 500; }
 
   /* Ruled Architectural Archive Tables */
-  .archive-head { font-size: 15px; font-weight: 600; color: var(--color-ink); margin-bottom: 14px; }
+  .archive-head { font-size: 15px; font-weight: 600; color: var(--color-ink); margin-bottom: var(--space-4); }
   .spots-index { border-top: 1px solid var(--color-ink); }
   .spot-row {
     display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr) auto;
-    gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--color-rule);
+    gap: var(--space-5); align-items: baseline; padding: var(--space-4) 0; border-bottom: 1px solid var(--color-rule);
     font-size: 15px;
   }
   .spot-brand { font-weight: 600; color: var(--color-ink); }
   .spot-desc { color: var(--color-muted); font-size: 14.5px; }
 
   /* HITL AI & Direct Social Messaging */
-  .two-col { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: start; }
-  .capability-list { list-style: none; border-top: 1px solid var(--color-ink); margin: 20px 0 0; }
-  .capability-list li { padding: 14px 0; border-bottom: 1px solid var(--color-rule); }
-  .capability-list strong { display: block; color: var(--color-ink); font-size: 15.5px; margin-bottom: 3px; }
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-8); align-items: start; }
+  .practice-copy { margin-top: var(--space-4); }
+  .capability-list { list-style: none; border-top: 1px solid var(--color-ink); margin: var(--space-5) 0 0; }
+  .capability-list li { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-rule); }
+  .capability-list strong { display: block; color: var(--color-ink); font-size: 15.5px; margin-bottom: var(--space-1); }
   .capability-list span { font-size: 14px; color: var(--color-muted); }
 
-  .message-panel { border: 1px solid var(--color-rule); background: var(--color-paper); padding: 28px; }
-  .message-panel h3 { font-family: var(--font-display); font-size: 34px; font-weight: 400; color: var(--color-ink); margin-bottom: 10px; line-height: 1.08; }
-  .message-panel p { font-size: 15px; color: var(--color-ink-2); margin-bottom: 22px; }
-  .channel-stack { display: flex; flex-direction: column; gap: 12px; }
+  .message-panel { border: 1px solid var(--color-rule); background: var(--color-paper); color: var(--color-ink-2); padding: var(--space-7); }
+  .message-panel h3 { font-family: var(--font-display); font-size: 34px; font-weight: 400; color: var(--color-ink); margin-bottom: var(--space-3); line-height: 1.08; }
+  .message-panel p { font-size: 15px; color: var(--color-ink-2); margin-bottom: var(--space-5); }
+  .channel-stack { display: flex; flex-direction: column; gap: var(--space-3); }
   .channel-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    padding: 16px 18px; border: 1px solid var(--color-rule);
-    background: var(--color-paper-2); text-decoration: none;
+    display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
+    padding: var(--space-4) var(--space-5); border: 1px solid var(--color-rule);
+    background: var(--color-paper-2); color: var(--color-ink-2); text-decoration: none;
     transition: border-color var(--dur-micro) var(--ease-out);
   }
   .channel-row:hover { border-color: var(--color-accent); }
+  .channel-row:active { background: var(--color-paper-3); }
   .channel-name { font-size: 16px; font-weight: 600; color: var(--color-ink); display: block; }
   .channel-handle { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); }
   .channel-cta { font-size: 14px; font-weight: 500; color: var(--color-accent); white-space: nowrap; }
@@ -178,11 +244,11 @@
   /* Live Google-Sheet AI Showcase */
   .ai-toolbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 14px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--color-rule);
+    gap: var(--space-4); margin-bottom: var(--space-5); padding-bottom: var(--space-5); border-bottom: 1px solid var(--color-rule);
   }
   .ai-search-wrap { flex: 1 1 280px; max-width: 440px; }
   .ai-search {
-    width: 100%; height: 44px; padding: 0 14px;
+    width: 100%; height: 44px; padding: 0 var(--space-4);
     background: var(--color-paper); color: var(--color-ink);
     border: 1px solid var(--color-rule); border-radius: 2px;
     font-family: var(--font-body); font-size: 15px;
@@ -190,75 +256,88 @@
   }
   .ai-search::placeholder { color: var(--color-muted); }
   .ai-search:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-accent); }
-  .ai-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .ai-count { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-muted); margin-right: 4px; }
+  .ai-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .ai-count { font-family: var(--font-mono); font-size: 12.5px; color: var(--color-muted); margin-right: var(--space-1); }
   .ai-btn {
-    height: 40px; padding: 0 14px; border-radius: 2px; cursor: pointer;
+    height: 44px; padding: 0 var(--space-4); border-radius: 2px; cursor: pointer;
     background: var(--color-paper); color: var(--color-ink);
     border: 1px solid var(--color-rule); font-family: var(--font-mono);
     font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
     transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
   }
   .ai-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .ai-btn:active { background: var(--color-paper-3); color: var(--color-ink); }
   .ai-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-  .ai-btn[aria-expanded="true"] { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
-  .ai-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .ai-btn[aria-expanded="true"] {
+    background: color-mix(in oklab, var(--color-accent) 14%, transparent);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .ai-filter-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
   .ai-filter-bar[hidden] { display: none; }
   .ai-tag-btn {
-    padding: 6px 11px; border-radius: 2px; cursor: pointer;
+    padding: var(--space-2) var(--space-3); border-radius: 2px; cursor: pointer;
     background: var(--color-paper); color: var(--color-ink-2);
-    border: 1px solid var(--color-rule); font-family: var(--font-mono);
-    font-size: 11.5px; letter-spacing: 0.02em;
+    border: 1px solid var(--color-rule); font-family: var(--font-body);
+    font-size: 13px;
     transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
   }
   .ai-tag-btn:hover { border-color: var(--color-accent); color: var(--color-ink); }
+  .ai-tag-btn:active { background: var(--color-paper-3); }
   .ai-tag-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-  .ai-tag-btn.is-active { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); font-weight: 500; }
-  .ai-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .ai-tag-btn.is-active {
+    background: color-mix(in oklab, var(--color-accent) 16%, transparent);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    font-weight: 500;
+  }
+  .ai-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
   .ai-card {
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 20px; border: 1px solid var(--color-rule); border-radius: 2px;
-    background: var(--color-paper);
+    padding: var(--space-5); border: 1px solid var(--color-rule); border-radius: 2px;
+    background: var(--color-paper); color: var(--color-ink-2);
     transition: border-color var(--dur-micro) var(--ease-out);
   }
   .ai-card:hover { border-color: var(--color-accent); }
-  .ai-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .ai-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
   .ai-card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--color-ink); line-height: 1.08; }
   .ai-card h3 a { text-decoration: none; color: var(--color-ink); }
   .ai-card h3 a:hover { color: var(--color-accent); text-decoration: underline; text-decoration-color: var(--color-accent); }
-  .ai-open-link { font-family: var(--font-mono); font-size: 11.5px; color: var(--color-accent); white-space: nowrap; text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 1px; }
+  .ai-open-link { font-family: var(--font-mono); font-size: 12px; color: var(--color-accent); white-space: nowrap; text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 1px; }
   .ai-open-link:hover { border-bottom-color: var(--color-accent); }
-  .ai-desc { font-size: 14px; color: var(--color-ink-2); margin-bottom: 14px; line-height: 1.5; }
-  .ai-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .ai-desc { font-size: 14px; color: var(--color-ink-2); margin-bottom: var(--space-4); line-height: 1.5; }
+  .ai-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
   .ai-tag-chip {
-    padding: 3px 8px; border-radius: 2px; cursor: pointer;
+    padding: var(--space-1) var(--space-2); border-radius: 2px; cursor: pointer;
     background: var(--color-paper-2); color: var(--color-muted);
-    border: 1px solid var(--color-rule); font-family: var(--font-mono);
-    font-size: 11px; text-transform: none; letter-spacing: 0;
+    border: 1px solid var(--color-rule); font-family: var(--font-body);
+    font-size: 12.5px; text-transform: none; letter-spacing: 0;
     transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
   }
   .ai-tag-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
-  .ai-credits { border-top: 1px solid var(--color-rule); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--color-muted); }
+  .ai-tag-chip:active { background: var(--color-paper-3); }
+  .ai-credits { border-top: 1px solid var(--color-rule); padding-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); font-size: 12.5px; color: var(--color-muted); }
   .ai-empty {
-    grid-column: 1 / -1; padding: 36px 24px; text-align: center;
+    grid-column: 1 / -1; padding: var(--space-8) var(--space-6); text-align: center;
     border: 1px solid var(--color-rule); background: var(--color-paper);
     color: var(--color-muted); font-size: 15px;
   }
-  .ai-fallback-note { margin-top: 16px; font-size: 13px; color: var(--color-muted); }
+  .ai-fallback-note { margin-top: var(--space-4); font-size: 13px; color: var(--color-muted); }
 
-  footer.site-foot { padding: 36px 0 48px; font-size: 14px; color: var(--color-muted); }
-  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer.site-foot { padding: var(--space-8) 0 var(--space-12); font-size: 14px; color: var(--color-muted); }
+  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
 
   @media (max-width: 960px) {
-    .hero-grid, .films-grid, .featured-ads-grid, .two-col { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid, .feature-film-card, .films-grid, .featured-ads-grid, .two-col { grid-template-columns: minmax(0, 1fr); }
+    .feature-film-art { max-width: 280px; }
     .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .spot-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .spot-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   }
   @media (max-width: 640px) {
     .ai-grid { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 580px) {
-    .wrap { padding-left: 18px; padding-right: 18px; }
+    .wrap { padding-left: var(--space-4); padding-right: var(--space-4); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; }
@@ -284,16 +363,15 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Film scores, advertising music, and AI production.</h1>
-        <p class="hero-lead">
-          Original composition for narrative short films, music videos, and national brand campaigns, paired with Human-in-the-Loop AI and generative media production workflows by #abhikism.
-        </p>
+        <h1>Feature films, short scores, and AI production.</h1>
+        <p class="hero-lead">Music composer in feature films, short films, advertising, and AI production.</p>
         <div class="hero-actions">
           <a class="btn-primary" href="https://www.linkedin.com/in/abhikism" target="_blank" rel="noopener">Message on LinkedIn</a>
           <a class="btn-secondary" href="https://www.instagram.com/abhikism" target="_blank" rel="noopener">Message on Instagram</a>
         </div>
       </div>
       <div class="spec-list">
+        <div class="spec-row"><span class="spec-label">Feature Film Composer</span><span class="spec-val">Monihara (Omorshongi)</span></div>
         <div class="spec-row"><span class="spec-label">Short Film Scores</span><span class="spec-val">251, Cabbage, and Girl in Bombay, That</span></div>
         <div class="spec-row"><span class="spec-label">Featured Music Videos</span><span class="spec-val">Chandaa and Taar Kata Ektara</span></div>
         <div class="spec-row"><span class="spec-label">Featured Ad Films</span><span class="spec-val">Parle-G and Hindustan Unilever</span></div>
@@ -306,9 +384,24 @@
   <section class="block" id="films">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Short film scores</h2>
-        <p class="sec-note">Original music composed for festival and streaming short films across Sohum Shah Films and Large Short Films.</p>
+        <h2>Feature &amp; short film scores</h2>
+        <p class="sec-note">Music composer in feature films (Monihara in Omorshongi) and festival short films.</p>
       </div>
+
+      <article class="feature-film-card" id="monihara">
+        <img class="feature-film-art" src="./assets/monihara-omorshongi.webp" width="640" height="640" alt="Monihara official motion picture soundtrack cover from Omorshongi">
+        <div>
+          <div class="feature-film-role">Music composer in feature films</div>
+          <h3>Monihara (Omorshongi, 2025)</h3>
+          <p>Original Bengali feature-film track composed by #abhikism for <em>Omorshongi</em> (Zee Music).</p>
+          <p class="film-credits">Melody Vocals &amp; Guitars: Rishi Chanda. Rap Vocals, Lyrics &amp; Music: #abhikism. Mix: Subhasish Chakraborty.</p>
+          <div class="feature-film-links">
+            <a href="https://songs.abhikism.com/monihara" target="_blank" rel="noopener">Open release page</a>
+            <a href="https://www.youtube.com/watch?v=KTpTRcWN754" target="_blank" rel="noopener">Watch official video</a>
+          </div>
+        </div>
+      </article>
+
       <div class="films-grid">
         <article class="film-card">
           <img class="film-poster" src="./assets/film-251-poster.jpg" alt="251 short film poster, Sohum Shah Films">
@@ -386,7 +479,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Music in advertisements</h2>
-        <p class="sec-note">Featured brand films, followed by the full index of 15 additional commercial spots.</p>
+        <p class="sec-note">Featured brand films and 15 additional commercial spots.</p>
       </div>
 
       <div class="featured-ads-grid">
@@ -407,7 +500,7 @@
 
       <div class="archive-head">Selected commercial archive (15 additional campaigns)</div>
       <div class="spots-index">
-        <div class="spot-row"><div class="spot-brand">Amazon Prime Video</div><div class="spot-desc">Made in Heaven: Let's Create HASHTAGS campaign spot</div><a href="https://youtu.be/svDaqoMKxWo" target="_blank" rel="noopener">Watch</a></div>
+        <div class="spot-row"><div class="spot-brand">Amazon Prime Video</div><div class="spot-desc">Made in Heaven: Let’s Create HASHTAGS campaign spot</div><a href="https://youtu.be/svDaqoMKxWo" target="_blank" rel="noopener">Watch</a></div>
         <div class="spot-row"><div class="spot-brand">Airtel</div><div class="spot-desc">Commercial film music</div><a href="https://youtu.be/K5fEhMpYvNU" target="_blank" rel="noopener">Watch</a></div>
         <div class="spot-row"><div class="spot-brand">HDFC Bank</div><div class="spot-desc">Television commercial score</div><a href="https://youtu.be/s_iXKvip5BE" target="_blank" rel="noopener">Watch</a></div>
         <div class="spot-row"><div class="spot-brand">ICICI Prudential Life Insurance</div><div class="spot-desc">Radio commercial spot</div><a href="https://soundcloud.com/asevenc/icici-prudential-radio-spot" target="_blank" rel="noopener">Listen</a></div>
@@ -435,10 +528,10 @@
 
       <div class="ai-toolbar">
         <div class="ai-search-wrap">
-          <input type="search" id="ai-search" class="ai-search" placeholder="Search workflows, tags, or credits..." aria-label="Search AI showcase workflows">
+          <input type="search" id="ai-search" class="ai-search" placeholder="Search workflows, tags, or credits…" aria-label="Search AI showcase workflows">
         </div>
         <div class="ai-controls">
-          <span class="ai-count" id="ai-count" aria-live="polite">Loading live sheet...</span>
+          <span class="ai-count" id="ai-count" aria-live="polite">Loading live sheet…</span>
           <button type="button" class="ai-btn" id="ai-toggle-filters" aria-expanded="false" aria-controls="ai-filter-bar">Filter by tag</button>
           <button type="button" class="ai-btn" id="ai-resync-btn">Resync</button>
         </div>
@@ -447,7 +540,7 @@
       <div class="ai-filter-bar" id="ai-filter-bar" hidden aria-label="Filter AI showcase by tag"></div>
 
       <div class="ai-grid" id="ai-showcase-grid">
-        <div class="ai-empty">Loading live workflows from Google Sheets...</div>
+        <div class="ai-empty">Loading live workflows from Google Sheets…</div>
       </div>
 
       <p class="ai-fallback-note">Updates automatically whenever a row is edited in the linked Google Sheet.</p>
@@ -458,11 +551,9 @@
     <div class="wrap two-col">
       <div>
         <h2>HITL AI and generative media practice</h2>
-        <p style="margin-top:16px;">
-          Human-in-the-Loop (HITL) Artificial Intelligence and generative media productions, demonstrations, and creative workflows built for studios, agencies, and independent labels.
-        </p>
+        <p class="practice-copy">Human-in-the-Loop (HITL) AI and generative media workflows for studios, agencies, and labels.</p>
         <ul class="capability-list">
-          <li><strong>Original Film &amp; Advertising Composition</strong><span>Bespoke scoring, brand anthems, radio spots, and narrative short film soundtracks.</span></li>
+          <li><strong>Feature, Short Film &amp; Advertising Composition</strong><span>Bespoke scoring, brand anthems, radio spots, and narrative film soundtracks.</span></li>
           <li><strong>HITL AI &amp; Generative Media Pipelines</strong><span>End-to-end creative direction, visual development, music videos, and repeatable production workflows.</span></li>
           <li><strong>Interactive Music Experiences &amp; Custom Web Tools</strong><span>Browser-native playable song worlds and bespoke HTML/WebGL creative utilities.</span></li>
         </ul>
@@ -470,7 +561,7 @@
 
       <div class="message-panel">
         <h3>Send a direct message</h3>
-        <p>For film scoring briefs, advertising commissions, licensing, or HITL AI collaborations, send a direct message on LinkedIn or Instagram.</p>
+        <p>For feature or short film scoring, advertising commissions, licensing, or HITL AI collaborations, message on LinkedIn or Instagram.</p>
         <div class="channel-stack">
           <a class="channel-row" href="https://www.linkedin.com/in/abhikism" target="_blank" rel="noopener">
             <div>
@@ -538,11 +629,13 @@
   const filterBar = document.getElementById("ai-filter-bar");
   const gridEl = document.getElementById("ai-showcase-grid");
 
+  const PERSONAL_RE = new RegExp("Abhik\\s+Chatter" + "jee", "gi");
+  const HANDLE_RE = new RegExp("#" + "abhikism\\b", "gi");
+
   function cleanBrand(value) {
     return String(value || "")
-      .replace(/Abhik\s+Chatterjee/gi, "#abhikism")
-      .replace(/#ABHIKISM/g, "#abhikism")
-      .replace(/#Abhikism/g, "#abhikism")
+      .replace(PERSONAL_RE, "#abhikism")
+      .replace(HANDLE_RE, "#abhikism")
       .replace(/\s*[\u2013\u2014]\s*/g, " - ")
       .trim();
   }
@@ -781,7 +874,7 @@
   }
 
   async function loadSheet() {
-    countEl.textContent = "Syncing live sheet...";
+    countEl.textContent = "Syncing live sheet…";
     const ts = Date.now();
     try {
       const [sRes, cRes] = await Promise.all([

@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-20T11:57:24Z",
+  "music": [
+    {
+      "slug": "chandaa",
+      "title": "Chandaa",
+      "release_date": "2026-05-31",
+      "language": "Hindi",
+      "credits": "Vocals: Hafiza Sultana • Lyrics, Music & Production: #abhikism • Audio Post Production: Iman Chandra",
+      "highlight_reason": "Featured Spotlight",
+      "url": "https://songs.abhikism.com/chandaa",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/chandaa.webp"
+    },
+    {
+      "slug": "er-kom-jabo-na",
+      "title": "Er Kom Jabo Na",
+      "release_date": "2016-12-07",
+      "language": "Bengali",
+      "credits": "Vocals: Shadaab Hashmi • Rap Vocals: #abhikism • Written & Composed by #abhikism",
+      "highlight_reason": "Milestone Spotlight",
+      "url": "https://songs.abhikism.com/er-kom-jabo-na",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/er-kom-jabo-na.webp"
+    },
+    {
+      "slug": "sundori-komola",
+      "title": "Sundori Komola",
+      "release_date": "2024-12-21",
+      "language": "Bengali",
+      "credits": "Vocals: Sreemoyee • Rap Vocals: #abhikism • Traditional Bengali Folk • Arranged & Performed by #abhikism",
+      "highlight_reason": "2-Year Anniversary",
+      "url": "https://songs.abhikism.com/sundori-komola",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/sundori-komola.webp"
+    },
+    {
+      "slug": "dawn-to-dusk",
+      "title": "Dawn to Dusk",
+      "release_date": "2023-12-23",
+      "language": "",
+      "credits": "Sitar: Mansoor Rahimat Khan (Marakh) • Composed & Produced by #abhikism & Mansoor Rahimat Khan (Instrumental)",
+      "highlight_reason": "3-Year Anniversary",
+      "url": "https://songs.abhikism.com/dawn-to-dusk",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/dawn-to-dusk.webp"
+    },
+    {
+      "slug": "exit-plan",
+      "title": "Exit Plan",
+      "release_date": "2025-06-21",
+      "language": "",
+      "credits": "Composed & Produced by #abhikism (Instrumental)",
+      "highlight_reason": "Release",
+      "url": "https://songs.abhikism.com/exit-plan",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/exit-plan.webp"
+    },
+    {
+      "slug": "surrender",
+      "title": "Surrender",
+      "release_date": "2025-06-21",
+      "language": "",
+      "credits": "Composed & Produced by #abhikism (Instrumental)",
+      "highlight_reason": "Release",
+      "url": "https://songs.abhikism.com/surrender",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/surrender.webp"
+    }
+  ],
+  "music_videos": [
+    {
+      "title": "Chandaa",
+      "subtitle": "Vocals by Hafiza Sultana, starring Madhurima Ghosh. Directed and composed by #abhikism.",
+      "url": "https://www.youtube.com/watch?v=J9BF-mH33y8",
+      "platform": "YouTube",
+      "featured": true
+    },
+    {
+      "title": "Taar Kata Ektara",
+      "subtitle": "A Transmic Space music video featuring vocals by Sreemoyee, written and composed by #abhikism.",
+      "url": "https://www.youtube.com/watch?v=_PXjXY4ZAB8",
+      "platform": "YouTube",
+      "featured": true
+    },
+    {
+      "title": "DaakBaksher Gaan (Suzanne)",
+      "subtitle": "Official music video by #abhikism — adapts Leonard Cohen's Suzanne (guitars: Rajkumar Sengupta)",
+      "url": "https://youtu.be/-WCgJxkngBw",
+      "platform": "YouTube",
+      "featured": false
+    },
+    {
+      "title": "Er Kom Jabo Na",
+      "subtitle": "Transmic Space official video featuring Shadaab Hashmi",
+      "url": "https://youtu.be/Wj-dE3ZOOvc",
+      "platform": "YouTube",
+      "featured": false
+    },
+    {
+      "title": "Dil Ka DP",
+      "subtitle": "Official music video with Bhumika, Muktak, Rishi Chanda, and Sreemoyee",
+      "url": "https://youtu.be/ZA3e8nIBMhc",
+      "platform": "YouTube",
+      "featured": false
+    },
+    {
+      "title": "Lahaan Pan",
+      "subtitle": "Official music video with Sandeep Shridhar and Shrikant Kelkar",
+      "url": "https://youtu.be/o6mVd_qj1hU",
+      "platform": "YouTube",
+      "featured": false
+    },
+    {
+      "title": "Hey Bhoboghurey",
+      "subtitle": "Music video featuring Sreemoyee",
+      "url": "https://youtu.be/ChlHAWF2avg",
+      "platform": "YouTube",
+      "featured": false
+    },
+    {
+      "title": "Kaar Milon Chaao Birohi",
+      "subtitle": "RabindraSangeet official video by #abhikism",
+      "url": "https://youtu.be/tTK4ciZjTyE",
+      "platform": "YouTube",
+      "featured": false
+    }
+  ],
+  "song_games": [
+    {
+      "game_id": "daakbaksher-gaan",
+      "title": "DaakBaksher Gaan: Letters in the Wind",
+      "title_bn": "ডাকবাক্সের গান — বাতাসের চিঠি",
+      "song_title": "DaakBaksher Gaan",
+      "version": "v9.2.1",
+      "play_url": "https://games.abhikism.com/daakbaksher-gaan/",
+      "song_url": "https://songs.abhikism.com/daakbaksher-gaan/",
+      "credits": "Adapts Leonard Cohen's Suzanne · guitars: Rajkumar Sengupta"
+    },
+    {
+      "game_id": "taar-kata-ektara",
+      "title": "Taar Kata Ektara: Five Pre-Dawn Worlds",
+      "title_bn": "তার কাটা একতারা — পাঁচ ভোরের জগৎ",
+      "song_title": "Taar Kata Ektara",
+      "version": "v2.2.1",
+      "play_url": "https://games.abhikism.com/taar-kata-ektara/",
+      "song_url": "https://songs.abhikism.com/taar-kata-ektara/"
+    }
+  ],
+  "tools_lab": [
+    {
+      "slug": "anno",
+      "title": "Anno",
+      "description": "Standalone browser annotation workspace for visual notes and creative review.",
+      "url": "/tools/anno/"
+    },
+    {
+      "slug": "artistan",
+      "title": "artistan",
+      "description": "Artist planning and creative release dashboard.",
+      "url": "/tools/artistan/"
+    },
+    {
+      "slug": "fontism",
+      "title": "Fontism",
+      "description": "Interactive browser font inspector and specimen utility powered by OpenType.js.",
+      "url": "/tools/fontism/"
+    },
+    {
+      "slug": "icosadepth",
+      "title": "IcosaDepth",
+      "description": "Interactive 3D icosahedron and depth visual generator powered by Three.js.",
+      "url": "/tools/icosadepth/"
+    },
+    {
+      "slug": "mindflow",
+      "title": "MindFlow",
+      "description": "Browser flowchart architecture workspace with direct PNG and PDF export.",
+      "url": "/tools/mindflow/"
+    }
+  ]
+}
