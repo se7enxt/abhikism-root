@@ -128,9 +128,9 @@
   .btn-secondary:active { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
 
   .spec-list { border-top: 1px solid var(--color-ink); }
-  .spec-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-rule); font-size: 14px; }
+  .spec-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-rule); font-size: 14px; }
   .spec-label { color: var(--color-muted); }
-  .spec-val { color: var(--color-ink); font-weight: 500; text-align: right; }
+  .spec-val { color: var(--color-ink); font-weight: 500; text-align: right; min-width: 0; }
 
   /* Sections */
   section.block { padding: var(--space-14) 0; border-bottom: 1px solid var(--color-rule); }
@@ -184,7 +184,7 @@
 
   /* 3-Up Short Film Scores Grid */
   .films-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
-  .film-card { display: flex; flex-direction: column; padding-top: var(--space-5); border-top: 1px solid var(--color-rule); }
+  .film-card { display: flex; flex-direction: column; min-width: 0; padding-top: var(--space-5); border-top: 1px solid var(--color-rule); }
   .film-poster {
     width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block;
     border: 1px solid var(--color-rule); margin-bottom: var(--space-4);
@@ -230,15 +230,16 @@
   .message-panel p { font-size: 15px; color: var(--color-ink-2); margin-bottom: var(--space-5); }
   .channel-stack { display: flex; flex-direction: column; gap: var(--space-3); }
   .channel-row {
-    display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-4);
     padding: var(--space-4) var(--space-5); border: 1px solid var(--color-rule);
     background: var(--color-paper-2); color: var(--color-ink-2); text-decoration: none;
     transition: border-color var(--dur-micro) var(--ease-out);
   }
+  .channel-row > div { min-width: 0; }
   .channel-row:hover { border-color: var(--color-accent); }
   .channel-row:active { background: var(--color-paper-3); }
   .channel-name { font-size: 16px; font-weight: 600; color: var(--color-ink); display: block; }
-  .channel-handle { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); }
+  .channel-handle { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); overflow-wrap: anywhere; }
   .channel-cta { font-size: 14px; font-weight: 500; color: var(--color-accent); white-space: nowrap; }
 
   /* Live Google-Sheet AI Showcase */
@@ -293,14 +294,15 @@
   }
   .ai-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
   .ai-card {
-    display: flex; flex-direction: column; justify-content: space-between;
+    display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
     padding: var(--space-5); border: 1px solid var(--color-rule); border-radius: 2px;
     background: var(--color-paper); color: var(--color-ink-2);
     transition: border-color var(--dur-micro) var(--ease-out);
   }
   .ai-card:hover { border-color: var(--color-accent); }
   .ai-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
-  .ai-card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--color-ink); line-height: 1.08; }
+  .ai-card-head > * { min-width: 0; }
+  .ai-card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--color-ink); line-height: 1.08; overflow-wrap: break-word; }
   .ai-card h3 a { text-decoration: none; color: var(--color-ink); }
   .ai-card h3 a:hover { color: var(--color-accent); text-decoration: underline; text-decoration-color: var(--color-accent); }
   .ai-open-link { font-family: var(--font-mono); font-size: 12px; color: var(--color-accent); white-space: nowrap; text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 1px; }
@@ -327,6 +329,9 @@
   footer.site-foot { padding: var(--space-8) 0 var(--space-12); font-size: 14px; color: var(--color-muted); }
   .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
 
+  @media (max-width: 1080px) {
+    .films-grid { gap: var(--space-6); }
+  }
   @media (max-width: 960px) {
     .hero-grid, .feature-film-card, .films-grid, .featured-ads-grid, .two-col { grid-template-columns: minmax(0, 1fr); }
     .feature-film-art { max-width: 280px; }
@@ -338,6 +343,8 @@
   }
   @media (max-width: 580px) {
     .wrap { padding-left: var(--space-4); padding-right: var(--space-4); }
+    .spec-row { flex-direction: column; gap: var(--space-1); }
+    .spec-val { text-align: left; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; }
