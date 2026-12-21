@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T18:22:25Z",
+  "updated_at": "2026-12-21T18:25:56Z",
   "music": [
     {
       "slug": "chandaa",
@@ -150,12 +150,6 @@
       "url": "/tools/anno/"
     },
     {
-      "slug": "artistan",
-      "title": "artistan",
-      "description": "Artist planning and creative release dashboard.",
-      "url": "/tools/artistan/"
-    },
-    {
       "slug": "fontism",
       "title": "Fontism",
       "description": "Interactive browser font inspector and specimen utility powered by OpenType.js.",
@@ -172,6 +166,296 @@
       "title": "MindFlow",
       "description": "Browser flowchart architecture workspace with direct PNG and PDF export.",
       "url": "/tools/mindflow/"
+    }
+  ],
+  "slf_kids_latest": {
+    "title": "Soft Socks on the Wooden Floor",
+    "slug": "soft-socks-on-the-wooden-floor",
+    "release_date": "2026-12-21",
+    "album_title": "Vol. 2: First Morning Light",
+    "age_tier": "0-3",
+    "url": "https://slf.abhikism.com/kids/soft-socks-on-the-wooden-floor/",
+    "artwork_url": "https://slf.abhikism.com/assets/art/soft-socks-on-the-wooden-floor.webp"
+  },
+  "slf_kids_window": [
+    {
+      "title": "Soft Socks on the Wooden Floor",
+      "slug": "soft-socks-on-the-wooden-floor",
+      "release_date": "2026-12-21",
+      "album_title": "Vol. 2: First Morning Light",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/soft-socks-on-the-wooden-floor/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/soft-socks-on-the-wooden-floor.webp"
+    },
+    {
+      "title": "Clouds Are Boats Across the Blue",
+      "slug": "clouds-are-boats-across-the-blue",
+      "release_date": "2026-12-22",
+      "album_title": "Vol. 2: First Morning Light",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/clouds-are-boats-across-the-blue/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/clouds-are-boats-across-the-blue.webp"
+    },
+    {
+      "title": "Peekaboo, Gentle World",
+      "slug": "peekaboo-gentle-world",
+      "release_date": "2026-12-23",
+      "album_title": "Vol. 2: First Morning Light",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/peekaboo-gentle-world/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/peekaboo-gentle-world.webp"
+    },
+    {
+      "title": "Morning Hug, Ready to Go",
+      "slug": "morning-hug-ready-to-go",
+      "release_date": "2026-12-24",
+      "album_title": "Vol. 2: First Morning Light",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/morning-hug-ready-to-go/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/morning-hug-ready-to-go.webp"
+    },
+    {
+      "title": "Warm Wool Blanket, Quiet Heart",
+      "slug": "warm-wool-blanket-quiet-heart",
+      "release_date": "2026-12-25",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/warm-wool-blanket-quiet-heart/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/warm-wool-blanket-quiet-heart.webp"
+    },
+    {
+      "title": "Little Boat on Willow Creek",
+      "slug": "little-boat-on-willow-creek",
+      "release_date": "2026-12-26",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/little-boat-on-willow-creek/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/little-boat-on-willow-creek.webp"
+    },
+    {
+      "title": "Footprints in the Garden Moss",
+      "slug": "footprints-in-the-garden-moss",
+      "release_date": "2026-12-27",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/footprints-in-the-garden-moss/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/footprints-in-the-garden-moss.webp"
+    },
+    {
+      "title": "Paper Lanterns in the Dusk",
+      "slug": "paper-lanterns-in-the-dusk",
+      "release_date": "2026-12-28",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/paper-lanterns-in-the-dusk/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/paper-lanterns-in-the-dusk.webp"
+    },
+    {
+      "title": "Soft Hands on the Windowpane",
+      "slug": "soft-hands-on-the-windowpane",
+      "release_date": "2026-12-29",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/soft-hands-on-the-windowpane/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/soft-hands-on-the-windowpane.webp"
+    },
+    {
+      "title": "Feather on the Summer Wind",
+      "slug": "feather-on-the-summer-wind",
+      "release_date": "2026-12-30",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/feather-on-the-summer-wind/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/feather-on-the-summer-wind.webp"
+    },
+    {
+      "title": "Bramble's Cozy Honey Nap",
+      "slug": "brambles-cozy-honey-nap",
+      "release_date": "2026-12-31",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/brambles-cozy-honey-nap/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/brambles-cozy-honey-nap.webp"
+    },
+    {
+      "title": "Shadows Dancing on the Wall",
+      "slug": "shadows-dancing-on-the-wall",
+      "release_date": "2027-01-01",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/shadows-dancing-on-the-wall/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/shadows-dancing-on-the-wall.webp"
+    },
+    {
+      "title": "Listen to the Tea Kettle Hum",
+      "slug": "listen-to-the-tea-kettle-hum",
+      "release_date": "2027-01-02",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/listen-to-the-tea-kettle-hum/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/listen-to-the-tea-kettle-hum.webp"
+    },
+    {
+      "title": "Here Beside You, All Day Long",
+      "slug": "here-beside-you-all-day-long",
+      "release_date": "2027-01-03",
+      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
+      "age_tier": "0-3",
+      "url": "https://slf.abhikism.com/kids/here-beside-you-all-day-long/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/here-beside-you-all-day-long.webp"
+    },
+    {
+      "title": "Gentle Hands, Curious Eyes",
+      "slug": "gentle-hands-curious-eyes",
+      "release_date": "2027-01-04",
+      "album_title": "Vol. 4: The Kindness Garden & Daily Helpers",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/gentle-hands-curious-eyes/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/gentle-hands-curious-eyes.webp"
+    },
+    {
+      "title": "Thank You, Little Helper",
+      "slug": "thank-you-little-helper",
+      "release_date": "2027-01-10",
+      "album_title": "Vol. 4: The Kindness Garden & Daily Helpers",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/thank-you-little-helper/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/thank-you-little-helper.webp"
+    },
+    {
+      "title": "Plant a Seed of Kindness",
+      "slug": "plant-a-seed-of-kindness",
+      "release_date": "2027-01-11",
+      "album_title": "Vol. 4: The Kindness Garden & Daily Helpers",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/plant-a-seed-of-kindness/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/plant-a-seed-of-kindness.webp"
+    },
+    {
+      "title": "Shoes On, Coat On, Out the Door",
+      "slug": "shoes-on-coat-on-out-the-door",
+      "release_date": "2027-01-12",
+      "album_title": "Vol. 4: The Kindness Garden & Daily Helpers",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/shoes-on-coat-on-out-the-door/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/shoes-on-coat-on-out-the-door.webp"
+    },
+    {
+      "title": "The Kindness Garden Song",
+      "slug": "the-kindness-garden-song",
+      "release_date": "2027-01-13",
+      "album_title": "Vol. 4: The Kindness Garden & Daily Helpers",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/the-kindness-garden-song/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/the-kindness-garden-song.webp"
+    },
+    {
+      "title": "Bramble's Big Mad Roar",
+      "slug": "brambles-big-mad-roar",
+      "release_date": "2027-01-14",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/brambles-big-mad-roar/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/brambles-big-mad-roar.webp"
+    },
+    {
+      "title": "It's Okay to Cry, Little One",
+      "slug": "its-okay-to-cry-little-one",
+      "release_date": "2027-01-15",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/its-okay-to-cry-little-one/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/its-okay-to-cry-little-one.webp"
+    },
+    {
+      "title": "When My Tower Falls Down",
+      "slug": "when-my-tower-falls-down",
+      "release_date": "2027-01-16",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/when-my-tower-falls-down/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/when-my-tower-falls-down.webp"
+    },
+    {
+      "title": "Shy Little Bear Behind My Knee",
+      "slug": "shy-little-bear-behind-my-knee",
+      "release_date": "2027-01-17",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/shy-little-bear-behind-my-knee/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/shy-little-bear-behind-my-knee.webp"
+    },
+    {
+      "title": "Smell the Flower, Blow the Candle",
+      "slug": "smell-the-flower-blow-the-candle",
+      "release_date": "2027-01-18",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/smell-the-flower-blow-the-candle/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/smell-the-flower-blow-the-candle.webp"
+    },
+    {
+      "title": "Waiting Is Hard, I Know",
+      "slug": "waiting-is-hard-i-know",
+      "release_date": "2027-01-19",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/waiting-is-hard-i-know/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/waiting-is-hard-i-know.webp"
+    },
+    {
+      "title": "Even When You're Grumpy, I Love You",
+      "slug": "even-when-youre-grumpy-i-love-you",
+      "release_date": "2027-01-20",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/even-when-youre-grumpy-i-love-you/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/even-when-youre-grumpy-i-love-you.webp"
+    },
+    {
+      "title": "Little Butterflies in My Tummy",
+      "slug": "little-butterflies-in-my-tummy",
+      "release_date": "2027-01-21",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/little-butterflies-in-my-tummy/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/little-butterflies-in-my-tummy.webp"
+    },
+    {
+      "title": "Sorry Means I Care About Your Heart",
+      "slug": "sorry-means-i-care-about-your-heart",
+      "release_date": "2027-01-22",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/sorry-means-i-care-about-your-heart/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/sorry-means-i-care-about-your-heart.webp"
+    },
+    {
+      "title": "Soft Anchor in the Storm",
+      "slug": "soft-anchor-in-the-storm",
+      "release_date": "2027-01-23",
+      "album_title": "Vol. 5: Big Feelings, Soft Anchors",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/soft-anchor-in-the-storm/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/soft-anchor-in-the-storm.webp"
+    },
+    {
+      "title": "Down the Trail to Whispering Pine",
+      "slug": "down-the-trail-to-whispering-pine",
+      "release_date": "2027-01-24",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/down-the-trail-to-whispering-pine/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/down-the-trail-to-whispering-pine.webp"
+    },
+    {
+      "title": "Luma's Lantern in the Cedar Tree",
+      "slug": "lumas-lantern-in-the-cedar-tree",
+      "release_date": "2027-01-25",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/lumas-lantern-in-the-cedar-tree/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/lumas-lantern-in-the-cedar-tree.webp"
     }
   ]
 }
