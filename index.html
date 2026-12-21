@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>#abhikism: Music, Song Games, Creative Tools, and Commissioned Work</title>
-<meta name="description" content="Sound, code, and playable cinema by #abhikism. Releases in Bengali, Hindi, English, and more, 3D browser song games, 5 standalone tools, and feature and short film scores.">
+<meta name="description" content="Sound, code, and playable cinema by #abhikism. Releases in Bengali, Hindi, English, and more, 3D browser song games, standalone creative tools, and feature and short film scores.">
 <link rel="canonical" href="https://abhikism.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#16120f">
+<meta name="theme-color" content="#141210">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="#abhikism">
 <meta property="og:title" content="#abhikism: Music, Song Games, Creative Tools, and Commissioned Work">
@@ -56,39 +56,49 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Sofia+Sans+Extra+Condensed:wght@200;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Hallmark | darkroom: amber | genre atmospheric | 2026-12-20 */
-  /* Hallmark | critique: P5 H5 E5 S5 R5 V5 | weakest: none, full-bleed cinema plates with calibrated scrims and static grain */
+  /* Hallmark | calcutta-press | genre atmospheric | 2026-12-21 */
+  /* Hallmark | critique: P5 H5 E5 S5 R5 V5 | weakest: none, locked Calcutta Press contrast alternating deep ink cinema and arcade with warm newsprint music and tools plus sunlit SLF Kids spotlight */
   :root {
-    --p-ground-950: oklch(12.5% 0.008 55);
-    --p-ground-900: oklch(16% 0.009 55);
-    --p-ground-850: oklch(20.5% 0.01 55);
-    --p-rule-700: oklch(29% 0.01 55);
-    --p-fibre-100: oklch(93% 0.012 78);
-    --p-fibre-200: oklch(81% 0.012 75);
-    --p-fibre-400: oklch(68% 0.012 65);
-    --p-amber-500: oklch(73% 0.15 58);
-    --p-amber-700: oklch(50% 0.11 52);
-    --p-scrim-soft: oklch(10% 0.008 55 / 0.25);
-    --p-scrim-mid: oklch(10% 0.008 55 / 0.62);
-    --p-scrim-deep: oklch(10% 0.008 55 / 0.92);
+    --color-paper: oklch(11% 0.006 45);
+    --color-paper-2: oklch(15.5% 0.008 48);
+    --color-paper-3: oklch(20% 0.010 50);
+    --color-ink: oklch(94% 0.015 80);
+    --color-ink-2: oklch(82% 0.012 76);
+    --color-muted: oklch(68% 0.012 68);
+    --color-rule: oklch(28% 0.010 52);
 
-    --color-paper: var(--p-ground-950);
-    --color-paper-2: var(--p-ground-900);
-    --color-paper-3: var(--p-ground-850);
-    --color-ink: var(--p-fibre-100);
-    --color-ink-2: var(--p-fibre-200);
-    --color-muted: var(--p-fibre-400);
-    --color-rule: var(--p-rule-700);
-    --color-accent: var(--p-amber-500);
-    --color-accent-deep: var(--p-amber-700);
-    --color-accent-ink: var(--p-ground-950);
-    --color-focus: var(--p-amber-500);
+    --color-print: oklch(94.5% 0.018 82);
+    --color-print-2: oklch(90% 0.020 80);
+    --color-print-ink: oklch(15% 0.010 48);
+    --color-print-muted: oklch(39% 0.014 54);
+    --color-print-rule: oklch(78% 0.018 74);
 
-    --font-display: "Sofia Sans Extra Condensed", ui-sans-serif, sans-serif;
+    --color-signal: oklch(56% 0.21 28);
+    --color-signal-ink: oklch(97% 0.010 80);
+    --color-accent: oklch(74% 0.155 72);
+    --color-accent-ink: oklch(12% 0.008 48);
+    --color-focus: oklch(74% 0.155 72);
+
+    --color-kids-paper: oklch(97% 0.012 86);
+    --color-kids-card: oklch(93% 0.016 84);
+    --color-kids-ink: oklch(18% 0.015 52);
+    --color-kids-muted: oklch(40% 0.014 56);
+    --color-kids-rule: oklch(83% 0.016 78);
+    --color-kids-accent: oklch(46% 0.12 225);
+    --color-kids-accent-ink: oklch(98% 0.006 86);
+
+    --scrim-soft: oklch(9% 0.006 45 / 0.25);
+    --scrim-mid: oklch(9% 0.006 45 / 0.66);
+    --scrim-deep: oklch(9% 0.006 45 / 0.94);
+    --rail-bg: oklch(11% 0.006 45 / 0.90);
+    --rail-rule: oklch(94% 0.015 80 / 0.18);
+
+    --font-display: "Barlow Condensed", ui-sans-serif, sans-serif;
     --font-body: "Barlow", ui-sans-serif, sans-serif;
-    --radius-print: 0px;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
@@ -101,14 +111,9 @@
     --space-12: 48px;
     --space-14: 56px;
     --space-16: 64px;
-    --dur-micro: 160ms;
+    --dur-micro: 150ms;
     --dur-plate: 420ms;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --in-oklab: ;
-  }
-
-  @supports (background: linear-gradient(in oklab, white, black)) {
-    :root { --in-oklab: in oklab; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -116,14 +121,14 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  ::selection { background: color-mix(in oklab, var(--color-accent) 36%, transparent); color: var(--color-ink); }
+  ::selection { background: var(--color-signal); color: var(--color-signal-ink); }
 
   html, body {
     background: var(--color-paper);
     color: var(--color-ink-2);
     font-family: var(--font-body);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.56;
     overflow-x: clip;
     scrollbar-color: var(--color-rule) var(--color-paper);
     caret-color: var(--color-accent);
@@ -138,133 +143,56 @@
     transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
   }
   a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
-  a:active { color: var(--color-accent-deep); }
+  a:active, button:active { opacity: 0.82; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-  button:disabled { opacity: 0.45; cursor: not-allowed; }
 
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--space-8); }
 
-  /* Masthead */
   header.masthead {
     background: var(--color-paper);
     color: var(--color-ink);
-    border-bottom: 1px solid var(--color-rule);
+    border-bottom: 2px solid var(--color-signal);
     padding: var(--space-5) 0;
   }
-  .masthead-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-4);
-  }
-  .brand {
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 400;
-    color: var(--color-ink);
-    text-decoration: none;
-    letter-spacing: 0.01em;
-  }
-  .nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-7);
-    list-style: none;
-    font-size: 15px;
-  }
+  .masthead-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+  .brand { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--color-ink); text-decoration: none; }
+  .nav { display: flex; flex-wrap: wrap; gap: var(--space-6); list-style: none; font-size: 15px; font-weight: 500; }
   .nav a { text-decoration: none; color: var(--color-ink-2); }
-  .nav a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+  .nav a:hover { color: var(--color-accent); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+  .nav a.nav-kids { color: var(--color-accent); }
 
-  /* Full-bleed Cinema Plate Hero */
+  /* Room 1: Bold Poster Cinema Hero */
   .cinema-hero {
     position: relative;
     background: var(--color-paper);
     color: var(--color-ink);
     border-bottom: 1px solid var(--color-rule);
-    min-height: 600px;
+    min-height: 580px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     overflow: clip;
   }
-  .plate-stage {
-    position: absolute;
-    inset: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
-  }
-  .plate-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-    opacity: 0;
-    transition: opacity var(--dur-plate) var(--ease-out);
-  }
+  .plate-stage { position: absolute; inset: 0; background: var(--color-paper); }
+  .plate-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: 0; transition: opacity var(--dur-plate) var(--ease-out); }
   .plate-img.is-active { opacity: 1; }
-  .plate-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top var(--in-oklab),
-      var(--p-scrim-deep) 0%,
-      var(--p-scrim-mid) 44%,
-      var(--p-scrim-soft) 100%
-    );
-    pointer-events: none;
-  }
-  .plate-scrim-left {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to right var(--in-oklab),
-      var(--p-scrim-deep) 0%,
-      var(--p-scrim-mid) 36%,
-      transparent 76%
-    );
-    pointer-events: none;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding: var(--space-14) 0 var(--space-10);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-    gap: var(--space-10);
-    align-items: end;
-  }
+  .plate-scrim { position: absolute; inset: 0; background: linear-gradient(to top, var(--scrim-deep) 0%, var(--scrim-mid) 46%, var(--scrim-soft) 100%); pointer-events: none; }
+  .plate-scrim-left { position: absolute; inset: 0; background: linear-gradient(to right, var(--scrim-deep) 0%, var(--scrim-mid) 40%, transparent 80%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; width: 100%; padding: var(--space-14) 0 var(--space-8); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr); gap: var(--space-6); align-items: end; }
   h1 {
     font-family: var(--font-display);
-    font-size: clamp(68px, 9.2vw, 132px);
-    font-weight: 200;
+    font-size: clamp(56px, 7.6vw, 108px);
+    font-weight: 700;
     text-transform: uppercase;
-    line-height: 1.0;
-    letter-spacing: -0.005em;
+    line-height: 1.02;
     color: var(--color-ink);
     text-wrap: balance;
     overflow-wrap: break-word;
     min-width: 0;
   }
-  .hero-aside {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-    padding-bottom: var(--space-2);
-  }
-  .lead {
-    font-size: 18px;
-    font-weight: 300;
-    line-height: 1.5;
-    color: var(--color-ink);
-    max-width: 38ch;
-  }
+  .hero-aside { display: flex; flex-direction: column; gap: var(--space-5); padding-bottom: var(--space-1); }
+  .lead { font-size: 17.5px; line-height: 1.5; color: var(--color-ink); max-width: 36ch; }
   .cta-pair { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .btn-primary, .btn-outline {
     display: inline-flex;
@@ -272,43 +200,20 @@
     justify-content: center;
     min-height: 48px;
     padding: 0 var(--space-6);
-    border-radius: var(--radius-print);
     font-family: var(--font-display);
     font-size: 20px;
-    font-weight: 400;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
     text-decoration: none;
-    cursor: pointer;
     transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
   }
-  .btn-primary {
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
-    border: 1px solid var(--color-accent);
-  }
-  .btn-primary:hover { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
-  .btn-primary:active { background: var(--color-accent-deep); color: var(--color-ink); border-color: var(--color-accent-deep); }
-  .btn-outline {
-    background: color-mix(in oklab, var(--color-paper) 55%, transparent);
-    color: var(--color-ink);
-    border: 1px solid var(--color-ink);
-  }
+  .btn-primary { background: var(--color-signal); color: var(--color-signal-ink); border: 1px solid var(--color-signal); }
+  .btn-primary:hover { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+  .btn-outline { background: transparent; color: var(--color-ink); border: 1px solid var(--color-ink); }
   .btn-outline:hover { background: var(--color-ink); color: var(--color-paper); }
-  .btn-outline:active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 
-  /* Plate Switcher Bar (direct links with hover/focus plate preview) */
-  .plate-rail {
-    position: relative;
-    z-index: 2;
-    border-top: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
-    background: color-mix(in oklab, var(--color-paper) 82%, transparent);
-    color: var(--color-ink-2);
-  }
-  .plate-rail-inner {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  .plate-rail { position: relative; z-index: 2; border-top: 1px solid var(--rail-rule); background: var(--rail-bg); }
+  .plate-rail-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .plate-link {
     display: flex;
     flex-wrap: wrap;
@@ -316,335 +221,276 @@
     justify-content: space-between;
     gap: var(--space-1) var(--space-3);
     padding: var(--space-3) var(--space-5);
-    border-right: 1px solid color-mix(in oklab, var(--color-ink) 18%, transparent);
-    border-bottom: 2px solid transparent;
-    background: transparent;
+    border-right: 1px solid var(--rail-rule);
+    border-bottom: 3px solid transparent;
     color: var(--color-ink-2);
-    font-family: var(--font-body);
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
-    white-space: normal;
     min-width: 0;
-    transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
   }
   .plate-link:first-child { padding-left: 0; }
   .plate-link:last-child { border-right: none; padding-right: 0; }
-  .plate-link:hover, .plate-link:focus-visible { color: var(--color-ink); text-decoration: none; }
-  .plate-link:active { background: color-mix(in oklab, var(--color-accent) 14%, transparent); color: var(--color-accent); }
-  .plate-link.is-selected {
-    color: var(--color-ink);
-    border-bottom-color: var(--color-accent);
-  }
-  .plate-kind {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--color-muted);
-  }
+  .plate-link.is-selected { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+  .plate-kind { font-size: 13px; font-weight: 400; color: var(--color-muted); }
   .plate-link.is-selected .plate-kind { color: var(--color-accent); }
 
-  /* Two-Cohort Hierarchy */
-  .cohorts { padding: var(--space-16) 0; border-bottom: 1px solid var(--color-rule); }
-  .cohorts-primary {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-bottom: 1px solid var(--color-rule);
-    padding-bottom: var(--space-12);
-  }
-  .cohort-col {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
-    padding-right: var(--space-10);
-    border-right: 1px solid var(--color-rule);
-  }
-  .cohort-col:last-child {
-    padding-right: 0;
-    padding-left: var(--space-10);
-    border-right: none;
-  }
-  .cohort-col h2 {
-    font-family: var(--font-display);
-    font-size: clamp(36px, 3.8vw, 48px);
-    font-weight: 400;
-    text-transform: uppercase;
-    line-height: 1.02;
-    color: var(--color-ink);
-    text-wrap: balance;
-    margin-bottom: var(--space-4);
-  }
-  .cohort-col p {
-    font-size: 16px;
-    color: var(--color-ink-2);
-    max-width: 54ch;
-    margin-bottom: var(--space-4);
-  }
-  .cohort-meta {
-    font-size: 14px;
-    color: var(--color-muted);
-    border-top: 1px solid var(--color-rule);
-    padding-top: var(--space-3);
-    margin-bottom: var(--space-5);
-  }
-  .cohort-links { display: flex; flex-wrap: wrap; gap: var(--space-5); font-size: 15px; }
-
-  /* Highlighted Smaller Secondary Segment */
-  .cohort-secondary {
-    margin-top: var(--space-10);
-    padding: var(--space-6) var(--space-8);
-    background: var(--color-paper-2);
-    color: var(--color-ink-2);
-    border: 1px solid color-mix(in oklab, var(--color-accent) 48%, var(--color-rule));
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) auto;
-    gap: var(--space-8);
-    align-items: center;
-  }
-  .cohort-secondary h2 {
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 400;
-    text-transform: uppercase;
-    line-height: 1.04;
-    color: var(--color-ink);
-    text-wrap: balance;
-    margin-bottom: var(--space-2);
-  }
-  .cohort-secondary p { font-size: 15px; color: var(--color-ink-2); max-width: 68ch; }
-  .cohort-secondary .cohort-links { justify-content: flex-end; }
-
-  /* Grained 4-Metric Public Strip */
+  /* 4-Metric Strip (Uniform Container-Query Sizing) */
   .edition-well {
-    position: relative;
-    isolation: isolate;
     background: var(--color-paper-2);
     color: var(--color-ink-2);
     border-bottom: 1px solid var(--color-rule);
-    padding: var(--space-12) 0;
+    padding: var(--space-10) 0;
   }
-  .edition-well::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: url("/assets/preview2027/grain-160.png");
-    background-repeat: repeat;
-    opacity: 0.85;
-  }
-  .figures-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    container-type: inline-size;
-  }
-  .fig {
-    min-width: 0;
-    padding: 0 var(--space-5);
-    border-right: 1px solid var(--color-rule);
-  }
+  .figures-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); container-type: inline-size; }
+  .fig { min-width: 0; padding: 0 var(--space-5); border-right: 1px solid var(--color-rule); }
   .fig:first-child { padding-left: 0; }
   .fig:last-child { border-right: none; padding-right: 0; }
-  .fig-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-  }
-  .fig-link .fig-val {
-    transition: color var(--dur-micro) var(--ease-out);
-  }
-  .fig-link .fig-lab {
-    text-decoration: underline;
-    text-decoration-color: var(--color-rule);
-    text-underline-offset: 4px;
-    transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
-  }
-  .fig-link:hover .fig-val,
-  .fig-link:focus-visible .fig-val { color: var(--color-accent); }
-  .fig-link:hover .fig-lab,
-  .fig-link:focus-visible .fig-lab { color: var(--color-ink); text-decoration-color: var(--color-accent); }
-  .fig-link:active .fig-val { color: var(--color-accent-deep); }
+  .fig-link { display: block; text-decoration: none; color: inherit; }
+  .fig-link .fig-val { transition: color var(--dur-micro) var(--ease-out); }
+  .fig-link .fig-lab { text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 4px; }
+  .fig-link:hover .fig-val, .fig-link:focus-visible .fig-val { color: var(--color-accent); }
+  .fig-link:hover .fig-lab, .fig-link:focus-visible .fig-lab { color: var(--color-ink); text-decoration-color: var(--color-accent); }
   .fig-val {
     font-family: var(--font-display);
-    font-size: clamp(38px, 3.9vw, 68px);
-    font-weight: 200;
+    font-size: clamp(34px, 4.9cqi, 64px);
+    font-weight: 700;
     line-height: 0.96;
     color: var(--color-ink);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    min-width: 0;
   }
-  @supports (font-size: 1cqi) {
-    .fig-val {
-      font-size: clamp(36px, 5.2cqi, 68px);
-    }
-  }
-  .fig-lab {
-    font-size: 14px;
-    color: var(--color-muted);
-    margin-top: var(--space-3);
-    overflow-wrap: break-word;
-  }
+  .fig-lab { font-size: 14px; color: var(--color-muted); margin-top: var(--space-2); }
 
-  /* Auto-Updating Spotlights */
-  .spotlights-band { padding: var(--space-14) 0; border-bottom: 1px solid var(--color-rule); }
-  .sec-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-4);
-    margin-bottom: var(--space-8);
+  /* Room 2: Warm Newsprint Music & OP-1 Tools Band */
+  .print-room {
+    background: var(--color-print);
+    color: var(--color-print-ink);
+    border-bottom: 2px solid var(--color-print-ink);
+    padding: var(--space-14) 0;
   }
+  .print-room a { color: var(--color-print-ink); text-decoration-color: var(--color-print-rule); }
+  .print-room a:hover { color: var(--color-signal); text-decoration-color: var(--color-signal); }
+  .sec-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-8); }
+  .sec-head-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4); min-width: 0; }
   .sec-title {
     font-family: var(--font-display);
-    font-size: clamp(36px, 4.4vw, 54px);
-    font-weight: 200;
+    font-size: clamp(38px, 4.4vw, 56px);
+    font-weight: 700;
     text-transform: uppercase;
-    line-height: 1;
-    color: var(--color-ink);
-    text-wrap: balance;
+    line-height: 1.02;
+    min-width: 0;
   }
-  .spotlights-grid {
+  .print-room .sec-title { color: var(--color-print-ink); }
+
+  .music-tools-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr); gap: var(--space-6); align-items: start; }
+  .subhead-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .subhead-title { font-family: var(--font-display); font-size: 28px; font-weight: 700; text-transform: uppercase; color: var(--color-print-ink); }
+  .catalogue-list { border-top: 2px solid var(--color-print-ink); }
+  .cat-row {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-6);
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-print-rule);
+    text-decoration: none;
+    color: var(--color-print-ink);
   }
-  .spotlight-card {
+  .cat-row:hover { border-bottom-color: var(--color-signal); }
+  .cat-row:hover .cat-title { color: var(--color-signal); }
+  .cat-thumb { width: 48px; height: 48px; object-fit: cover; display: block; border: 1px solid var(--color-print-ink); }
+  .cat-body { min-width: 0; }
+  .cat-title { font-size: 16px; font-weight: 600; color: var(--color-print-ink); display: block; }
+  .cat-note { font-size: 13px; color: var(--color-print-muted); display: block; }
+  .cat-lang { font-family: var(--font-mono); font-size: 12px; color: var(--color-print-muted); white-space: nowrap; }
+  .print-room a.cat-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--space-5);
+    min-height: 44px;
+    padding: 0 var(--space-6);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: transparent;
+    color: var(--color-print-ink);
+    border: 2px solid var(--color-print-ink);
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  }
+  .print-room a.cat-more:hover { background: var(--color-print-ink); border-color: var(--color-print-ink); color: var(--color-print); }
+
+  /* Tactile Press OP-1 Device Cards on Newsprint (2x2 Grid) */
+  .device-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .device-card {
+    background: var(--color-print-2);
+    color: var(--color-print-ink);
+    border: 2px solid var(--color-print-ink);
+    padding: var(--space-5);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: var(--space-4);
     min-width: 0;
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-rule);
+    text-decoration: none;
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
   }
-  .spotlight-cat {
-    font-size: 13px;
-    color: var(--color-accent);
-    margin-bottom: var(--space-2);
+  .device-card:hover { background: var(--color-print); border-color: var(--color-signal); color: var(--color-print-ink); }
+  .device-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+  .device-code { font-family: var(--font-mono); font-size: 12px; color: var(--color-print-muted); }
+  .device-bar { width: 24px; height: 6px; background: var(--color-signal); display: block; }
+  .device-bar.ochre { background: var(--color-accent); }
+  .device-name { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.02; color: var(--color-print-ink); margin-top: var(--space-2); }
+  .device-desc { font-size: 13.5px; color: var(--color-print-muted); margin-top: var(--space-1); }
+  .device-ctl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-print-ink);
+    color: var(--color-print);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    white-space: nowrap;
   }
-  .spotlight-title {
-    font-family: var(--font-display);
-    font-size: 30px;
-    font-weight: 400;
-    line-height: 1.05;
-    color: var(--color-ink);
-    margin-bottom: var(--space-2);
-  }
-  .spotlight-desc {
-    font-size: 14px;
-    color: var(--color-ink-2);
-    margin-bottom: var(--space-4);
-  }
+  .device-card:hover .device-ctl { background: var(--color-signal); color: var(--color-signal-ink); }
 
-  /* Selected Film Print Row */
-  .prints-band { padding: var(--space-14) 0; border-bottom: 1px solid var(--color-rule); }
-  .prints-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: var(--space-8);
-    align-items: start;
-  }
-  .print-card { display: flex; flex-direction: column; gap: var(--space-3); text-decoration: none; }
-  .print-card img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border: 1px solid var(--color-rule);
-    transition: border-color var(--dur-micro) var(--ease-out);
-  }
-  .print-card:hover img { border-color: var(--color-accent); }
-  .print-caption { display: flex; justify-content: space-between; gap: var(--space-4); font-size: 14px; color: var(--color-muted); }
-  .print-caption strong { color: var(--color-ink); font-weight: 500; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      .print-reveal {
-        animation: tray-rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 40%;
-      }
-      @keyframes tray-rise {
-        from { opacity: 0.88; transform: translateY(16px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-    }
-  }
-
-  /* Dispatches + Owned Portal */
-  .news-band { padding: var(--space-14) 0; border-bottom: 1px solid var(--color-rule); }
-  .news-sheet { border-top: 1px solid var(--color-rule); }
-  .news-row {
-    display: grid;
-    grid-template-columns: 112px 96px minmax(0, 1fr) auto;
-    gap: var(--space-5);
-    align-items: baseline;
-    padding: var(--space-4) 0;
-    border-bottom: 1px solid var(--color-rule);
-  }
-  .news-row > * { min-width: 0; }
-  .news-date { font-size: 14px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
-  .news-cat { font-size: 14px; color: var(--color-accent); }
-  .news-title { font-size: 16px; color: var(--color-ink); font-weight: 500; }
-  .news-summary { font-size: 14px; color: var(--color-muted); margin-top: var(--space-1); }
-
-  .portal-bar {
-    margin-top: var(--space-10);
-    padding: var(--space-7) var(--space-8);
+  /* Room 3: Deep Ink Poster Arcade */
+  .arcade-room { background: var(--color-paper); color: var(--color-ink-2); padding: var(--space-14) 0; border-bottom: 1px solid var(--color-rule); }
+  .arcade-room .sec-title { color: var(--color-ink); }
+  .arcade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .arcade-card {
     background: var(--color-paper-2);
     color: var(--color-ink-2);
-    border: 1px solid var(--color-rule);
+    border: 2px solid var(--color-rule);
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-5);
+    flex-direction: column;
+    text-decoration: none;
+    min-width: 0;
+    transition: border-color var(--dur-micro) var(--ease-out);
   }
-  .portal-bar h3 {
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 400;
-    text-transform: uppercase;
-    color: var(--color-ink);
-    margin-bottom: var(--space-1);
-  }
-  .portal-copy { font-size: 15px; color: var(--color-muted); }
+  .arcade-card:hover { border-color: var(--color-accent); }
+  .arcade-card.is-launch { background: var(--color-signal); color: var(--color-signal-ink); border-color: var(--color-signal); }
+  .arcade-card.is-launch:hover { border-color: var(--color-accent); color: var(--color-signal-ink); }
+  .arcade-art { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .arcade-body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
+  .arcade-title { font-family: var(--font-display); font-size: 32px; font-weight: 700; text-transform: uppercase; line-height: 1.02; color: var(--color-ink); }
+  .arcade-card.is-launch .arcade-title { color: var(--color-signal-ink); }
+  .arcade-copy { font-size: 14px; color: var(--color-ink-2); flex: 1; }
+  .arcade-card.is-launch .arcade-copy { color: var(--color-signal-ink); }
+  .arcade-action { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-rule); font-family: var(--font-mono); font-size: 13px; color: var(--color-accent); }
+  .arcade-card.is-launch .arcade-action { border-top-color: var(--rail-rule); color: var(--color-signal-ink); }
 
+  /* Room 4: Commissioned Work */
+  .work-room { background: var(--color-paper-2); color: var(--color-ink-2); padding: var(--space-12) 0; border-bottom: 1px solid var(--color-rule); }
+  .work-bar {
+    padding: var(--space-7) var(--space-8);
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    border: 2px solid var(--color-accent);
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .work-bar h2 { font-family: var(--font-display); font-size: 34px; font-weight: 700; text-transform: uppercase; color: var(--color-ink); margin-bottom: var(--space-2); }
+  .work-bar p { font-size: 15px; color: var(--color-ink-2); max-width: 66ch; }
+  .work-links { display: flex; flex-wrap: wrap; gap: var(--space-5); font-size: 15px; font-weight: 500; }
+
+  /* Room 5: Sunlit SLF Kids Spotlight */
+  .kids-room {
+    background: var(--color-kids-paper);
+    color: var(--color-kids-ink);
+    border-bottom: 1px solid var(--color-kids-rule);
+    padding: var(--space-14) 0;
+  }
+  .kids-room a { color: var(--color-kids-ink); text-decoration-color: var(--color-kids-rule); }
+  .kids-room a:hover { color: var(--color-kids-accent); text-decoration-color: var(--color-kids-accent); }
+  .kids-header { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: var(--space-6); align-items: end; margin-bottom: var(--space-8); }
+  .kids-title { font-family: var(--font-display); font-size: clamp(40px, 4.6vw, 60px); font-weight: 700; line-height: 1.02; color: var(--color-kids-ink); text-wrap: balance; }
+  .kids-lead { font-size: 16px; color: var(--color-kids-muted); margin-top: var(--space-3); max-width: 56ch; }
+  .kids-cta-wrap { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); }
+  .btn-kids {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 var(--space-6);
+    background: transparent;
+    color: var(--color-kids-accent);
+    border: 2px solid var(--color-kids-accent);
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .btn-kids:hover { background: var(--color-kids-accent); border-color: var(--color-kids-accent); color: var(--color-kids-accent-ink); }
+  .kids-feature {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: center;
+    padding: var(--space-6);
+    background: var(--color-kids-card);
+    border: 1px solid var(--color-kids-rule);
+    border-radius: 8px;
+    text-decoration: none;
+    min-width: 0;
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .kids-feature:hover { border-color: var(--color-kids-accent); }
+  .kids-feature img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 4px; }
+  .kids-feature-body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .kids-feature-title { font-family: var(--font-display); font-size: clamp(32px, 3.6vw, 44px); font-weight: 700; line-height: 1.02; color: var(--color-kids-ink); }
+  .kids-feature-meta { font-size: 14px; font-weight: 500; color: var(--color-kids-accent); }
+  .kids-feature-desc { font-size: 15px; color: var(--color-kids-muted); max-width: 56ch; }
+  .kids-feature-link { margin-top: var(--space-2); font-size: 14px; font-weight: 600; color: var(--color-kids-ink); text-decoration: underline; text-decoration-color: var(--color-kids-accent); text-underline-offset: 4px; align-self: flex-start; }
+
+  .dispatches-band { background: var(--color-paper); color: var(--color-ink-2); padding: var(--space-12) 0; border-bottom: 1px solid var(--color-rule); }
+  .dispatches-band .sec-title { color: var(--color-ink); }
+  .news-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: var(--space-5); padding: var(--space-3) 0; border-top: 1px solid var(--color-rule); align-items: baseline; }
+  .news-date { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); }
+  .news-title { font-size: 15px; color: var(--color-ink); }
   footer.foot { padding: var(--space-8) 0 var(--space-12); font-size: 14px; color: var(--color-muted); }
   .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
+  .foot-links { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  .foot-links a { text-decoration: none; color: var(--color-ink-2); }
+  .foot-links a:hover { color: var(--color-accent); text-decoration: underline; }
 
   @media (max-width: 1140px) {
     .figures-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .fig { padding: var(--space-6) var(--space-6); border-right: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+    .fig { padding: var(--space-5) var(--space-5); border-right: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
     .fig:nth-child(odd) { padding-left: 0; }
     .fig:nth-child(even) { padding-right: 0; border-right: none; }
-    .fig:nth-child(n+3) { border-bottom: none; padding-bottom: 0; }
     .fig:nth-child(-n+2) { padding-top: 0; }
-    .fig-val { font-size: clamp(44px, 7.2cqi, 68px); }
-    .spotlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fig:nth-child(n+3) { border-bottom: none; padding-bottom: 0; }
+    .fig-val { font-size: clamp(42px, 6.8cqi, 64px); }
+    .music-tools-layout, .kids-header { grid-template-columns: minmax(0, 1fr); }
+    .kids-cta-wrap { justify-content: flex-start; }
   }
   @media (max-width: 960px) {
-    .hero-grid, .cohorts-primary, .cohort-secondary, .prints-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid, .arcade-grid, .work-bar { grid-template-columns: minmax(0, 1fr); }
     .plate-rail-inner { grid-template-columns: minmax(0, 1fr); }
-    .plate-link { padding-left: 0; padding-right: 0; border-right: none; border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 16%, transparent); }
-    .cohort-col { border-right: none; border-bottom: 1px solid var(--color-rule); padding: var(--space-6) 0; }
-    .cohort-col:last-child { padding-left: 0; border-bottom: none; padding-bottom: 0; }
-    .cohort-secondary .cohort-links { justify-content: flex-start; }
-    .news-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+    .plate-link { padding-left: 0; padding-right: 0; border-right: none; border-bottom: 1px solid var(--rail-rule); }
+    .news-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   }
   @media (max-width: 580px) {
     .wrap { padding-left: var(--space-4); padding-right: var(--space-4); }
-    .cinema-hero { min-height: 520px; }
-    .figures-grid, .spotlights-grid { grid-template-columns: minmax(0, 1fr); }
+    .cinema-hero { min-height: 500px; }
+    .figures-grid, .device-grid, .kids-feature { grid-template-columns: minmax(0, 1fr); }
     .fig, .fig:nth-child(odd), .fig:nth-child(even), .fig:nth-child(-n+2), .fig:nth-child(n+3) {
-      border-right: none;
-      border-bottom: 1px solid var(--color-rule);
-      padding: var(--space-5) 0;
+      border-right: none; border-bottom: 1px solid var(--color-rule); padding: var(--space-4) 0;
     }
     .fig:first-child { padding-top: 0; }
     .fig:last-child { border-bottom: none; padding-bottom: 0; }
-    .fig-val { font-size: clamp(42px, 14cqi, 64px); }
+    .fig-val { font-size: clamp(38px, 13cqi, 58px); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; }
@@ -658,91 +504,200 @@
     <a class="brand" href="/">#abhikism</a>
     <ul class="nav">
       <li><a href="https://songs.abhikism.com/" target="_blank" rel="noopener">Music</a></li>
-      <li><a href="https://games.abhikism.com/" target="_blank" rel="noopener">Song Games</a></li>
       <li><a href="/tools/">Tools Lab</a></li>
-      <li><a href="/work/">Work &amp; Enquiries</a></li>
+      <li><a href="https://games.abhikism.com/" target="_blank" rel="noopener">Song Games</a></li>
+      <li><a href="/work/">Work</a></li>
+      <li><a class="nav-kids" href="#kids">SLF Kids</a></li>
       <li><a href="https://users.abhikism.com/" target="_blank" rel="noopener">Member Portal</a></li>
     </ul>
   </div>
 </header>
 
-<main>
+<main id="top">
   <section class="cinema-hero" aria-label="Featured cinema plates">
     <div class="plate-stage">
-      <img class="plate-img is-active" id="plate-0" src="/assets/preview2027/chandaa-cinema-1280x720.webp" width="1280" height="720" fetchpriority="high" alt="Chandaa official music video frame starring Madhurima Ghosh">
-      <img class="plate-img" id="plate-1" src="/assets/preview2027/tke-cinema-1280x720.webp" width="1280" height="720" loading="lazy" fetchpriority="low" alt="Taar Kata Ektara official music video frame from Transmic Space">
-      <img class="plate-img" id="plate-2" src="/assets/preview2027/hul-cinema-1280x536.webp" width="1280" height="536" loading="lazy" fetchpriority="low" alt="Hindustan Unilever Swachhta Ki Sawari At Kumbh film frame">
+      <img class="plate-img is-active" id="plate-0" src="/assets/preview2027/chandaa-cinema-1280x720.webp" width="1280" height="720" alt="Chandaa official music video frame">
+      <img class="plate-img" id="plate-1" src="/assets/preview2027/tke-cinema-1280x720.webp" width="1280" height="720" loading="lazy" alt="Taar Kata Ektara official music video frame">
+      <img class="plate-img" id="plate-2" src="/assets/preview2027/hul-cinema-1280x536.webp" width="1280" height="536" loading="lazy" alt="Hindustan Unilever Kumbh film frame">
       <div class="plate-scrim" aria-hidden="true"></div>
       <div class="plate-scrim-left" aria-hidden="true"></div>
     </div>
-
     <div class="hero-content">
       <div class="wrap hero-grid">
-        <h1>Sound, code, and playable cinema.</h1>
+        <div>
+          <h1>Sound, code, and playable cinema.</h1>
+        </div>
         <div class="hero-aside">
-          <p class="lead">Music, 3D song games, browser tools, and film scores by #abhikism.</p>
+          <p class="lead">Songs, playable 3D worlds, tactile tools, film scores, and children’s music.</p>
           <div class="cta-pair">
-            <a class="btn-primary" href="https://songs.abhikism.com/" target="_blank" rel="noopener">Listen and play</a>
-            <a class="btn-outline" href="/work/">Commission work</a>
+            <a class="btn-primary" href="#music-tools">Explore archive</a>
+            <a class="btn-outline" href="#arcade">Enter arcade</a>
           </div>
         </div>
       </div>
     </div>
-
-    <nav class="plate-rail" aria-label="Featured project plates">
+    <nav class="plate-rail" aria-label="Featured plates">
       <div class="wrap plate-rail-inner">
-        <a class="plate-link is-selected" href="https://songs.abhikism.com/chandaa" target="_blank" rel="noopener" data-plate="0">
-          <span>Chandaa</span>
-          <span class="plate-kind">Release &amp; video</span>
-        </a>
-        <a class="plate-link" href="https://games.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener" data-plate="1">
-          <span>Taar Kata Ektara</span>
-          <span class="plate-kind">3D song game</span>
-        </a>
-        <a class="plate-link" href="/work/#campaigns" data-plate="2">
-          <span>Kumbh Film</span>
-          <span class="plate-kind">Commissioned work</span>
-        </a>
+        <a class="plate-link is-selected" href="https://songs.abhikism.com/chandaa/" target="_blank" rel="noopener" data-plate="0"><span>Chandaa</span><span class="plate-kind">Release &amp; video</span></a>
+        <a class="plate-link" href="https://games.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener" data-plate="1"><span>Taar Kata Ektara</span><span class="plate-kind">3D song game</span></a>
+        <a class="plate-link" href="/work/#campaigns" data-plate="2"><span>Kumbh Film</span><span class="plate-kind">Commissioned work</span></a>
       </div>
     </nav>
   </section>
 
-  <section class="cohorts" aria-label="Studio ecosystem">
-    <div class="wrap">
-      <div class="cohorts-primary">
-        <article class="cohort-col print-reveal">
-          <div>
-            <h2>Music &amp; music videos</h2>
-            <p>Active releases and official music videos across Bengali, Hindi, English, and more, connecting streaming tracks with playable 3D song games and browser tools.</p>
-            <div class="cohort-meta">Spotlights: Chandaa and Taar Kata Ektara videos, plus Releases streaming hub.</div>
-          </div>
-          <div class="cohort-links">
-            <a href="https://songs.abhikism.com/" target="_blank" rel="noopener">Open Releases</a>
-            <a href="/work/#music-videos">Watch music videos</a>
-            <a href="https://games.abhikism.com/" target="_blank" rel="noopener">Enter song games</a>
-          </div>
-        </article>
+  <section class="edition-well" aria-label="Studio reach metrics">
+    <div class="wrap figures-grid">
+      <a class="fig fig-link" href="https://games.abhikism.com/" target="_blank" rel="noopener">
+        <div class="fig-val" id="metric-live-games">2</div>
+        <div class="fig-lab" id="label-live-games">Live 3D Game Worlds in the Arcade</div>
+      </a>
+      <a class="fig fig-link" href="https://songs.abhikism.com/" target="_blank" rel="noopener">
+        <div class="fig-val" id="metric-total-views">3,597,523</div>
+        <div class="fig-lab" id="label-total-views">Total Views</div>
+      </a>
+      <a class="fig fig-link" href="https://songs.abhikism.com/" target="_blank" rel="noopener">
+        <div class="fig-val" id="metric-total-likes">8,494</div>
+        <div class="fig-lab" id="label-total-likes">Total Likes / Favourites</div>
+      </a>
+      <a class="fig fig-link" href="https://songs.abhikism.com/" target="_blank" rel="noopener">
+        <div class="fig-val" id="metric-countries">222</div>
+        <div class="fig-lab" id="label-countries">Countries Reached</div>
+      </a>
+    </div>
+  </section>
 
-        <article class="cohort-col print-reveal">
-          <div>
-            <h2>Song games &amp; creative tools lab</h2>
-            <p>Zero-signup browser utilities for designers, musicians, and filmmakers running locally in your tab alongside 3D song worlds. Check News as new games and tools launch.</p>
-            <div class="cohort-meta">Games: DaakBaksher Gaan, Taar Kata Ektara. Tools: Fontism, artistan, Anno, IcosaDepth, MindFlow.</div>
-          </div>
-          <div class="cohort-links">
-            <a href="https://games.abhikism.com/" target="_blank" rel="noopener">Play song games</a>
-            <a href="/tools/">Launch 5 tools</a>
-            <a href="https://songs.abhikism.com/#news" target="_blank" rel="noopener">Open News</a>
-          </div>
-        </article>
+  <section class="print-room" id="music-tools" aria-label="Music archive and instrument tools">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="sec-head-group">
+          <h2 class="sec-title">Music &amp; tools lab</h2>
+        </div>
+        <a href="https://songs.abhikism.com/" target="_blank" rel="noopener">Open releases</a>
       </div>
 
-      <aside class="cohort-secondary print-reveal" aria-label="Commissioned work and enquiries">
+      <div class="music-tools-layout">
+        <div>
+          <div class="subhead-row">
+            <h3 class="subhead-title">Archive catalogue</h3>
+            <a href="https://songs.abhikism.com/" target="_blank" rel="noopener">songs.abhikism.com</a>
+          </div>
+          <div class="catalogue-list">
+            <a class="cat-row" href="https://songs.abhikism.com/chandaa/" target="_blank" rel="noopener">
+              <img class="cat-thumb" src="/assets/artworks/chandaa.webp" width="48" height="48" alt="Chandaa artwork">
+              <span class="cat-body"><span class="cat-title">Chandaa</span><span class="cat-note">Hindi lullaby with Hafiza Sultana</span></span>
+              <span class="cat-lang">HI 2026</span>
+            </a>
+            <a class="cat-row" href="https://songs.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">
+              <img class="cat-thumb" src="/assets/artworks/taar-kata-ektara.webp" width="48" height="48" alt="Taar Kata Ektara artwork">
+              <span class="cat-body"><span class="cat-title">Taar Kata Ektara</span><span class="cat-note">Bengali song with 3D playable world</span></span>
+              <span class="cat-lang">BN 2020</span>
+            </a>
+            <a class="cat-row" href="https://songs.abhikism.com/daakbaksher-gaan/" target="_blank" rel="noopener">
+              <img class="cat-thumb" src="/assets/artworks/daakbaksher-gaan.webp" width="48" height="48" alt="DaakBaksher Gaan artwork">
+              <span class="cat-body"><span class="cat-title">DaakBaksher Gaan</span><span class="cat-note">Bengali adaptation of Suzanne</span></span>
+              <span class="cat-lang">BN 2016</span>
+            </a>
+            <a class="cat-row" href="https://songs.abhikism.com/shoreerer-gnit/" target="_blank" rel="noopener">
+              <img class="cat-thumb" src="/assets/artworks/shoreerer-gnit.webp" width="48" height="48" alt="Shoreerer Gnit artwork">
+              <span class="cat-body"><span class="cat-title">Shoreerer Gnit</span><span class="cat-note">Bengali song with Murshidabadi</span></span>
+              <span class="cat-lang">BN 2021</span>
+            </a>
+          </div>
+          <a class="cat-more" href="https://songs.abhikism.com/" target="_blank" rel="noopener">More</a>
+        </div>
+
+        <div>
+          <div class="subhead-row">
+            <h3 class="subhead-title">Tools as instruments</h3>
+            <a href="/tools/">Open tools lab</a>
+          </div>
+          <div class="device-grid">
+            <a class="device-card" href="/tools/fontism/">
+              <div>
+                <div class="device-top"><span class="device-code">TOOL-01</span><span class="device-bar" aria-hidden="true"></span></div>
+                <div class="device-name">Fontism</div>
+                <p class="device-desc">Browser font inspector and specimen.</p>
+              </div>
+              <span class="device-ctl">Launch</span>
+            </a>
+            <a class="device-card" href="/tools/anno/">
+              <div>
+                <div class="device-top"><span class="device-code">TOOL-02</span><span class="device-bar" aria-hidden="true"></span></div>
+                <div class="device-name">Anno</div>
+                <p class="device-desc">Visual notes and frame review.</p>
+              </div>
+              <span class="device-ctl">Launch</span>
+            </a>
+            <a class="device-card" href="/tools/icosadepth/">
+              <div>
+                <div class="device-top"><span class="device-code">TOOL-03</span><span class="device-bar ochre" aria-hidden="true"></span></div>
+                <div class="device-name">IcosaDepth</div>
+                <p class="device-desc">Three.js 3D depth visual synth.</p>
+              </div>
+              <span class="device-ctl">Launch</span>
+            </a>
+            <a class="device-card" href="/tools/mindflow/">
+              <div>
+                <div class="device-top"><span class="device-code">TOOL-04</span><span class="device-bar" aria-hidden="true"></span></div>
+                <div class="device-name">MindFlow</div>
+                <p class="device-desc">Browser flowchart workspace with PNG and PDF export.</p>
+              </div>
+              <span class="device-ctl">Launch</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="arcade-room" id="arcade" aria-label="Interactive song games arcade">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="sec-head-group">
+          <h2 class="sec-title">Song games arcade</h2>
+        </div>
+        <a href="https://games.abhikism.com/" target="_blank" rel="noopener">Open full arcade &amp; leaderboard</a>
+      </div>
+
+      <div class="arcade-grid">
+        <a class="arcade-card" href="https://games.abhikism.com/daakbaksher-gaan/" target="_blank" rel="noopener">
+          <img class="arcade-art" src="/assets/preview2027/dbg-game-1200x774.webp" width="1200" height="774" loading="lazy" alt="DaakBaksher Gaan playable game">
+          <div class="arcade-body">
+            <h3 class="arcade-title">DaakBaksher Gaan</h3>
+            <p class="arcade-copy">Catch the Bengali lyrics drifting across dusk letters and wind.</p>
+            <div class="arcade-action">Press start</div>
+          </div>
+        </a>
+
+        <a class="arcade-card" href="https://games.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">
+          <img class="arcade-art" src="/assets/preview2027/tke-game-960x960.webp" width="960" height="960" loading="lazy" alt="Taar Kata Ektara 3D game">
+          <div class="arcade-body">
+            <h3 class="arcade-title">Taar Kata Ektara</h3>
+            <p class="arcade-copy">Five surreal pre-dawn worlds playable free in mobile and desktop browsers.</p>
+            <div class="arcade-action">Press start</div>
+          </div>
+        </a>
+
+        <a class="arcade-card is-launch" href="https://songs.abhikism.com/er-kom-jabo-na/" target="_blank" rel="noopener">
+          <img class="arcade-art" src="/assets/artworks/er-kom-jabo-na.jpg" width="800" height="800" loading="lazy" alt="Er Kom Jabo Na upcoming game artwork">
+          <div class="arcade-body">
+            <h3 class="arcade-title">Er Kom Jabo Na</h3>
+            <p class="arcade-copy">Five-layer sonic ascent from under earth to hyperspace. Launching 25 Dec.</p>
+            <div class="arcade-action">Launching 25 Dec</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-room" id="work" aria-label="Commissioned work and enquiries">
+    <div class="wrap">
+      <aside class="work-bar">
         <div>
           <h2>Commissioned work &amp; enquiries</h2>
-          <p>Music composer in feature films including <strong>Monihara</strong> (<em>Omorshongi</em>), short film scores (<em>251</em>, <em>Cabbage</em>, <em>Girl in Bombay, That</em>), brand films, and HITL AI production.</p>
+          <p>Music composer for feature films including <strong>Monihara</strong> (<em>Omorshongi</em>), short film scores (<em>251</em>, <em>Cabbage</em>, <em>Girl in Bombay, That</em>), ad campaigns for <strong>Parle-G</strong>, <strong>Hindustan Unilever</strong>, <strong>Amazon Prime Video</strong>, <strong>Airtel</strong>, <strong>HDFC Bank</strong>, and <strong>ICICI Prudential</strong>, and HITL AI production.</p>
         </div>
-        <div class="cohort-links">
+        <div class="work-links">
           <a href="/work/">View portfolio</a>
           <a href="https://www.linkedin.com/in/abhikism" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://www.instagram.com/abhikism" target="_blank" rel="noopener">Instagram</a>
@@ -751,128 +706,38 @@
     </div>
   </section>
 
-  <section class="edition-well" aria-label="Studio metrics">
-    <div class="wrap figures-grid">
-      <a class="fig fig-link" href="https://games.abhikism.com/" target="_blank" rel="noopener">
-        <div class="fig-val" id="metric-live-games">2</div>
-        <div class="fig-lab" id="label-live-games">Live 3D Game Worlds in the Arcade</div>
-      </a>
-      <div class="fig">
-        <div class="fig-val" id="metric-total-views">3,597,523</div>
-        <div class="fig-lab" id="label-total-views">Total Views</div>
-      </div>
-      <div class="fig">
-        <div class="fig-val" id="metric-total-likes">8,494</div>
-        <div class="fig-lab" id="label-total-likes">Total Likes / Favourites</div>
-      </div>
-      <div class="fig">
-        <div class="fig-val" id="metric-countries">222</div>
-        <div class="fig-lab" id="label-countries">Countries Reached</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="spotlights-band" aria-label="Active spotlights">
+  <section class="kids-room" id="kids" aria-label="Sounds Like Fiction kids music archive">
     <div class="wrap">
-      <div class="sec-row">
-        <h2 class="sec-title">Featured spotlights</h2>
-        <a href="https://songs.abhikism.com/#news" target="_blank" rel="noopener">Open News modal</a>
-      </div>
-      <div class="spotlights-grid" id="spotlights-grid">
-        <article class="spotlight-card">
-          <div>
-            <div class="spotlight-cat">Music</div>
-            <h3 class="spotlight-title">Chandaa</h3>
-            <p class="spotlight-desc">Hindi lullaby featuring Hafiza Sultana across streaming platforms.</p>
-          </div>
-          <a href="https://songs.abhikism.com/chandaa" target="_blank" rel="noopener">Listen now</a>
-        </article>
-        <article class="spotlight-card">
-          <div>
-            <div class="spotlight-cat">Music videos</div>
-            <h3 class="spotlight-title">Taar Kata Ektara</h3>
-            <p class="spotlight-desc">Official Transmic Space film featuring vocals by Sreemoyee.</p>
-          </div>
-          <a href="/work/#music-videos">Watch video</a>
-        </article>
-        <article class="spotlight-card">
-          <div>
-            <div class="spotlight-cat">Song games</div>
-            <h3 class="spotlight-title">Taar Kata Ektara 3D</h3>
-            <p class="spotlight-desc">Five pre-dawn worlds playable free in mobile and desktop browsers.</p>
-          </div>
-          <a href="https://games.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">Play free</a>
-        </article>
-        <article class="spotlight-card">
-          <div>
-            <div class="spotlight-cat">Creative tools lab</div>
-            <h3 class="spotlight-title">Five browser utilities</h3>
-            <p class="spotlight-desc">Fontism, artistan, Anno, IcosaDepth, and MindFlow with zero signup.</p>
-          </div>
-          <a href="/tools/">Open tools</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="prints-band" aria-label="Selected visual plates">
-    <div class="wrap">
-      <div class="sec-row">
-        <h2 class="sec-title">Selected stills &amp; worlds</h2>
-        <a href="/work/">Open full portfolio</a>
-      </div>
-      <div class="prints-grid">
-        <a class="print-card print-reveal" href="https://games.abhikism.com/daakbaksher-gaan/" target="_blank" rel="noopener">
-          <img src="/assets/preview2027/dbg-game-1200x774.webp" width="1200" height="774" loading="lazy" alt="DaakBaksher Gaan playable browser game artwork">
-          <div class="print-caption"><strong>DaakBaksher Gaan</strong><span>Interactive song game</span></div>
-        </a>
-        <a class="print-card print-reveal" href="https://games.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">
-          <img src="/assets/preview2027/tke-game-960x960.webp" width="960" height="960" loading="lazy" alt="Taar Kata Ektara 3D game cover artwork">
-          <div class="print-caption"><strong>Taar Kata Ektara</strong><span>Five pre-dawn worlds</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="news-band" aria-label="Recent dispatches">
-    <div class="wrap">
-      <div class="sec-row">
-        <h2 class="sec-title">Recent dispatches</h2>
-        <a href="https://songs.abhikism.com/#news" target="_blank" rel="noopener">All dispatches in News</a>
-      </div>
-      <div class="news-sheet" id="news-list">
-        <div class="news-row">
-          <div class="news-date">2026-12-10</div>
-          <div class="news-cat">Games</div>
-          <div><div class="news-title">Taar Kata Ektara launches as a 5-world 3D song game</div><div class="news-summary">Play free in mobile and desktop browsers with zero downloads.</div></div>
-          <a href="https://games.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">Play free</a>
-        </div>
-        <div class="news-row">
-          <div class="news-date">2026-12-08</div>
-          <div class="news-cat">Festival</div>
-          <div><div class="news-title">Chandaa: Chroma Awards Season 2 submission</div><div class="news-summary">Official music video entry directed and composed by #abhikism.</div></div>
-          <a href="https://submit.chromaawards.com/watch/01dbcbcb-86bf-4113-a6d2-917f5c691618" target="_blank" rel="noopener">Watch &amp; vote</a>
-        </div>
-        <div class="news-row">
-          <div class="news-date">2026-12-08</div>
-          <div class="news-cat">Festival</div>
-          <div><div class="news-title">RE-BIRTH (#abhikismBLACK × Little Boxes Cafe)</div><div class="news-summary">Official Food &amp; Beverage ad submission at Chroma Awards Season 2.</div></div>
-          <a href="https://submit.chromaawards.com/watch/d09fd4fa-6359-494d-bbc2-f2470ecf1b01" target="_blank" rel="noopener">Watch &amp; vote</a>
-        </div>
-        <div class="news-row">
-          <div class="news-date">2026-12-04</div>
-          <div class="news-cat">Music</div>
-          <div><div class="news-title">Er Kom Jabo Na marks 10 years</div><div class="news-summary">Ten years since December 7, 2016, featuring Shadaab Hashmi.</div></div>
-          <a href="https://songs.abhikism.com/er-kom-jabo-na" target="_blank" rel="noopener">Open track</a>
-        </div>
-      </div>
-
-      <div class="portal-bar">
+      <div class="kids-header">
         <div>
-          <h3>Owned member portal</h3>
-          <p class="portal-copy">One account saves arcade progress, leaderboard rank, certificates, and release alerts.</p>
+          <h2 class="kids-title">Sounds Like Fiction: 100 Songs for Growing Hearts</h2>
+          <p class="kids-lead">A bright storybook gallery for ages 0 to 9. One hundred acoustic songs, heirloom watercolor volumes, and bedtime poem books for families.</p>
         </div>
-        <a class="btn-primary" href="https://users.abhikism.com/" target="_blank" rel="noopener">Open member portal</a>
+        <div class="kids-cta-wrap">
+          <a class="btn-kids" href="https://slf.abhikism.com/kids/" target="_blank" rel="noopener">Visit kids room</a>
+        </div>
+      </div>
+      <a class="kids-feature" id="slf-latest-card" href="https://slf.abhikism.com/kids/soft-socks-on-the-wooden-floor/" target="_blank" rel="noopener">
+        <img id="slf-latest-img" src="/assets/slf-latest.webp" width="512" height="512" loading="lazy" alt="Soft Socks on the Wooden Floor cover artwork">
+        <div class="kids-feature-body">
+          <h3 class="kids-feature-title" id="slf-latest-title">Soft Socks on the Wooden Floor</h3>
+          <p class="kids-feature-meta" id="slf-latest-meta">Latest release, Dec 21, 2026 (Vol. 2: First Morning Light)</p>
+          <p class="kids-feature-desc" id="slf-latest-desc">Original acoustic song for ages 0 to 3, updated automatically as each new Sounds Like Fiction release goes live.</p>
+          <span class="kids-feature-link">Open latest song</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="dispatches-band" aria-label="Recent dispatches">
+    <div class="wrap">
+      <div class="sec-row">
+        <h2 class="sec-title">Dispatches &amp; portal</h2>
+        <a href="https://users.abhikism.com/" target="_blank" rel="noopener">Open Member Portal</a>
+      </div>
+      <div id="news-list">
+        <div class="news-row"><span class="news-date">2026-12-25</span><span class="news-title">Er Kom Jabo Na launches as Interactive Game</span><a href="https://songs.abhikism.com/er-kom-jabo-na/" target="_blank" rel="noopener">Preview track</a></div>
+        <div class="news-row"><span class="news-date">2026-12-10</span><span class="news-title">Taar Kata Ektara launches as a 5-world 3D song game</span><a href="https://games.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">Play free</a></div>
       </div>
     </div>
   </section>
@@ -881,7 +746,12 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <span>#abhikism: Music, Song Games, Creative Tools, and Commissioned Work</span>
-    <span><a href="/work/">Work</a> &nbsp; <a href="/tools/">Tools</a> &nbsp; <a href="https://songs.abhikism.com/" target="_blank" rel="noopener">Songs</a></span>
+    <span class="foot-links">
+      <a href="/work/">Work</a>
+      <a href="/tools/">Tools</a>
+      <a href="https://songs.abhikism.com/" target="_blank" rel="noopener">Songs</a>
+      <a href="https://slf.abhikism.com/kids/" target="_blank" rel="noopener">SLF Kids</a>
+    </span>
   </div>
 </footer>
 
@@ -947,6 +817,26 @@
     return num.toLocaleString('en-US');
   }
 
+  function localIsoDate() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function formatHumanDate(iso) {
+    if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var parts = iso.split('-');
+    var mi = Number(parts[1]) - 1;
+    var day = Number(parts[2]);
+    return (months[mi] || parts[1]) + ' ' + day + ', ' + parts[0];
+  }
+
+  function stripBengaliParens(text) {
+    return String(text || '').replace(/\s*\([^\)]*[\u0980-\u09FF][^\)]*\)/g, '').replace(/[\u0980-\u09FF]+/g, '').replace(/\s{2,}/g, ' ').trim();
+  }
+
   fetch('/assets/public_metrics.json').then(function (r) {
     if (!r.ok) throw new Error('metrics');
     return r.json();
@@ -974,98 +864,98 @@
     return r.json();
   }).then(function (data) {
     if (!data || typeof data !== 'object') return;
-    var buckets = [
-      { key: 'music', label: 'Music', fallbackUrl: 'https://songs.abhikism.com/', fallbackCta: 'Listen now', fallbackDesc: 'Original release by #abhikism across streaming platforms.' },
-      { key: 'music_videos', label: 'Music videos', fallbackUrl: '/work/#music-videos', fallbackCta: 'Watch video', fallbackDesc: 'Official music video directed and composed by #abhikism.' },
-      { key: 'song_games', label: 'Song games', fallbackUrl: 'https://games.abhikism.com/', fallbackCta: 'Play free', fallbackDesc: 'Playable 3D browser song world by #abhikism.' },
-      { key: 'tools_lab', label: 'Creative tools lab', fallbackUrl: '/tools/', fallbackCta: 'Open tools', fallbackDesc: 'Zero-signup creative browser utility by #abhikism.' }
-    ];
-    var grid = document.getElementById('spotlights-grid');
-    if (!grid) return;
-    var existingDescs = typeof grid.querySelectorAll === 'function'
-      ? Array.prototype.slice.call(grid.querySelectorAll('.spotlight-desc')).map(function (el) {
-        return (el.textContent || '').trim();
-      })
-      : [];
-    var cards = [];
-    buckets.forEach(function (b, idx) {
-      var arr = data[b.key];
-      if (!Array.isArray(arr) || !arr.length) return;
-      var item = arr[0];
-      if (!item || typeof item !== 'object') return;
-      var rawDesc = item.summary || item.subtitle || item.description || item.credits || item.highlight_reason || '';
-      var cleanDesc = typeof rawDesc === 'string' ? rawDesc.trim() : '';
-      if (!cleanDesc) cleanDesc = existingDescs[idx] || b.fallbackDesc;
-      cards.push({
-        category: b.label,
-        title: item.title || item.name || '',
-        desc: cleanDesc,
-        url: safeHref(item.url || item.play_url || item.cta_url || item.href, b.fallbackUrl),
-        cta: item.cta_label || item.label || b.fallbackCta
-      });
-    });
-    if (cards.length !== 4) return;
-    grid.textContent = '';
-    cards.forEach(function (c) {
-      var art = document.createElement('article');
-      art.className = 'spotlight-card';
-      var top = document.createElement('div');
-      var cat = document.createElement('div');
-      cat.className = 'spotlight-cat';
-      cat.textContent = c.category;
-      var h3 = document.createElement('h3');
-      h3.className = 'spotlight-title';
-      h3.textContent = c.title;
-      var p = document.createElement('p');
-      p.className = 'spotlight-desc';
-      p.textContent = c.desc;
-      top.append(cat, h3, p);
-      var a = document.createElement('a');
-      a.href = c.url;
-      if (/^https?:\/\//i.test(c.url)) {
-        a.target = '_blank';
-        a.rel = 'noopener';
+    var today = localIsoDate();
+    var chosen = null;
+    if (Array.isArray(data.slf_kids_window) && data.slf_kids_window.length) {
+      for (var i = 0; i < data.slf_kids_window.length; i++) {
+        var row = data.slf_kids_window[i];
+        if (row && typeof row.release_date === 'string' && row.release_date <= today) {
+          chosen = row;
+        }
       }
-      a.textContent = c.cta;
-      art.append(top, a);
-      grid.appendChild(art);
-    });
+    }
+    if (!chosen && data.slf_kids_latest && typeof data.slf_kids_latest === 'object' && data.slf_kids_latest.title) {
+      chosen = data.slf_kids_latest;
+    }
+    if (!chosen || !chosen.title) return;
+
+    var card = document.getElementById('slf-latest-card');
+    var img = document.getElementById('slf-latest-img');
+    var titleEl = document.getElementById('slf-latest-title');
+    var metaEl = document.getElementById('slf-latest-meta');
+    var descEl = document.getElementById('slf-latest-desc');
+
+    var defaultSlug = 'soft-socks-on-the-wooden-floor';
+    if (card) card.href = safeHref(chosen.url, 'https://slf.abhikism.com/kids/');
+    if (titleEl) titleEl.textContent = String(chosen.title);
+    if (metaEl) {
+      var metaText = 'Latest release, ' + formatHumanDate(chosen.release_date);
+      if (chosen.album_title) metaText += ' (' + chosen.album_title + ')';
+      metaEl.textContent = metaText;
+    }
+    if (descEl && chosen.age_tier) {
+      descEl.textContent = 'Original acoustic song for ages ' + String(chosen.age_tier).replace(/\s*[–—-]\s*/g, ' to ') + ', updated automatically as each new Sounds Like Fiction release goes live.';
+    }
+    if (img) {
+      img.alt = String(chosen.title) + ' cover artwork';
+      if (chosen.slug && chosen.slug !== defaultSlug && chosen.artwork_url) {
+        img.onerror = function () {
+          img.onerror = null;
+          img.src = '/assets/slf-latest.webp';
+        };
+        img.src = safeHref(chosen.artwork_url, '/assets/slf-latest.webp');
+      }
+    }
   }).catch(function () {});
 
-  fetch('/assets/news_feed.json').then(function (r) { return r.json(); }).then(function (items) {
+  fetch('/assets/news_feed.json').then(function (r) {
+    if (!r.ok) throw new Error('news');
+    return r.json();
+  }).then(function (items) {
     if (!Array.isArray(items)) return;
-    var today = new Date().toISOString().slice(0, 10);
+    var today = localIsoDate();
     var active = items.filter(function (it) {
       return it && !it.archived && (!it.expires_at || it.expires_at >= today);
-    }).slice(0, 4);
-    if (!active.length) return;
+    });
+    var hasLaunchRow = active.some(function (it) {
+      return /er kom jabo na launches/i.test(String(it.title || ''));
+    });
+    var display = [];
+    if (today <= '2026-12-25' && !hasLaunchRow) {
+      display.push({
+        date: '2026-12-25',
+        title: 'Er Kom Jabo Na launches as Interactive Game',
+        cta_label: 'Preview track',
+        cta_url: 'https://songs.abhikism.com/er-kom-jabo-na/'
+      });
+    }
+    active.slice(0, display.length ? 3 : 4).forEach(function (it) {
+      display.push({
+        date: String(it.date || ''),
+        title: stripBengaliParens(it.title || ''),
+        cta_label: String(it.cta_label || 'Open'),
+        cta_url: safeHref(it.cta_url, 'https://songs.abhikism.com/')
+      });
+    });
+    if (!display.length) return;
     var el = document.getElementById('news-list');
     if (!el) return;
     el.textContent = '';
-    active.forEach(function (it) {
+    display.forEach(function (it) {
       var row = document.createElement('div');
       row.className = 'news-row';
-      var dt = document.createElement('div');
+      var dt = document.createElement('span');
       dt.className = 'news-date';
-      dt.textContent = it.date || '';
-      var cat = document.createElement('div');
-      cat.className = 'news-cat';
-      cat.textContent = it.category || '';
-      var body = document.createElement('div');
-      var title = document.createElement('div');
+      dt.textContent = it.date;
+      var title = document.createElement('span');
       title.className = 'news-title';
-      title.textContent = it.title || '';
-      var summary = document.createElement('div');
-      summary.className = 'news-summary';
-      summary.textContent = it.summary || '';
-      body.appendChild(title);
-      body.appendChild(summary);
+      title.textContent = it.title;
       var link = document.createElement('a');
-      link.href = safeHref(it.cta_url, 'https://songs.abhikism.com/');
+      link.href = it.cta_url;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = it.cta_label || 'Open';
-      row.append(dt, cat, body, link);
+      link.textContent = it.cta_label;
+      row.append(dt, title, link);
       el.appendChild(row);
     });
   }).catch(function () {});
