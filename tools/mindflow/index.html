@@ -108,10 +108,15 @@ Whenever ANY change is made to this file, you MUST:
 - Hierarchy Fix: Dynamically boosted EditableNode's z-index to 100 during active editing so the formatting toolbar floats above all adjacent nodes.
 - Canvas Mechanics: Completely rebuilt the Zoom engine. Mouse wheel, Touch Pinch, and Zoom UI buttons now calculate the geometric offset of the pointer/center to provide true context-aware zooming without drifting.
 - Copy: Updated the onboarding tooltips to remove references to the deprecated '-' button, accurately reflecting the new toolbar-based deletion workflow.
+----------------------------------------------------------------------------------------------------
+[v3.8.0] | [22 Dec 2026] | [17:30] | [#abhikism] ->
+- 4-Way Node Addition: Replaced the single bottom '+' button with directional edge handles (Top = insert parent above, Bottom = add child below, Left/Right = add sibling beside; Root exposes Top and Bottom).
+- Root Promotion & Link Integrity: Adding a node above Root promotes a new root node while demoting the existing root with a guaranteed 7-char ID and remapping all custom links cleanly; fixed CustomLinkLines gradient coordinate forwarding (srcX/srcY/tgtX/tgtY) and subtree link cleanup on node deletion.
+- Spacing & Editing Guardrails: Expanded .css-tree clearances so edge handles have zero hover dead-zone, zero mobile overlap, and hide automatically while editing so the floating rich text toolbar stays unobstructed.
 ====================================================================================================
 */
 
-        const APP_VERSION = "v3.7.3";
+        const APP_VERSION = "v3.8.0";
         const { useState, useRef, useEffect } = React;
 
         // Start from a Blank Canvas
@@ -125,7 +130,7 @@ Whenever ANY change is made to this file, you MUST:
           links: []
         };
 
-        const generateId = () => Math.random().toString(36).substring(2, 9);
+        const generateId = () => (Math.random().toString(36) + '0000000').substring(2, 9);
 
         // Branch color palette (Green, Yellow, Blue, Cyan, Red, Pink, Orange)
         const BRANCH_COLORS = ['#10b981', '#eab308', '#3b82f6', '#06b6d4', '#ef4444', '#ec4899', '#f97316'];
@@ -547,10 +552,19 @@ Whenever ANY change is made to this file, you MUST:
           const linkingGlowStyles = (linkingSource === node.id) ? 'ring-2 ring-purple-500 shadow-[0_0_25px_rgba(168,85,247,0.6)] scale-105' : '';
           const lockedStyles = isLocked ? 'opacity-80 grayscale-[30%] bg-[#080808] border-[#1a1a1a]' : 'bg-[#0a0a0a]';
 
-          const controlsVisibility = (isRoot && isTutorialActive) ? 'opacity-100' : 'opacity-100 md:opacity-0 md:group-hover:opacity-100';
+          const controlsVisibility = (isRoot && isTutorialActive)
+            ? 'opacity-100 pointer-events-auto'
+            : 'opacity-100 pointer-events-auto md:opacity-0 md:pointer-events-none md:group-hover:opacity-100 md:group-hover:pointer-events-auto';
+
+          const plusIcon = (
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          );
 
           return (
-            <div className={`relative group flex flex-col items-center ${isEditing ? 'z-[100]' : 'z-10'}`}
+            <div className={`relative group flex flex-col items-center ${isEditing ? 'z-[100]' : (isHovered ? 'z-40' : 'z-10')}`}
                  onDragOver={handleDragOver}
                  onDragEnter={handleDragEnter}
                  onDragLeave={handleDragLeave}
@@ -777,26 +791,89 @@ Whenever ANY change is made to this file, you MUST:
                 )}
               </div>
 
-              {/* Bottom Expand/Collapse UI - Hidden when Locked */}
-              {!isLocked && (
-                  <div data-html2canvas-ignore="true" className={`${controlsVisibility} absolute -bottom-10 left-1/2 -translate-x-1/2 flex space-x-1 transition-opacity z-30 pointer-events-auto bg-[#111] p-1 rounded-full border border-[#333] shadow-xl`}>
+              {/* 4-Way Edge Handles - Hidden when Locked or Editing (prevents collision with toolbar) */}
+              {!isLocked && !isEditing && (
+                  <React.Fragment>
+                    {/* Top Handle: Insert Parent Above */}
                     <button
-                      onClick={(e) => { e.stopPropagation(); onAdd(node.id); }}
-                      className="w-7 h-7 rounded-full bg-[#222] text-gray-300 flex items-center justify-center text-sm hover:bg-[#333] hover:text-white transition-colors"
-                      title="Add Child"
+                      data-html2canvas-ignore="true"
+                      data-add-dir="above"
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={(e) => { e.stopPropagation(); onAdd(node.id, 'above'); }}
+                      className={`${controlsVisibility} absolute -top-4 left-1/2 -translate-x-1/2 z-30 w-6 h-6 rounded-full bg-[#111] border border-[#333] text-gray-300 hover:bg-[#222] hover:text-white hover:border-[#555] hover:scale-110 shadow-lg flex items-center justify-center transition-[transform,color,background-color,border-color,opacity] duration-150`}
+                      title={isRoot ? "Add Parent Above" : "Add Node Above"}
+                      aria-label={isRoot ? "Add parent node above" : "Add node above"}
                     >
-                      +
+                      {plusIcon}
                     </button>
-                    {hasChildren && (
+
+                    {/* Left Handle: Add Sibling Left (non-root only) */}
+                    {!isRoot && (
                       <button
-                        onClick={(e) => { e.stopPropagation(); onToggleCollapse(node.id); }}
-                        className={`w-7 h-7 rounded-full flex items-center justify-center text-sm transition-colors ${node.isCollapsed ? 'bg-amber-900/50 text-amber-400 hover:bg-amber-900' : 'bg-[#222] text-gray-300 hover:bg-[#333] hover:text-white'}`}
-                        title={node.isCollapsed ? "Expand Branches" : "Collapse Branches"}
+                        data-html2canvas-ignore="true"
+                        data-add-dir="left"
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); onAdd(node.id, 'left'); }}
+                        className={`${controlsVisibility} absolute -left-4 top-1/2 -translate-y-1/2 z-30 w-6 h-6 rounded-full bg-[#111] border border-[#333] text-gray-300 hover:bg-[#222] hover:text-white hover:border-[#555] hover:scale-110 shadow-lg flex items-center justify-center transition-[transform,color,background-color,border-color,opacity] duration-150`}
+                        title="Add Sibling Left"
+                        aria-label="Add sibling node left"
                       >
-                        {node.isCollapsed ? '↓' : '↑'}
+                        {plusIcon}
                       </button>
                     )}
-                  </div>
+
+                    {/* Right Handle: Add Sibling Right (non-root only) */}
+                    {!isRoot && (
+                      <button
+                        data-html2canvas-ignore="true"
+                        data-add-dir="right"
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); onAdd(node.id, 'right'); }}
+                        className={`${controlsVisibility} absolute -right-4 top-1/2 -translate-y-1/2 z-30 w-6 h-6 rounded-full bg-[#111] border border-[#333] text-gray-300 hover:bg-[#222] hover:text-white hover:border-[#555] hover:scale-110 shadow-lg flex items-center justify-center transition-[transform,color,background-color,border-color,opacity] duration-150`}
+                        title="Add Sibling Right"
+                        aria-label="Add sibling node right"
+                      >
+                        {plusIcon}
+                      </button>
+                    )}
+
+                    {/* Bottom Handle: Add Child Below (+ Collapse toggle when node has children) */}
+                    {!hasChildren ? (
+                      <button
+                        data-html2canvas-ignore="true"
+                        data-add-dir="below"
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); onAdd(node.id, 'below'); }}
+                        className={`${controlsVisibility} absolute -bottom-4 left-1/2 -translate-x-1/2 z-30 w-6 h-6 rounded-full bg-[#111] border border-[#333] text-gray-300 hover:bg-[#222] hover:text-white hover:border-[#555] hover:scale-110 shadow-lg flex items-center justify-center transition-[transform,color,background-color,border-color,opacity] duration-150`}
+                        title="Add Child Below"
+                        aria-label="Add child node below"
+                      >
+                        {plusIcon}
+                      </button>
+                    ) : (
+                      <div data-html2canvas-ignore="true" className={`${controlsVisibility} absolute -bottom-4 left-1/2 -translate-x-1/2 flex items-center space-x-0.5 z-30 bg-[#111] p-0.5 rounded-full border border-[#333] shadow-lg transition-[transform,color,background-color,border-color,opacity] duration-150`}>
+                        <button
+                          data-add-dir="below"
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => { e.stopPropagation(); onAdd(node.id, 'below'); }}
+                          className="w-6 h-6 rounded-full bg-[#1a1a1a] text-gray-300 flex items-center justify-center hover:bg-[#2a2a2a] hover:text-white transition-[transform,color,background-color,border-color,opacity] duration-150"
+                          title="Add Child Below"
+                          aria-label="Add child node below"
+                        >
+                          {plusIcon}
+                        </button>
+                        <button
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => { e.stopPropagation(); onToggleCollapse(node.id); }}
+                          className={`w-6 h-6 rounded-full flex items-center justify-center text-xs transition-[transform,color,background-color,border-color,opacity] duration-150 ${node.isCollapsed ? 'bg-amber-900/50 text-amber-400 hover:bg-amber-900' : 'bg-[#1a1a1a] text-gray-300 hover:bg-[#2a2a2a] hover:text-white'}`}
+                          title={node.isCollapsed ? "Expand Branches" : "Collapse Branches"}
+                          aria-label={node.isCollapsed ? "Expand branches" : "Collapse branches"}
+                        >
+                          {node.isCollapsed ? '↓' : '↑'}
+                        </button>
+                      </div>
+                    )}
+                  </React.Fragment>
               )}
             </div>
           );
@@ -983,7 +1060,7 @@ Whenever ANY change is made to this file, you MUST:
                             }
                         }
 
-                        return { ...link, srcColor, tgtColor, pathD, midX, midY };
+                        return { ...link, srcX, srcY, tgtX, tgtY, srcColor, tgtColor, pathD, midX, midY };
                     }).filter(Boolean);
 
                     setPositions(newPos);
@@ -1423,12 +1500,54 @@ Whenever ANY change is made to this file, you MUST:
             });
           };
 
-          const addNode = (parentId) => {
-            const newNode = { id: generateId(), text: 'New Node', isCollapsed: false, isLocked: false, images: [] };
+          const addNode = (targetId, direction = 'below') => {
+            if (direction === 'above' && targetId === 'root') {
+              const demotedId = generateId();
+              if (linkingSource === 'root') setLinkingSource(demotedId);
+              commitData(prevData => {
+                const { links: existingLinks = [], ...oldRootProps } = prevData;
+                const demotedOldRoot = { ...oldRootProps, id: demotedId };
+                const remappedLinks = existingLinks.map(l => ({
+                  ...l,
+                  source: l.source === 'root' ? demotedId : l.source,
+                  target: l.target === 'root' ? demotedId : l.target
+                }));
+                return {
+                  id: 'root',
+                  text: 'New Node',
+                  isCollapsed: false,
+                  isLocked: false,
+                  images: [],
+                  children: [demotedOldRoot],
+                  links: remappedLinks
+                };
+              });
+              return;
+            }
+            if ((direction === 'left' || direction === 'right') && targetId === 'root') return;
+
+            const newNode = { id: generateId(), text: 'New Node', isCollapsed: false, isLocked: false, images: [], children: [] };
             commitData(prevData => {
               const addNodeToTree = (node) => {
-                if (node.id === parentId) return { ...node, isCollapsed: false, children: [newNode, ...(node.children || [])] };
-                if (node.children) return { ...node, children: node.children.map(addNodeToTree) };
+                if (direction === 'below') {
+                  if (node.id === targetId) return { ...node, isCollapsed: false, children: [...(node.children || []), newNode] };
+                  if (node.children) return { ...node, children: node.children.map(addNodeToTree) };
+                  return node;
+                }
+                if (node.children) {
+                  const targetIndex = node.children.findIndex(c => c.id === targetId);
+                  if (targetIndex > -1) {
+                    const newChildren = [...node.children];
+                    if (direction === 'above') {
+                      newChildren[targetIndex] = { ...newNode, children: [newChildren[targetIndex]] };
+                    } else {
+                      const insertIndex = direction === 'left' ? targetIndex : targetIndex + 1;
+                      newChildren.splice(insertIndex, 0, newNode);
+                    }
+                    return { ...node, children: newChildren };
+                  }
+                  return { ...node, children: node.children.map(addNodeToTree) };
+                }
                 return node;
               };
               return addNodeToTree(prevData);
@@ -1437,16 +1556,24 @@ Whenever ANY change is made to this file, you MUST:
 
           const removeNode = (idToRemove) => {
             commitData(prevData => {
-              const newLinks = (prevData.links || []).filter(l => l.source !== idToRemove && l.target !== idToRemove);
+              const removedIds = new Set();
+              const collectIds = (n) => {
+                removedIds.add(n.id);
+                if (n.children) n.children.forEach(collectIds);
+              };
               const removeNodeFromTree = (node) => {
                 if (node.children) {
-                  const filteredChildren = node.children.filter(c => c.id !== idToRemove);
-                  return { ...node, children: filteredChildren.map(removeNodeFromTree) };
+                  const keptChildren = [];
+                  for (const child of node.children) {
+                    if (child.id === idToRemove) collectIds(child);
+                    else keptChildren.push(removeNodeFromTree(child));
+                  }
+                  return { ...node, children: keptChildren };
                 }
                 return node;
               };
               const updatedTree = removeNodeFromTree(prevData);
-              updatedTree.links = newLinks;
+              updatedTree.links = (prevData.links || []).filter(l => !removedIds.has(l.source) && !removedIds.has(l.target));
               return updatedTree;
             });
           };
@@ -1688,9 +1815,9 @@ Whenever ANY change is made to this file, you MUST:
                      style={{ fontFamily: "'Inter', system-ui, -apple-system, sans-serif" }}>
                   
                   <style dangerouslySetInnerHTML={{__html: `
-                    .css-tree ul { padding-top: 36px; position: relative; display: flex; justify-content: center; align-items: flex-start; padding-left: 0; margin: 0; transition: all 0.3s; }
-                    .css-tree li { display: flex; flex-direction: column; align-items: center; text-align: center; list-style-type: none; position: relative; padding: 36px 16px 0 16px; transition: all 0.3s; }
-                    .css-tree li::before, .css-tree li::after { content: ''; position: absolute; top: 0; width: 50%; height: 38px; border-top: 2px solid var(--line-color); z-index: 0; transition: border-color 0.3s; }
+                    .css-tree ul { padding-top: 48px; position: relative; display: flex; justify-content: center; align-items: flex-start; padding-left: 0; margin: 0; transition: all 0.3s; }
+                    .css-tree li { display: flex; flex-direction: column; align-items: center; text-align: center; list-style-type: none; position: relative; padding: 40px 26px 0 26px; transition: all 0.3s; }
+                    .css-tree li::before, .css-tree li::after { content: ''; position: absolute; top: 0; width: 50%; height: 42px; border-top: 2px solid var(--line-color); z-index: 0; transition: border-color 0.3s; }
                     .css-tree li::before { right: 50%; }
                     .css-tree li::after { left: 50%; border-left: 2px solid var(--line-color); border-top-left-radius: 16px; }
                     .css-tree li:last-child::before { right: auto; left: 0; width: calc(50% + 2px); border-right: 2px solid var(--line-color); border-top-right-radius: 16px; }
@@ -1698,7 +1825,7 @@ Whenever ANY change is made to this file, you MUST:
                     .css-tree li:only-child { padding-top: 0; }
                     .css-tree li:first-child::before, .css-tree li:last-child::after { display: none; }
                     .css-tree li:first-child::after { left: 50%; border-top-left-radius: 16px; }
-                    .css-tree ul ul::before { content: ''; position: absolute; top: -2px; left: 50%; border-left: 2px solid var(--line-color); width: 0; height: 40px; z-index: 0; transition: border-color 0.3s; }
+                    .css-tree ul ul::before { content: ''; position: absolute; top: -2px; left: 50%; border-left: 2px solid var(--line-color); width: 0; height: 52px; z-index: 0; transition: border-color 0.3s; }
                     .exporting, .exporting * { transition: none !important; animation: none !important; }
                     @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
                     .animate-fadeIn { animation: fadeIn 0.2s ease-out forwards; }
@@ -1770,7 +1897,7 @@ Whenever ANY change is made to this file, you MUST:
                             <p className="text-sm font-semibold mb-3 text-white tracking-wide">✨ Architecture Core</p>
                             <ul className="text-xs space-y-2 opacity-80 text-left list-disc pl-4 inline-block tracking-wide">
                                 <li><strong>Click a node</strong> to edit text, format, or delete (🗑️).</li>
-                                <li><strong>Use (+)</strong> to branch out and add children.</li>
+                                <li><strong>Use (+) on any side</strong> to add nodes above, below, left, or right.</li>
                                 <li><strong>Drag & Drop</strong> to restructure nodes.</li>
                                 <li className="text-purple-400/90 list-none font-medium ml-[-1rem] mt-2">🔗 <strong>Cmd/Ctrl + Click</strong> two nodes to link them.</li>
                                 <li className="pt-2 text-amber-400/90 list-none font-medium ml-[-1rem]">⛶ Enter <strong>Canvas Mode</strong> to pan & zoom infinitely.</li>
@@ -1791,6 +1918,7 @@ Whenever ANY change is made to this file, you MUST:
                           <div className="mt-4 animate-fadeIn">
                             <ul className="space-y-2 text-xs text-gray-400 mb-4 tracking-wide">
                               <li className="flex items-center"><span className="text-gray-500 mr-2">✏️</span> Tap/Click to edit text & view formatting toolbar</li>
+                              <li className="flex items-center"><span className="text-gray-500 mr-2">➕</span> Hover a node to add above, below, left, or right</li>
                               <li className="flex items-start"><span className="text-gray-500 mr-2 mt-0.5">🖐️</span> <span><strong>Drag & Drop</strong> to restructure:<br/>Center = Child, Edge = Reorder</span></li>
                               <li className="flex items-center"><span className="text-gray-500 mr-2">🔒</span> Lock nodes to prevent accidental edits or drags</li>
                               <li className="flex items-center"><span className="text-gray-500 mr-2">🔗</span> <strong>Cmd/Ctrl + Click</strong> two nodes to custom link</li>
