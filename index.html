@@ -548,7 +548,7 @@
   <section class="edition-well" aria-label="Studio reach metrics">
     <div class="wrap figures-grid">
       <a class="fig fig-link" href="https://games.abhikism.com/" target="_blank" rel="noopener">
-        <div class="fig-val" id="metric-live-games">2</div>
+        <div class="fig-val" id="metric-live-games">3</div>
         <div class="fig-lab" id="label-live-games">Live 3D Game Worlds in the Arcade</div>
       </a>
       <a class="fig fig-link" href="https://songs.abhikism.com/" target="_blank" rel="noopener">
@@ -678,12 +678,12 @@
           </div>
         </a>
 
-        <a class="arcade-card is-launch" href="https://songs.abhikism.com/er-kom-jabo-na/" target="_blank" rel="noopener">
-          <img class="arcade-art" src="/assets/artworks/er-kom-jabo-na.jpg" width="800" height="800" loading="lazy" alt="Er Kom Jabo Na upcoming game artwork">
+        <a class="arcade-card" href="https://games.abhikism.com/er-kom-jabo-na/" target="_blank" rel="noopener">
+          <img class="arcade-art" src="/assets/artworks/er-kom-jabo-na.jpg" width="800" height="800" loading="lazy" alt="Er Kom Jabo Na interactive 3D song game artwork">
           <div class="arcade-body">
             <h3 class="arcade-title">Er Kom Jabo Na</h3>
-            <p class="arcade-copy">Five-layer sonic ascent from under earth to hyperspace. Launching 25 Dec.</p>
-            <div class="arcade-action">Launching 25 Dec</div>
+            <p class="arcade-copy">Five-realm 3D acoustic ascent dissolving Bengali lyrics from Under Earth to hyperspace.</p>
+            <div class="arcade-action">Press start</div>
           </div>
         </a>
       </div>
@@ -736,7 +736,7 @@
         <a href="https://users.abhikism.com/" target="_blank" rel="noopener">Open Member Portal</a>
       </div>
       <div id="news-list">
-        <div class="news-row"><span class="news-date">2026-12-25</span><span class="news-title">Er Kom Jabo Na launches as Interactive Game</span><a href="https://songs.abhikism.com/er-kom-jabo-na/" target="_blank" rel="noopener">Preview track</a></div>
+        <div class="news-row"><span class="news-date">2026-12-25</span><span class="news-title">Er Kom Jabo Na launches as Interactive Game</span><a href="https://games.abhikism.com/er-kom-jabo-na/" target="_blank" rel="noopener">Play free</a></div>
         <div class="news-row"><span class="news-date">2026-12-10</span><span class="news-title">Taar Kata Ektara launches as a 5-world 3D song game</span><a href="https://games.abhikism.com/taar-kata-ektara/" target="_blank" rel="noopener">Play free</a></div>
       </div>
     </div>
@@ -921,12 +921,12 @@
       return /er kom jabo na launches/i.test(String(it.title || ''));
     });
     var display = [];
-    if (today <= '2026-12-25' && !hasLaunchRow) {
+    if (today <= '2027-01-24' && !hasLaunchRow) {
       display.push({
         date: '2026-12-25',
         title: 'Er Kom Jabo Na launches as Interactive Game',
-        cta_label: 'Preview track',
-        cta_url: 'https://songs.abhikism.com/er-kom-jabo-na/'
+        cta_label: 'Play free',
+        cta_url: 'https://games.abhikism.com/er-kom-jabo-na/'
       });
     }
     active.slice(0, display.length ? 3 : 4).forEach(function (it) {
