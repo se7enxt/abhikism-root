@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T18:25:56Z",
+  "updated_at": "2026-12-25T12:29:20Z",
   "music": [
     {
       "slug": "chandaa",
@@ -122,6 +122,14 @@
     }
   ],
   "song_games": [
+    {
+      "game_id": "er-kom-jabo-na",
+      "title": "Er Kom Jabo Na: Five Realms of Sound",
+      "song_title": "Er Kom Jabo Na",
+      "version": "v1.0.0",
+      "play_url": "https://games.abhikism.com/er-kom-jabo-na/",
+      "song_url": "https://songs.abhikism.com/er-kom-jabo-na/"
+    },
     {
       "game_id": "daakbaksher-gaan",
       "title": "DaakBaksher Gaan: Letters in the Wind",

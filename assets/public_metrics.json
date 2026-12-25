@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T18:25:56Z",
+  "updated_at": "2026-12-25T12:29:20Z",
   "metrics": {
-    "live_game_worlds": 2,
+    "live_game_worlds": 3,
     "total_views": 3597523,
     "total_likes_favourites": 8494,
     "countries_reached": 222
