@@ -17,15 +17,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- React & ReactDOM (UMD versions for browser) -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script crossorigin="anonymous" integrity="sha384-tMH8h3BGESGckSAVGZ82T9n90ztNXxvdwvdM6UoR56cYcf+0iGXBliJ29D+wZ/x8" src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
+    <script crossorigin="anonymous" integrity="sha384-bm7MnzvK++ykSwVJ2tynSE5TRdN+xL418osEVF2DE/L/gfWHj91J2Sphe582B1Bh" src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
     
     <!-- Babel standalone to transpile JSX in the browser -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script crossorigin="anonymous" integrity="sha384-sw98ksifz4z7bpf5bssQYm0RlqkUsNXcYh7KqhO3+SIrvf3+mf0kQRNxaCWcgzjG" src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
 
     <!-- Export Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script crossorigin="anonymous" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script crossorigin="anonymous" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
         /* Disable native scrolling entirely for virtual camera */
@@ -113,10 +113,14 @@ Whenever ANY change is made to this file, you MUST:
 - 4-Way Node Addition: Replaced the single bottom '+' button with directional edge handles (Top = insert parent above, Bottom = add child below, Left/Right = add sibling beside; Root exposes Top and Bottom).
 - Root Promotion & Link Integrity: Adding a node above Root promotes a new root node while demoting the existing root with a guaranteed 7-char ID and remapping all custom links cleanly; fixed CustomLinkLines gradient coordinate forwarding (srcX/srcY/tgtX/tgtY) and subtree link cleanup on node deletion.
 - Spacing & Editing Guardrails: Expanded .css-tree clearances so edge handles have zero hover dead-zone, zero mobile overlap, and hide automatically while editing so the floating rich text toolbar stays unobstructed.
+----------------------------------------------------------------------------------------------------
+[v3.8.1] | [26 Dec 2026] | [01:40] | [#abhikism] ->
+- Security Hardening: Pinned React, ReactDOM, Babel, html2canvas, and jsPDF with sha384 Subresource Integrity.
+- XSS & URL Sanitization: Added allowlist HTML/CSS sanitizer (sanitizeMindFlowHtml) and strict http/https URL + raster data-URI checks across blur auto-linking, createLink, window.open (with noopener,noreferrer), node rendering, and .board import.
 ====================================================================================================
 */
 
-        const APP_VERSION = "v3.8.0";
+        const APP_VERSION = "v3.8.1";
         const { useState, useRef, useEffect } = React;
 
         // Start from a Blank Canvas
@@ -131,6 +135,122 @@ Whenever ANY change is made to this file, you MUST:
         };
 
         const generateId = () => (Math.random().toString(36) + '0000000').substring(2, 9);
+
+        const isSafeMindFlowUrl = (raw) => {
+          if (typeof raw !== 'string') return null;
+          const trimmed = raw.trim();
+          if (!trimmed) return null;
+          try {
+            const parsed = new URL(trimmed);
+            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+              return parsed.href;
+            }
+          } catch (err) {}
+          return null;
+        };
+
+        const isSafeMindFlowImageUrl = (raw) => {
+          if (typeof raw !== 'string') return false;
+          const trimmed = raw.trim();
+          if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(trimmed)) return true;
+          return Boolean(isSafeMindFlowUrl(trimmed));
+        };
+
+        const MINDFLOW_ALLOWED_TAGS = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'BR', 'DIV', 'P', 'SPAN', 'FONT', 'UL', 'OL', 'LI', 'A']);
+        const MINDFLOW_ALLOWED_STYLE_PROPS = new Set(['color', 'background-color', 'font-family', 'font-size', 'font-weight', 'font-style', 'text-decoration', 'text-align']);
+        const MINDFLOW_DROP_SUBTREE_TAGS = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH']);
+
+        const sanitizeMindFlowStyle = (rawStyle) => {
+          if (typeof rawStyle !== 'string') return '';
+          const cleanDecls = [];
+          rawStyle.split(';').forEach((part) => {
+            const idx = part.indexOf(':');
+            if (idx === -1) return;
+            const prop = part.slice(0, idx).trim().toLowerCase();
+            const val = part.slice(idx + 1).trim();
+            if (!MINDFLOW_ALLOWED_STYLE_PROPS.has(prop)) return;
+            if (!val || /url\s*\(|expression\s*\(|@import|javascript:|data:/i.test(val)) return;
+            cleanDecls.push(`${prop}: ${val}`);
+          });
+          return cleanDecls.join('; ');
+        };
+
+        const sanitizeMindFlowHtml = (dirtyHtml) => {
+          const input = String(dirtyHtml || '');
+          if (!input) return '';
+          const doc = new DOMParser().parseFromString(input, 'text/html');
+          const outDoc = document.implementation.createHTMLDocument('');
+          const sanitizeNode = (srcNode) => {
+            if (srcNode.nodeType === Node.TEXT_NODE) {
+              return outDoc.createTextNode(srcNode.nodeValue || '');
+            }
+            if (srcNode.nodeType !== Node.ELEMENT_NODE) return null;
+            const tag = srcNode.tagName.toUpperCase();
+            if (!MINDFLOW_ALLOWED_TAGS.has(tag)) {
+              if (MINDFLOW_DROP_SUBTREE_TAGS.has(tag)) return null;
+              const frag = outDoc.createDocumentFragment();
+              Array.from(srcNode.childNodes).forEach((child) => {
+                const cleanChild = sanitizeNode(child);
+                if (cleanChild) frag.appendChild(cleanChild);
+              });
+              return frag;
+            }
+            if (tag === 'A') {
+              const safeHref = isSafeMindFlowUrl(srcNode.getAttribute('href') || '');
+              if (!safeHref) {
+                const frag = outDoc.createDocumentFragment();
+                Array.from(srcNode.childNodes).forEach((child) => {
+                  const cleanChild = sanitizeNode(child);
+                  if (cleanChild) frag.appendChild(cleanChild);
+                });
+                return frag;
+              }
+              const aEl = outDoc.createElement('a');
+              aEl.setAttribute('href', safeHref);
+              aEl.setAttribute('target', '_blank');
+              aEl.setAttribute('rel', 'noopener noreferrer');
+              const cls = (srcNode.getAttribute('class') || '').split(/\s+/).filter((t) => /^[a-z0-9\-:_/\[\]#]+$/i.test(t)).join(' ');
+              if (cls) aEl.setAttribute('class', cls);
+              const safeStyle = sanitizeMindFlowStyle(srcNode.getAttribute('style') || '');
+              if (safeStyle) aEl.setAttribute('style', safeStyle);
+              Array.from(srcNode.childNodes).forEach((child) => {
+                const cleanChild = sanitizeNode(child);
+                if (cleanChild) aEl.appendChild(cleanChild);
+              });
+              return aEl;
+            }
+            const cleanEl = outDoc.createElement(tag.toLowerCase());
+            const rawClass = srcNode.getAttribute('class') || '';
+            if (rawClass) {
+              const safeCls = rawClass.split(/\s+/).filter((t) => /^[a-z0-9\-:_/\[\]#]+$/i.test(t)).join(' ');
+              if (safeCls) cleanEl.setAttribute('class', safeCls);
+            }
+            const rawStyle = srcNode.getAttribute('style') || '';
+            if (rawStyle) {
+              const safeStyle = sanitizeMindFlowStyle(rawStyle);
+              if (safeStyle) cleanEl.setAttribute('style', safeStyle);
+            }
+            if (tag === 'FONT') {
+              const color = (srcNode.getAttribute('color') || '').trim();
+              if (/^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(color)) cleanEl.setAttribute('color', color);
+              const face = (srcNode.getAttribute('face') || '').trim();
+              if (/^[a-z0-9,\s\-]+$/i.test(face)) cleanEl.setAttribute('face', face);
+              const size = (srcNode.getAttribute('size') || '').trim();
+              if (/^[1-7]$/.test(size)) cleanEl.setAttribute('size', size);
+            }
+            Array.from(srcNode.childNodes).forEach((child) => {
+              const cleanChild = sanitizeNode(child);
+              if (cleanChild) cleanEl.appendChild(cleanChild);
+            });
+            return cleanEl;
+          };
+          const wrapper = outDoc.createElement('div');
+          Array.from(doc.body.childNodes).forEach((child) => {
+            const cleanChild = sanitizeNode(child);
+            if (cleanChild) wrapper.appendChild(cleanChild);
+          });
+          return wrapper.innerHTML;
+        };
 
         // Branch color palette (Green, Yellow, Blue, Cyan, Red, Pink, Orange)
         const BRANCH_COLORS = ['#10b981', '#eab308', '#3b82f6', '#06b6d4', '#ef4444', '#ec4899', '#f97316'];
@@ -280,18 +400,39 @@ Whenever ANY change is made to this file, you MUST:
                 textNodes.forEach(textNode => {
                   if (textNode.parentNode && textNode.parentNode.nodeName === 'A') return;
                   
-                  const text = textNode.nodeValue;
-                  if (urlRegex.test(text)) {
-                    const span = document.createElement('span');
-                    span.innerHTML = text.replace(urlRegex, (match) => {
-                      const href = match.startsWith('www.') ? 'https://' + match : match;
-                      return `<a href="${href}" target="_blank" class="text-blue-400 hover:text-blue-300 underline pointer-events-auto cursor-pointer">${match}</a>`;
-                    });
-                    textNode.parentNode.replaceChild(span, textNode);
+                  const text = textNode.nodeValue || '';
+                  urlRegex.lastIndex = 0;
+                  let match;
+                  let lastIndex = 0;
+                  let hasLink = false;
+                  const frag = document.createDocumentFragment();
+                  while ((match = urlRegex.exec(text)) !== null) {
+                    const rawMatch = match[0];
+                    const candidate = rawMatch.toLowerCase().startsWith('www.') ? 'https://' + rawMatch : rawMatch;
+                    const safeHref = isSafeMindFlowUrl(candidate);
+                    if (!safeHref) continue;
+                    hasLink = true;
+                    if (match.index > lastIndex) {
+                      frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+                    }
+                    const aEl = document.createElement('a');
+                    aEl.href = safeHref;
+                    aEl.target = '_blank';
+                    aEl.rel = 'noopener noreferrer';
+                    aEl.className = 'text-blue-400 hover:text-blue-300 underline pointer-events-auto cursor-pointer';
+                    aEl.textContent = rawMatch;
+                    frag.appendChild(aEl);
+                    lastIndex = match.index + rawMatch.length;
+                  }
+                  if (hasLink) {
+                    if (lastIndex < text.length) {
+                      frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+                    }
+                    textNode.parentNode.replaceChild(frag, textNode);
                   }
                 });
 
-                const finalHtml = tempDiv.innerHTML;
+                const finalHtml = sanitizeMindFlowHtml(tempDiv.innerHTML);
                 if (finalHtml !== node.text) {
                   onUpdate(node.id, finalHtml || ' ');
                 }
@@ -371,8 +512,12 @@ Whenever ANY change is made to this file, you MUST:
             if (command === 'createLink') {
                 const url = window.prompt('Enter link URL (e.g., https://example.com):');
                 if (url) {
-                    const formattedUrl = url.startsWith('http') ? url : `https://${url}`;
-                    document.execCommand(command, false, formattedUrl);
+                    const trimmedUrl = url.trim();
+                    const formattedUrl = /^https?:\/\//i.test(trimmedUrl) ? trimmedUrl : `https://${trimmedUrl}`;
+                    const safeUrl = isSafeMindFlowUrl(formattedUrl);
+                    if (safeUrl) {
+                        document.execCommand(command, false, safeUrl);
+                    }
                 }
             } else {
                 document.execCommand(command, false, value);
@@ -388,7 +533,8 @@ Whenever ANY change is made to this file, you MUST:
           const handleDoubleClick = (e) => {
             const targetLink = e.target.closest('a');
             if (targetLink && targetLink.href) {
-              window.open(targetLink.href, '_blank');
+              const safeHref = isSafeMindFlowUrl(targetLink.href);
+              if (safeHref) window.open(safeHref, '_blank', 'noopener,noreferrer');
               return;
             }
 
@@ -397,9 +543,11 @@ Whenever ANY change is made to this file, you MUST:
             const wwwPattern = /^www\.[^\s]+$/i;
 
             if (urlPattern.test(selection)) {
-              window.open(selection, '_blank');
+              const safeHref = isSafeMindFlowUrl(selection);
+              if (safeHref) window.open(safeHref, '_blank', 'noopener,noreferrer');
             } else if (wwwPattern.test(selection)) {
-              window.open('https://' + selection, '_blank');
+              const safeHref = isSafeMindFlowUrl('https://' + selection);
+              if (safeHref) window.open(safeHref, '_blank', 'noopener,noreferrer');
             }
           };
 
@@ -723,7 +871,7 @@ Whenever ANY change is made to this file, you MUST:
                   onPaste={handlePaste}
                   className={`node-text-container outline-none w-full text-center font-medium leading-tight text-sm tracking-wide ${isEditing && !isLocked ? 'cursor-text text-white' : 'pointer-events-none'}`}
                   style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}
-                  dangerouslySetInnerHTML={{ __html: node.text }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeMindFlowHtml(node.text) }}
                 />
 
                 {/* Ephemeral Image Thumbnails Array */}
@@ -1765,15 +1913,20 @@ Whenever ANY change is made to this file, you MUST:
 
           const migrateLegacyData = (treeNode) => {
               const upgradedNode = { ...treeNode };
+              upgradedNode.text = sanitizeMindFlowHtml(upgradedNode.text);
               if (upgradedNode.id === 'root' && !upgradedNode.links) upgradedNode.links = [];
               if (upgradedNode.isLocked === undefined) upgradedNode.isLocked = false;
               if (upgradedNode.previewImage) {
                   upgradedNode.images = upgradedNode.images || [];
-                  upgradedNode.images.push({ id: generateId(), url: upgradedNode.previewImage, width: upgradedNode.previewWidth || 150 });
+                  if (isSafeMindFlowImageUrl(upgradedNode.previewImage)) {
+                      upgradedNode.images.push({ id: generateId(), url: upgradedNode.previewImage, width: upgradedNode.previewWidth || 150 });
+                  }
                   delete upgradedNode.previewImage;
                   delete upgradedNode.previewWidth;
               }
-              if (!upgradedNode.images) upgradedNode.images = [];
+              upgradedNode.images = Array.isArray(upgradedNode.images)
+                  ? upgradedNode.images.filter(img => img && isSafeMindFlowImageUrl(img.url))
+                  : [];
               if (upgradedNode.children) upgradedNode.children = upgradedNode.children.map(migrateLegacyData);
               return upgradedNode;
           };
