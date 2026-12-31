@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T12:29:20Z",
+  "updated_at": "2026-12-31T07:36:27Z",
   "music": [
     {
       "slug": "chandaa",
@@ -43,6 +43,16 @@
       "artwork_url": "https://songs.abhikism.com/assets/artworks/er-kom-jabo-na.webp"
     },
     {
+      "slug": "dukkhobilaashita",
+      "title": "Dukkhobilaashita",
+      "release_date": "2014-12-29",
+      "language": "Bengali",
+      "credits": "Vocals: #abhikism • Written & Composed by #abhikism",
+      "highlight_reason": "12-Year Anniversary",
+      "url": "https://songs.abhikism.com/dukkhobilaashita",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/dukkhobilaashita.webp"
+    },
+    {
       "slug": "exit-plan",
       "title": "Exit Plan",
       "release_date": "2025-06-21",
@@ -51,16 +61,6 @@
       "highlight_reason": "Release",
       "url": "https://songs.abhikism.com/exit-plan",
       "artwork_url": "https://songs.abhikism.com/assets/artworks/exit-plan.webp"
-    },
-    {
-      "slug": "surrender",
-      "title": "Surrender",
-      "release_date": "2025-06-21",
-      "language": "",
-      "credits": "Composed & Produced by #abhikism (Instrumental)",
-      "highlight_reason": "Release",
-      "url": "https://songs.abhikism.com/surrender",
-      "artwork_url": "https://songs.abhikism.com/assets/artworks/surrender.webp"
     }
   ],
   "music_videos": [
@@ -125,6 +125,7 @@
     {
       "game_id": "er-kom-jabo-na",
       "title": "Er Kom Jabo Na: Five Realms of Sound",
+      "title_bn": "এর কম যাব না — শব্দের পাঁচ জগৎ",
       "song_title": "Er Kom Jabo Na",
       "version": "v1.0.0",
       "play_url": "https://games.abhikism.com/er-kom-jabo-na/",
@@ -177,105 +178,15 @@
     }
   ],
   "slf_kids_latest": {
-    "title": "Soft Socks on the Wooden Floor",
-    "slug": "soft-socks-on-the-wooden-floor",
-    "release_date": "2026-12-21",
-    "album_title": "Vol. 2: First Morning Light",
+    "title": "Bramble's Cozy Honey Nap",
+    "slug": "brambles-cozy-honey-nap",
+    "release_date": "2026-12-31",
+    "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
     "age_tier": "0-3",
-    "url": "https://slf.abhikism.com/kids/soft-socks-on-the-wooden-floor/",
-    "artwork_url": "https://slf.abhikism.com/assets/art/soft-socks-on-the-wooden-floor.webp"
+    "url": "https://slf.abhikism.com/kids/brambles-cozy-honey-nap/",
+    "artwork_url": "https://slf.abhikism.com/assets/art/brambles-cozy-honey-nap.webp"
   },
   "slf_kids_window": [
-    {
-      "title": "Soft Socks on the Wooden Floor",
-      "slug": "soft-socks-on-the-wooden-floor",
-      "release_date": "2026-12-21",
-      "album_title": "Vol. 2: First Morning Light",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/soft-socks-on-the-wooden-floor/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/soft-socks-on-the-wooden-floor.webp"
-    },
-    {
-      "title": "Clouds Are Boats Across the Blue",
-      "slug": "clouds-are-boats-across-the-blue",
-      "release_date": "2026-12-22",
-      "album_title": "Vol. 2: First Morning Light",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/clouds-are-boats-across-the-blue/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/clouds-are-boats-across-the-blue.webp"
-    },
-    {
-      "title": "Peekaboo, Gentle World",
-      "slug": "peekaboo-gentle-world",
-      "release_date": "2026-12-23",
-      "album_title": "Vol. 2: First Morning Light",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/peekaboo-gentle-world/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/peekaboo-gentle-world.webp"
-    },
-    {
-      "title": "Morning Hug, Ready to Go",
-      "slug": "morning-hug-ready-to-go",
-      "release_date": "2026-12-24",
-      "album_title": "Vol. 2: First Morning Light",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/morning-hug-ready-to-go/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/morning-hug-ready-to-go.webp"
-    },
-    {
-      "title": "Warm Wool Blanket, Quiet Heart",
-      "slug": "warm-wool-blanket-quiet-heart",
-      "release_date": "2026-12-25",
-      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/warm-wool-blanket-quiet-heart/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/warm-wool-blanket-quiet-heart.webp"
-    },
-    {
-      "title": "Little Boat on Willow Creek",
-      "slug": "little-boat-on-willow-creek",
-      "release_date": "2026-12-26",
-      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/little-boat-on-willow-creek/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/little-boat-on-willow-creek.webp"
-    },
-    {
-      "title": "Footprints in the Garden Moss",
-      "slug": "footprints-in-the-garden-moss",
-      "release_date": "2026-12-27",
-      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/footprints-in-the-garden-moss/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/footprints-in-the-garden-moss.webp"
-    },
-    {
-      "title": "Paper Lanterns in the Dusk",
-      "slug": "paper-lanterns-in-the-dusk",
-      "release_date": "2026-12-28",
-      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/paper-lanterns-in-the-dusk/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/paper-lanterns-in-the-dusk.webp"
-    },
-    {
-      "title": "Soft Hands on the Windowpane",
-      "slug": "soft-hands-on-the-windowpane",
-      "release_date": "2026-12-29",
-      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/soft-hands-on-the-windowpane/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/soft-hands-on-the-windowpane.webp"
-    },
-    {
-      "title": "Feather on the Summer Wind",
-      "slug": "feather-on-the-summer-wind",
-      "release_date": "2026-12-30",
-      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/feather-on-the-summer-wind/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/feather-on-the-summer-wind.webp"
-    },
     {
       "title": "Bramble's Cozy Honey Nap",
       "slug": "brambles-cozy-honey-nap",
@@ -464,6 +375,96 @@
       "age_tier": "3-6",
       "url": "https://slf.abhikism.com/kids/lumas-lantern-in-the-cedar-tree/",
       "artwork_url": "https://slf.abhikism.com/assets/art/lumas-lantern-in-the-cedar-tree.webp"
+    },
+    {
+      "title": "What the Old Oak Tree Remembers",
+      "slug": "what-the-old-oak-tree-remembers",
+      "release_date": "2027-01-26",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/what-the-old-oak-tree-remembers/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/what-the-old-oak-tree-remembers.webp"
+    },
+    {
+      "title": "Bramble Finds the Blackberry Patch",
+      "slug": "bramble-finds-the-blackberry-patch",
+      "release_date": "2027-01-27",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/bramble-finds-the-blackberry-patch/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/bramble-finds-the-blackberry-patch.webp"
+    },
+    {
+      "title": "Toby's Boat of Autumn Leaves",
+      "slug": "tobys-boat-of-autumn-leaves",
+      "release_date": "2027-01-28",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/tobys-boat-of-autumn-leaves/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/tobys-boat-of-autumn-leaves.webp"
+    },
+    {
+      "title": "Pip's Song After the Summer Storm",
+      "slug": "pips-song-after-the-summer-storm",
+      "release_date": "2027-01-29",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/pips-song-after-the-summer-storm/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/pips-song-after-the-summer-storm.webp"
+    },
+    {
+      "title": "Footprints in the Soft Mud",
+      "slug": "footprints-in-the-soft-mud",
+      "release_date": "2027-01-30",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/footprints-in-the-soft-mud/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/footprints-in-the-soft-mud.webp"
+    },
+    {
+      "title": "Fireflies Around the Campfire",
+      "slug": "fireflies-around-the-campfire",
+      "release_date": "2027-01-31",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/fireflies-around-the-campfire/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/fireflies-around-the-campfire.webp"
+    },
+    {
+      "title": "Four Seasons of the Living Forest",
+      "slug": "four-seasons-of-the-living-forest",
+      "release_date": "2027-02-01",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/four-seasons-of-the-living-forest/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/four-seasons-of-the-living-forest.webp"
+    },
+    {
+      "title": "Home Again Beneath the Stars",
+      "slug": "home-again-beneath-the-stars",
+      "release_date": "2027-02-02",
+      "album_title": "Vol. 6: Songs of the Living Forest",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/home-again-beneath-the-stars/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/home-again-beneath-the-stars.webp"
+    },
+    {
+      "title": "Wiggle, Hop & Freeze!",
+      "slug": "wiggle-hop-and-freeze",
+      "release_date": "2027-02-03",
+      "album_title": "Vol. 7: Wiggle, Freeze & Laugh!",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/wiggle-hop-and-freeze/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/wiggle-hop-and-freeze.webp"
+    },
+    {
+      "title": "A Penguin Wearing Polka-Dot Socks",
+      "slug": "a-penguin-wearing-polka-dot-socks",
+      "release_date": "2027-02-04",
+      "album_title": "Vol. 7: Wiggle, Freeze & Laugh!",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/a-penguin-wearing-polka-dot-socks/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/a-penguin-wearing-polka-dot-socks.webp"
     }
   ]
 }
