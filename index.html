@@ -455,6 +455,10 @@
 
   .dispatches-band { background: var(--color-paper); color: var(--color-ink-2); padding: var(--space-12) 0; border-bottom: 1px solid var(--color-rule); }
   .dispatches-band .sec-title { color: var(--color-ink); }
+  .dispatches-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+  .news-open-all { appearance: none; background: transparent; border: 1px solid var(--color-rule); color: var(--color-ink); font-family: var(--font-mono); font-size: 13px; padding: var(--space-2) var(--space-3); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+  .news-open-all:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .news-open-all:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .news-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: var(--space-5); padding: var(--space-3) 0; border-top: 1px solid var(--color-rule); align-items: baseline; }
   .news-date { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); }
   .news-title { font-size: 15px; color: var(--color-ink); }
@@ -733,7 +737,10 @@
     <div class="wrap">
       <div class="sec-row">
         <h2 class="sec-title">Dispatches &amp; portal</h2>
-        <a href="https://users.abhikism.com/" target="_blank" rel="noopener">Open Member Portal</a>
+        <div class="dispatches-actions">
+          <button type="button" class="news-open-all" data-open-global-news>All news</button>
+          <a href="https://users.abhikism.com/" target="_blank" rel="noopener">Open Member Portal</a>
+        </div>
       </div>
       <div id="news-list">
         <div class="news-row"><span class="news-date">2026-12-25</span><span class="news-title">Er Kom Jabo Na launches as Interactive Game</span><a href="https://games.abhikism.com/er-kom-jabo-na/" target="_blank" rel="noopener">Play free</a></div>
@@ -908,7 +915,7 @@
     }
   }).catch(function () {});
 
-  fetch('/assets/news_feed.json').then(function (r) {
+  fetch('/assets/news_feed.json?v=' + Math.floor(Date.now() / 60000)).then(function (r) {
     if (!r.ok) throw new Error('news');
     return r.json();
   }).then(function (items) {
@@ -916,6 +923,11 @@
     var today = localIsoDate();
     var active = items.filter(function (it) {
       return it && !it.archived && (!it.expires_at || it.expires_at >= today);
+    }).sort(function (a, b) {
+      var da = String((a && a.date) || '');
+      var db = String((b && b.date) || '');
+      if (db !== da) return db < da ? -1 : 1;
+      return (b && b.pinned ? 1 : 0) - (a && a.pinned ? 1 : 0);
     });
     var hasLaunchRow = active.some(function (it) {
       return /er kom jabo na launches/i.test(String(it.title || ''));
@@ -961,5 +973,6 @@
   }).catch(function () {});
 })();
 </script>
+<script src="/assets/abhikism-global-news.js?v=1" defer></script>
 </body>
 </html>
