@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-31T11:11:26Z",
+  "updated_at": "2027-01-02T11:29:53Z",
   "music": [
     {
       "slug": "chandaa",
@@ -13,46 +13,6 @@
       "artwork_url": "https://songs.abhikism.com/assets/artworks/chandaa.webp"
     },
     {
-      "slug": "sundori-komola",
-      "title": "Sundori Komola",
-      "release_date": "2024-12-21",
-      "language": "Bengali",
-      "credits": "Vocals: Sreemoyee • Rap Vocals: #abhikism • Traditional Bengali Folk • Arranged & Performed by #abhikism",
-      "highlight_reason": "Milestone Spotlight",
-      "url": "https://songs.abhikism.com/sundori-komola",
-      "artwork_url": "https://songs.abhikism.com/assets/artworks/sundori-komola.webp"
-    },
-    {
-      "slug": "dawn-to-dusk",
-      "title": "Dawn to Dusk",
-      "release_date": "2023-12-23",
-      "language": "",
-      "credits": "Sitar: Mansoor Rahimat Khan (Marakh) • Composed & Produced by #abhikism & Mansoor Rahimat Khan (Instrumental)",
-      "highlight_reason": "Milestone Spotlight",
-      "url": "https://songs.abhikism.com/dawn-to-dusk",
-      "artwork_url": "https://songs.abhikism.com/assets/artworks/dawn-to-dusk.webp"
-    },
-    {
-      "slug": "er-kom-jabo-na",
-      "title": "Er Kom Jabo Na",
-      "release_date": "2016-12-07",
-      "language": "Bengali",
-      "credits": "Vocals: Shadaab Hashmi • Rap Vocals: #abhikism • Written & Composed by #abhikism",
-      "highlight_reason": "Milestone Spotlight",
-      "url": "https://songs.abhikism.com/er-kom-jabo-na",
-      "artwork_url": "https://songs.abhikism.com/assets/artworks/er-kom-jabo-na.webp"
-    },
-    {
-      "slug": "dukkhobilaashita",
-      "title": "Dukkhobilaashita",
-      "release_date": "2014-12-29",
-      "language": "Bengali",
-      "credits": "Vocals: #abhikism • Written & Composed by #abhikism",
-      "highlight_reason": "12-Year Anniversary",
-      "url": "https://songs.abhikism.com/dukkhobilaashita",
-      "artwork_url": "https://songs.abhikism.com/assets/artworks/dukkhobilaashita.webp"
-    },
-    {
       "slug": "exit-plan",
       "title": "Exit Plan",
       "release_date": "2025-06-21",
@@ -61,6 +21,46 @@
       "highlight_reason": "Release",
       "url": "https://songs.abhikism.com/exit-plan",
       "artwork_url": "https://songs.abhikism.com/assets/artworks/exit-plan.webp"
+    },
+    {
+      "slug": "surrender",
+      "title": "Surrender",
+      "release_date": "2025-06-21",
+      "language": "",
+      "credits": "Composed & Produced by #abhikism (Instrumental)",
+      "highlight_reason": "Release",
+      "url": "https://songs.abhikism.com/surrender",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/surrender.webp"
+    },
+    {
+      "slug": "evolution",
+      "title": "Evolution",
+      "release_date": "2025-06-21",
+      "language": "",
+      "credits": "Composed & Produced by #abhikism (Instrumental)",
+      "highlight_reason": "Release",
+      "url": "https://songs.abhikism.com/evolution",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/evolution.webp"
+    },
+    {
+      "slug": "illusion",
+      "title": "Illusion",
+      "release_date": "2025-06-21",
+      "language": "",
+      "credits": "Composed & Produced by #abhikism (Instrumental)",
+      "highlight_reason": "Release",
+      "url": "https://songs.abhikism.com/illusion",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/illusion.webp"
+    },
+    {
+      "slug": "enchantment",
+      "title": "Enchantment",
+      "release_date": "2025-06-21",
+      "language": "",
+      "credits": "Composed & Produced by #abhikism (Instrumental)",
+      "highlight_reason": "Release",
+      "url": "https://songs.abhikism.com/enchantment",
+      "artwork_url": "https://songs.abhikism.com/assets/artworks/enchantment.webp"
     }
   ],
   "music_videos": [
@@ -178,33 +178,15 @@
     }
   ],
   "slf_kids_latest": {
-    "title": "Bramble's Cozy Honey Nap",
-    "slug": "brambles-cozy-honey-nap",
-    "release_date": "2026-12-31",
+    "title": "Listen to the Tea Kettle Hum",
+    "slug": "listen-to-the-tea-kettle-hum",
+    "release_date": "2027-01-02",
     "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
     "age_tier": "0-3",
-    "url": "https://slf.abhikism.com/kids/brambles-cozy-honey-nap/",
-    "artwork_url": "https://slf.abhikism.com/assets/art/brambles-cozy-honey-nap.webp"
+    "url": "https://slf.abhikism.com/kids/listen-to-the-tea-kettle-hum/",
+    "artwork_url": "https://slf.abhikism.com/assets/art/listen-to-the-tea-kettle-hum.webp"
   },
   "slf_kids_window": [
-    {
-      "title": "Bramble's Cozy Honey Nap",
-      "slug": "brambles-cozy-honey-nap",
-      "release_date": "2026-12-31",
-      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/brambles-cozy-honey-nap/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/brambles-cozy-honey-nap.webp"
-    },
-    {
-      "title": "Shadows Dancing on the Wall",
-      "slug": "shadows-dancing-on-the-wall",
-      "release_date": "2027-01-01",
-      "album_title": "Vol. 3: Quiet Wonder & Sensory Haven",
-      "age_tier": "0-3",
-      "url": "https://slf.abhikism.com/kids/shadows-dancing-on-the-wall/",
-      "artwork_url": "https://slf.abhikism.com/assets/art/shadows-dancing-on-the-wall.webp"
-    },
     {
       "title": "Listen to the Tea Kettle Hum",
       "slug": "listen-to-the-tea-kettle-hum",
@@ -465,6 +447,24 @@
       "age_tier": "3-6",
       "url": "https://slf.abhikism.com/kids/a-penguin-wearing-polka-dot-socks/",
       "artwork_url": "https://slf.abhikism.com/assets/art/a-penguin-wearing-polka-dot-socks.webp"
+    },
+    {
+      "title": "Bramble's Kitchen Boogie",
+      "slug": "brambles-kitchen-boogie",
+      "release_date": "2027-02-05",
+      "album_title": "Vol. 7: Wiggle, Freeze & Laugh!",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/brambles-kitchen-boogie/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/brambles-kitchen-boogie.webp"
+    },
+    {
+      "title": "Call & Echo Animal Parade",
+      "slug": "call-and-echo-animal-parade",
+      "release_date": "2027-02-06",
+      "album_title": "Vol. 7: Wiggle, Freeze & Laugh!",
+      "age_tier": "3-6",
+      "url": "https://slf.abhikism.com/kids/call-and-echo-animal-parade/",
+      "artwork_url": "https://slf.abhikism.com/assets/art/call-and-echo-animal-parade.webp"
     }
   ]
 }

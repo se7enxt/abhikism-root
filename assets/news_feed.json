@@ -1,5 +1,20 @@
 [
   {
+    "id": "news-2027-01-01-dukkhobilaashita-milestone-2027",
+    "slug": "dukkhobilaashita-milestone-2027",
+    "title": "Dukkhobilaashita marks a release milestone",
+    "category": "music",
+    "date": "2027-01-01",
+    "expires_at": "2027-01-31",
+    "summary": "Dukkhobilaashita: 12-Year Anniversary (2014-12-29). Vocals: #abhikism • Written & Composed by #abhikism",
+    "body": "",
+    "cta_label": "Listen Now",
+    "cta_url": "https://songs.abhikism.com/dukkhobilaashita",
+    "deadline": null,
+    "pinned": false,
+    "quotes": []
+  },
+  {
     "id": "news-2026-12-26-dukkhobilaashita-milestone-2026",
     "slug": "dukkhobilaashita-milestone-2026",
     "title": "Dukkhobilaashita marks a release milestone",
@@ -130,21 +145,6 @@
     "body": "Every game runs directly in mobile and desktop browsers with instant 9:16 completion certificates and live community rankings.",
     "cta_label": "Open Games Arcade",
     "cta_url": "https://games.abhikism.com/",
-    "deadline": null,
-    "pinned": false,
-    "quotes": []
-  },
-  {
-    "id": "news-2026-12-01-creative-tech-consulting",
-    "slug": "creative-tech-innovation-consulting",
-    "title": "Creative-tech pipelines & innovation advisory",
-    "category": "consulting",
-    "date": "2026-12-01",
-    "expires_at": "2026-12-31",
-    "summary": "Hands-on engineering and advisory for studios, founders, and creators building AI production workflows, IP systems, and web applications.",
-    "body": "Published by Transmic Space. Reach out via LinkedIn for collaboration, speaking, or architecture reviews.",
-    "cta_label": "Connect on LinkedIn",
-    "cta_url": "https://www.linkedin.com/in/abhikism",
     "deadline": null,
     "pinned": false,
     "quotes": []
